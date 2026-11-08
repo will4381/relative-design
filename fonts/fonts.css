@@ -1,4 +1,5 @@
-/* Both Relative typefaces. Works from JS (import "@relative/design/fonts.css") or CSS (@import "@relative/design/fonts.css").
-   Just one family: "@relative/design/fonts/grotesque.css" or "@relative/design/fonts/serif.css". */
+/* All Relative typefaces. Works from JS (import "@relative/design/fonts.css") or CSS (@import "@relative/design/fonts.css").
+   Just one family: "@relative/design/fonts/grotesque.css", "serif.css" or "mono.css". */
 @import "./grotesque.css";
 @import "./serif.css";
+@import "./mono.css";

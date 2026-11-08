@@ -1,0 +1,19 @@
+/* Relative Mono: variable weight 100–800 (derived from JetBrains Mono, SIL OFL 1.1) */
+@font-face {
+  font-family: "Relative Mono";
+  src: url("./relative-mono/RelativeMono-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Relative Mono";
+  src: url("./relative-mono/RelativeMono-Italic-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --font-relative-mono: "Relative Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}

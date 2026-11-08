@@ -26,7 +26,7 @@ for (const [key, target] of Object.entries(pkg.exports)) {
   const files = typeof target === "string" ? [target] : Object.values(target);
   for (const f of files) if (!f.includes("*")) assert.ok(existsSync(f), `export ${key} → missing ${f}`);
 }
-for (const css of ["fonts.css", "grotesque.css", "serif.css"]) {
+for (const css of ["fonts.css", "grotesque.css", "serif.css", "mono.css"]) {
   const src = readFileSync(`./fonts/${css}`, "utf8");
   for (const [, f] of src.matchAll(/(?:url\(|@import )"\.\/([^"]+)"/g)) assert.ok(existsSync(`./fonts/${f}`), `${css} → missing ${f}`);
 }

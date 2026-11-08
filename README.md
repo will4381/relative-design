@@ -1,7 +1,7 @@
 # Relative Design
 
 The Relative design system: **550+ animated, rounded icons** (line + fill, adjustable stroke) and the
-**Relative typefaces** (Relative Grotesque, Relative Serif). Zero runtime dependencies.
+**Relative typefaces** (Relative Grotesque, Relative Serif, Relative Mono). Zero runtime dependencies.
 
 ```bash
 npm install github:will4381/relative-design      # or pnpm / bun / yarn add github:will4381/relative-design
@@ -70,12 +70,14 @@ Plain files: `@relative/design/svg/line/bell.svg`, `@relative/design/svg/fill/be
 
 From CSS (Vite, Next, Tailwind, PostCSS, esbuild all resolve it):
 ```css
-@import "@relative/design/fonts.css";            /* both families */
+@import "@relative/design/fonts.css";            /* all families */
 @import "@relative/design/fonts/grotesque.css";  /* or just one */
 @import "@relative/design/fonts/serif.css";
+@import "@relative/design/fonts/mono.css";
 
 body { font-family: var(--font-relative-grotesque); }   /* variable, 100–900, + italic */
 h1   { font-family: var(--font-relative-serif); }       /* 300, 400, 500, 600, 700 */
+code { font-family: var(--font-relative-mono); }        /* variable, 100–800, + italic */
 ```
 From JS: `import "@relative/design/fonts.css";`
 
@@ -86,13 +88,14 @@ Tailwind v4:
 @theme {
   --font-sans: var(--font-relative-grotesque);
   --font-serif: var(--font-relative-serif);
+  --font-mono: var(--font-relative-mono);
 }
 ```
 
 Next.js with `next/font/local`: point `src` at
 `node_modules/@relative/design/fonts/relative-grotesque/RelativeGrotesque-Variable.woff2`.
-Desktop `.ttf` files sit next to the `.woff2`s. Both families are derived from SIL OFL 1.1 fonts
-(Inter Tight and Sorts Mill Goudy). Their licenses and build scripts are in `fonts/*/`.
+Desktop `.ttf` files sit next to the `.woff2`s. All three families are derived from SIL OFL 1.1 fonts
+(Inter Tight, Sorts Mill Goudy and JetBrains Mono). Their licenses and build scripts are in `fonts/*/`.
 
 ## Working on the icons
 
