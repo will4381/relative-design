@@ -10,6 +10,7 @@
 //         c = cut       line → stroke, fill → cut out of whatever is under it
 //         k = knockout  clears a `gap` around itself first (front layer), then draws like `s`
 //         d = dot       solid, no stroke; behaves like `c` (line → shown, fill → cut out). Standalone dots: use `s` circle r=.5
+//         g = glint     fill-only detail: line → nothing, fill → cut out (e.g. the highlight on a solid lens)
 //   attrs SVG attributes, plus optional motion (see ANIMS):
 //         anim    preset name
 //         origin  "x y" pivot in 24-grid units (default: the part's own center)
@@ -103,7 +104,7 @@
     for (const [name, icon] of Object.entries(icons)) {
       if (ICONS[name]) throw new Error(`duplicate icon "${name}"`);
       for (const [kind, tag, a] of icon.els) {
-        if (!"slckd".includes(kind)) throw new Error(`${name}: bad kind "${kind}"`);
+        if (!"slckdg".includes(kind)) throw new Error(`${name}: bad kind "${kind}"`);
         checkMotion(name, motionOf(tag, a).m);
       }
       checkMotion(name, icon);
@@ -162,6 +163,7 @@
       else if (kind === "s") out = el(fill ? { fill: W, stroke: W } : { stroke: W });
       else if (kind === "c") out = el({ stroke: fill ? B : W });
       else if (kind === "d") out = el({ fill: fill ? B : W, stroke: "none" });
+      else if (kind === "g") out = fill ? el({ stroke: B }) : "";
       else out = el({ stroke: W });
       return wrap(out, m);
     }).join("");

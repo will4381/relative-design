@@ -119,6 +119,7 @@ for (const name of Icons.names) {
       } else if (kind === "s") ops = [op(filled ? PAINT.white : attrFill, PAINT.white)];
       else if (kind === "c") ops = [op(attrFill, filled ? PAINT.black : PAINT.white)];
       else if (kind === "d") ops = [[gi, filled ? PAINT.black : PAINT.white, 0, 1, 0, 0, eo]];
+      else if (kind === "g") ops = [op(PAINT.none, filled ? PAINT.black : PAINT.none)];
       else ops = [op(attrFill, PAINT.white)];
       variants[variant] = ops;
     }

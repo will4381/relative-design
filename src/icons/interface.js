@@ -88,9 +88,10 @@
       origin: "20.25 20.25",
       deg: 10,
       els: [
-        // The lens stays a ring when filled: a solid disc reads as a blob, not glass.
-        ["l", "circle", { cx: 10.75, cy: 10.75, r: 7 }],
-        ["l", "path", { d: "M15.75 15.75l4.5 4.5" }],
+        // Filled, the lens is solid glass with a glint cut into it; the handle is a touch heavier, like a real loupe.
+        ["s", "circle", { cx: 10.5, cy: 10.5, r: 6.75 }],
+        ["g", "path", { d: "M7.25 10.25a3.25 3.25 0 0 1 3-3" }],
+        ["l", "path", { d: "M15.5 15.5l4.75 4.75", style: "stroke-width:calc(var(--ic-stroke, 2px) * 1.6)" }],
       ],
     },
     filter: {
