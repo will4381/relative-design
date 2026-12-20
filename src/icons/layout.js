@@ -2,8 +2,7 @@
 {
 const f = (v) => +v.toFixed(2);
 // Rounded rect as a path (rect x/y attrs are reserved for motion params).
-const rr = (x, y, w, h, r) =>
-  `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1-${r} ${r}h-${w - 2 * r}a${r} ${r} 0 0 1-${r}-${r}v-${h - 2 * r}a${r} ${r} 0 0 1 ${r}-${r}Z`;
+const rr = Icons.roundRect;
 // Closed polygon, every corner filleted by a true arc: [[x, y, r], ...].
 const poly = (pts) =>
   pts.map(([x, y, r], i) => {
@@ -27,8 +26,8 @@ const sheet = (cx, cy, hw, s, rs, rt) => {
 };
 
 // Dividers touching the frame: square caps end exactly on its outer edge at any stroke width.
-const SQ = { "stroke-linecap": "square" };
-const BOX = rr(3.5, 3.5, 17, 17, 4);
+const SQ = { "stroke-linecap": "square", weight: .84 };
+const BOX = rr(3.5, 3.5, 17, 17, 5);
 const box = ["s", "path", { d: BOX }];
 const dot = (cx, cy, m = {}) => ["s", "circle", { cx, cy, r: 0.75, ...m }];
 // Four soft corner brackets inside 3.5–20.5; arm = straight run after the corner arc.
@@ -74,9 +73,9 @@ Icons.define("layout", {
   layers: {
     // the stack fans upward, top sheet first
     els: [
-      ["s", "path", { d: sheet(12, 15.9, 8.25, 0.4, 2, 2.5), anim: "bounce", y: -2, origin: "12 20.6", delay: 0.16 }],
-      ["k", "path", { d: sheet(12, 11.3, 8.25, 0.4, 2, 2.5), anim: "bounce", y: -2.25, origin: "12 16", delay: 0.08 }],
-      ["k", "path", { d: sheet(12, 6.7, 8.25, 0.4, 2, 2.5), anim: "bounce", y: -2.5, origin: "12 11.4" }],
+      ["s", "path", { d: sheet(12, 15.9, 8.25, 0.4, 2, 2.5), anim: "lift", y: -2, origin: "12 20.6", delay: 0.16 }],
+      ["k", "path", { d: sheet(12, 11.3, 8.25, 0.4, 2, 2.5), anim: "lift", y: -2.25, origin: "12 16", delay: 0.08 }],
+      ["k", "path", { d: sheet(12, 6.7, 8.25, 0.4, 2, 2.5), anim: "lift", y: -2.5, origin: "12 11.4" }],
     ],
   },
   frame: {
@@ -115,40 +114,40 @@ Icons.define("layout", {
   kanban: {
     els: [
       box,
-      ["c", "path", { d: "M7.5 8v8", anim: "bounce", y: -1.5, origin: "7.5 16" }],
-      ["c", "path", { d: "M12 8v4", anim: "bounce", y: -1.5, origin: "12 12", delay: 0.09 }],
-      ["c", "path", { d: "M16.5 8v6", anim: "bounce", y: -1.5, origin: "16.5 14", delay: 0.18 }],
+      ["c", "path", { d: "M7.5 8v8", anim: "typeset", origin: "7.5 16" }],
+      ["c", "path", { d: "M12 8v4", anim: "typeset", origin: "12 12", delay: 0.09 }],
+      ["c", "path", { d: "M16.5 8v6", anim: "typeset", origin: "16.5 14", delay: 0.18 }],
     ],
   },
   dock: {
-    // apps hop in the dock, one after another
+    // App indicators light up in sequence.
     els: [
       box,
-      ["d", "circle", { cx: 8, cy: 16.25, r: 1.25, anim: "bounce", y: -2, origin: "8 17.5" }],
-      ["d", "circle", { cx: 12, cy: 16.25, r: 1.25, anim: "bounce", y: -2, origin: "12 17.5", delay: 0.1 }],
-      ["d", "circle", { cx: 16, cy: 16.25, r: 1.25, anim: "bounce", y: -2, origin: "16 17.5", delay: 0.2 }],
+      ["d", "circle", { cx: 8, cy: 16.25, r: 1.25, anim: "typing" }],
+      ["d", "circle", { cx: 12, cy: 16.25, r: 1.25, anim: "typing", delay: 0.1 }],
+      ["d", "circle", { cx: 16, cy: 16.25, r: 1.25, anim: "typing", delay: 0.2 }],
     ],
   },
   gallery: {
     // thumbnails ripple, then the big picture takes the pick
     els: [
-      ["s", "path", { d: rr(3.5, 3.5, 17, 11.5, 3.5), anim: "pop", s: 1.08, origin: "12 15", delay: 0.24 }],
+      ["s", "path", { d: rr(3.5, 3.5, 17, 11.5, 4.25), anim: "pop", s: 1.08, origin: "12 15", delay: 0.24 }],
       ["c", "path", { d: "M7.25 11.5l2.5-2.5 2.5 2.5", anim: "pop", s: 1.08, origin: "12 15", delay: 0.24 }],
       ["d", "circle", { cx: 15.75, cy: 8, r: 1.25, anim: "pop", s: 1.08, origin: "12 15", delay: 0.24 }],
-      ["l", "path", { d: "M5 19.5h2.5", anim: "bounce", y: -1.5 }],
-      ["l", "path", { d: "M10.75 19.5h2.5", anim: "bounce", y: -1.5, delay: 0.08 }],
-      ["l", "path", { d: "M16.5 19.5h2.5", anim: "bounce", y: -1.5, delay: 0.16 }],
+      ["l", "path", { d: "M5 19.5h2.5", anim: "draw" }],
+      ["l", "path", { d: "M10.75 19.5h2.5", anim: "draw", delay: 0.08 }],
+      ["l", "path", { d: "M16.5 19.5h2.5", anim: "draw", delay: 0.16 }],
     ],
   },
 
   // Plain shapes: each does its own trick.
-  square: { els: [["s", "path", { d: rr(4, 4, 16, 16, 4), anim: "turn", deg: 90, origin: "12 12" }]] },
-  circle: { els: [["s", "circle", { cx: 12, cy: 12, r: 9, anim: "bounce", y: -3, origin: "12 21" }]] },
+  square: { els: [["s", "path", { d: rr(4, 4, 16, 16, 5), anim: "turn", deg: 90, origin: "12 12" }]] },
+  circle: { els: [["s", "circle", { cx: 12, cy: 12, r: 9, anim: "toss", origin: "12 12" }]] },
   triangle: { els: [["s", "path", { d: ngon(12, 13.875, 3, 12.5, 2.5), anim: "turn", deg: 120, origin: "12 13.875" }]] },
   hexagon: { els: [["s", "path", { d: ngon(12, 12, 6, 9.25, 2.5), anim: "turn", deg: 60, origin: "12 12" }]] },
   shapes: {
     els: [
-      ["s", "path", { d: rr(3.5, 3.5, 6.75, 6.75, 2), anim: "pop", s: 1.15 }],
+      ["s", "path", { d: rr(3.5, 3.5, 6.75, 6.75, 2.25), anim: "pop", s: 1.15 }],
       ["s", "path", { d: ngon(12, 17.5, 3, 6, 1.75), anim: "pop", s: 1.15, origin: "12 17.5", delay: 0.1 }],
       ["s", "circle", { cx: 17, cy: 6.875, r: 3.5, anim: "pop", s: 1.15, delay: 0.2 }],
     ],
@@ -163,32 +162,32 @@ Icons.define("layout", {
     }]),
   },
   blocks: {
-    // the loose block hops and lands in its slot
+    // The loose block folds toward its slot.
     els: [
       ["s", "path", { d: poly([[3.5, 3.5, 2], [9.75, 3.5, 2], [9.75, 14.25, 2], [20.5, 14.25, 2], [20.5, 20.5, 2], [3.5, 20.5, 2]]) }],
-      ["s", "path", { d: rr(14.25, 3.5, 6.25, 6.25, 2), anim: "bounce", y: -2.5, origin: "17.375 9.75" }],
+      ["s", "path", { d: rr(14.25, 3.5, 6.25, 6.25, 2.25), anim: "fold", origin: "17.375 9.75" }],
     ],
   },
   "layout-dashboard": {
     els: [
-      ["s", "path", { d: rr(3.5, 3.5, 6.25, 9, 2), anim: "bounce", y: -1.5, origin: "6.625 12.5" }],
-      ["s", "path", { d: rr(14.25, 3.5, 6.25, 3.75, 1.5), anim: "bounce", y: -1.5, origin: "17.375 7.25", delay: 0.07 }],
-      ["s", "path", { d: rr(3.5, 17, 6.25, 3.5, 1.5), anim: "bounce", y: -1.5, origin: "6.625 20.5", delay: 0.14 }],
-      ["s", "path", { d: rr(14.25, 11.75, 6.25, 8.75, 2), anim: "bounce", y: -1.5, origin: "17.375 20.5", delay: 0.21 }],
+      ["s", "path", { d: rr(3.5, 3.5, 6.25, 9, 2.25), anim: "hinge", origin: "6.625 12.5" }],
+      ["s", "path", { d: rr(14.25, 3.5, 6.25, 3.75, 1.75), anim: "hinge", origin: "17.375 7.25", delay: 0.07 }],
+      ["s", "path", { d: rr(3.5, 17, 6.25, 3.5, 1.75), anim: "hinge", origin: "6.625 20.5", delay: 0.14 }],
+      ["s", "path", { d: rr(14.25, 11.75, 6.25, 8.75, 2.25), anim: "hinge", origin: "17.375 20.5", delay: 0.21 }],
     ],
   },
   "picture-in-picture": {
-    els: [box, ["d", "path", { d: rr(11, 11.5, 6, 5, 1.5), anim: "nudge", x: 1.5, y: 1.5 }]],
+    els: [box, ["d", "path", { d: rr(11, 11.5, 6, 5, 1.75), anim: "nudge", x: 1.5, y: 1.5 }]],
   },
   "rectangle-horizontal": {
-    els: [["s", "path", { d: rr(3, 6.5, 18, 11, 3.5), anim: "squash", origin: "12 17.5" }]],
+    els: [["s", "path", { d: rr(3, 6.5, 18, 11, 4.25), anim: "fold", origin: "12 17.5" }]],
   },
   "grip-vertical": {
     // a ripple runs down the handle
     els: [6, 12, 18].flatMap((y, i) => [9.25, 14.75].map((x) => dot(x, y, { anim: "nudge", x: 1.5, delay: i * 0.1 }))),
   },
   "grip-horizontal": {
-    els: [6, 12, 18].flatMap((x, i) => [9.25, 14.75].map((y) => dot(x, y, { anim: "bounce", y: -1.75, delay: i * 0.1 }))),
+    els: [6, 12, 18].flatMap((x, i) => [9.25, 14.75].map((y) => dot(x, y, { anim: "glide", y: -1.75, delay: i * 0.1 }))),
   },
 });
 }

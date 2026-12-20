@@ -50,8 +50,8 @@
   // html/css: flat-topped shield narrowing to a soft keel
   const SHIELD = soft([[3.75, 3, 2], [20.25, 3, 2], [18.75, 18.75, 2], [12, 21, 3], [5.25, 18.75, 2]]);
 
-  // letters in a badge hop in turn, landing on their own baseline
-  const hop = (d, ox, base, delay = 0, y = -1.5) => ["c", "path", { d, anim: "bounce", y, origin: `${ox} ${base}`, delay }];
+  // Write the letters inside each badge in reading order.
+  const letter = (d, delay = 0) => ["c", "path", { d, anim: "draw", delay }];
 
   // ---- python: two interlocking snakes, one the 180° turn of the other ----
   const SNAKE = [[7.5, 3, 2.5], [13.5, 3, 2.5], [13.5, 10.5, 2], [7.5, 10.5, 1.25], [7.5, 16, 2], [3, 16, 2], [3, 7, 2], [7.5, 7, 1.25]];
@@ -84,7 +84,7 @@
   };
 
   // ---- docker: little containers riding the whale ----
-  const crate = (cx, cy, delay) => ["s", "path", { d: rr(cx - 1, cy - 1, 2, 2, 0.5), anim: "bounce", y: -1.75, origin: `${cx} ${cy + 1}`, delay }];
+  const crate = (cx, cy, delay) => ["s", "path", { d: rr(cx - 1, cy - 1, 2, 2, 0.5), anim: "lift", y: -1.25, origin: `${cx} ${cy + 1}`, delay }];
 
   // ---- android ----
   const AY = -1.75; // lift the whole head so head + antennae sit centred
@@ -102,15 +102,15 @@
     javascript: {
       els: [
         ["s", "path", { d: BADGE }],
-        hop(J(10.25, 8, 16, 1.75), 8.5, 16),
-        hop(S(15.25, 8, 2.25, 8), 15.25, 16, 0.1),
+        letter(J(10.25, 8, 16, 1.75)),
+        letter(S(15.25, 8, 2.25, 8), .1),
       ],
     },
     typescript: {
       els: [
         ["s", "path", { d: BADGE }],
-        hop("M6.25 8h5M8.75 8v8", 8.75, 16),
-        hop(S(15.25, 8, 2.25, 8), 15.25, 16, 0.1),
+        letter("M6.25 8h5M8.75 8v8"),
+        letter(S(15.25, 8, 2.25, 8), .1),
       ],
     },
     python: {
@@ -148,7 +148,7 @@
       ],
     },
     swift: {
-      anim: "nudge",
+      anim: "launch",
       x: 2,
       y: -2,
       els: [
@@ -156,17 +156,15 @@
       ],
     },
     kotlin: {
-      anim: "bounce",
-      y: -2.5,
-      origin: "12 20.5",
+      anim: "fold", origin: "3.5 12",
       els: [["s", "path", { d: soft([[3.5, 3.5, 3], [20.5, 3.5, 2], [12, 12, 1], [20.5, 20.5, 2], [3.5, 20.5, 3]]) }]],
     },
     php: {
       els: [
         ["s", "ellipse", { cx: 12, cy: 12, rx: 9, ry: 7 }],
-        hop("M6.75 15.5V10h.5a1.5 1.5 0 0 1 0 3h-.5", 7.75, 13, 0, -1.25),
-        hop("M10.75 8V13M10.75 11.5a1.5 1.5 0 0 1 3 0V13", 12.25, 13, 0.08, -1.25),
-        hop("M15.75 15.5V10h.5a1.5 1.5 0 0 1 0 3h-.5", 16.75, 13, 0.16, -1.25),
+        letter("M6.75 15.5V10h.5a1.5 1.5 0 0 1 0 3h-.5"),
+        letter("M10.75 8V13M10.75 11.5a1.5 1.5 0 0 1 3 0V13", 0.08),
+        letter("M15.75 15.5V10h.5a1.5 1.5 0 0 1 0 3h-.5", 0.16),
       ],
     },
     ruby: {
@@ -177,12 +175,12 @@
       ],
     },
     c: {
-      els: [["s", "path", { d: HEX }], hop(C(12, 12, 4), 12, 16)],
+      els: [["s", "path", { d: HEX }], letter(C(12, 12, 4))],
     },
     cpp: {
       els: [
         ["s", "path", { d: HEX }],
-        hop(C(9.5, 12, 3.25), 9.5, 15.25),
+        letter(C(9.5, 12, 3.25)),
         ["c", "path", { d: plus(15.75, 9, 1.25), anim: "grow", delay: 0.15 }],
         ["c", "path", { d: plus(15.75, 15, 1.25), anim: "grow", delay: 0.25 }],
       ],
@@ -190,20 +188,20 @@
     csharp: {
       els: [
         ["s", "path", { d: HEX }],
-        hop(C(9, 12, 2.75), 9, 14.75),
+        letter(C(9, 12, 2.75)),
         ["c", "path", { d: "M14.75 9v6M17.25 9v6M13.75 10.75h4.75M13.5 13.25h4.75", anim: "wiggle", deg: 12, delay: 0.15 }],
       ],
     },
     html: {
       els: [
         ["s", "path", { d: SHIELD }],
-        hop(soft([[14.75, 7], [9.75, 7, 1], [9.5, 11.25, 1], [12.25, 11.25]], false) + "a2.75 2.75 0 0 1 0 5.5H9.25", 12, 16.5),
+        letter(soft([[14.75, 7], [9.75, 7, 1], [9.5, 11.25, 1], [12.25, 11.25]], false) + "a2.75 2.75 0 0 1 0 5.5H9.25"),
       ],
     },
     css: {
       els: [
         ["s", "path", { d: SHIELD }],
-        hop(soft([[9.25, 7], [14.75, 7, 1.5], [11.75, 11]], false) + "h.5a2.75 2.75 0 0 1 0 5.5H9.25", 12, 16.5),
+        letter(soft([[9.25, 7], [14.75, 7, 1.5], [11.75, 11]], false) + "h.5a2.75 2.75 0 0 1 0 5.5H9.25"),
       ],
     },
     react: {
@@ -221,12 +219,11 @@
     angular: {
       els: [
         ["s", "path", { d: soft([[12, 2.75, 2], [20.5, 5.75, 2], [19.25, 16.5, 2], [12, 21, 2.5], [4.75, 16.5, 2], [3.5, 5.75, 2]]) }],
-        hop(soft([[8, 16], [12, 7, 2], [16, 16]], false) + "M9.6 13h4.8", 12, 16),
+        letter(soft([[8, 16], [12, 7, 2], [16, 16]], false) + "M9.6 13h4.8"),
       ],
     },
     svelte: {
-      anim: "wiggle",
-      deg: 10,
+      anim: "sheen",
       els: [["s", "path", { d: svelte(), transform: "rotate(20 12 12)" }]],
     },
     nextjs: {
@@ -237,13 +234,10 @@
       ],
     },
     nodejs: {
-      anim: "pop",
-      s: 1.14,
-      origin: "12 12",
       els: [
-        ["s", "path", { d: HEX }],
-        ["c", "path", { d: J(10.25, 8.75, 15.25, 1.5) }],
-        ["c", "path", { d: S(14.75, 8.75, 2, 6.5) }],
+        ["s", "path", { d: HEX, anim: "turn", origin: "12 12", deg: 60 }],
+        ["c", "path", { d: J(10.25, 8.75, 15.25, 1.5), anim: "draw", delay: .12 }],
+        ["c", "path", { d: S(14.75, 8.75, 2, 6.5), anim: "draw", delay: .21 }],
       ],
     },
     tailwind: {
@@ -253,7 +247,7 @@
       ],
     },
     docker: {
-      // the whale bobs along while its containers hop, left to right
+      // Containers lift off the deck in column order.
       anim: "float",
       y: -1.25,
       els: [
@@ -266,7 +260,7 @@
     npm: {
       els: [
         ["s", "path", { d: BADGE }],
-        hop(soft([[8.25, 16.5], [8.25, 7.75, 1], [13.25, 7.75, 2.5], [15.75, 10.25], [15.75, 16.5]], false), 12, 16.5, 0, -2),
+        letter(soft([[8.25, 16.5], [8.25, 7.75, 1], [13.25, 7.75, 2.5], [15.75, 10.25], [15.75, 16.5]], false)),
       ],
     },
     vite: {
@@ -280,7 +274,7 @@
         ["s", "circle", { cx: 12, cy: 12, r: 9 }],
         ["d", "path", { d: soft([[6.75, 12, 0.5], [7.75, 6.25, 1.75], [11, 9.5, 0.5]]), anim: "wiggle", deg: -14, origin: "8.25 11", delay: 0.05 }],
         ["d", "path", { d: soft([[13, 9.5, 0.5], [16.25, 6.25, 1.75], [17.25, 12, 0.5]]), anim: "wiggle", deg: 14, origin: "15.75 11", delay: 0.22 }],
-        ["d", "ellipse", { cx: 12, cy: 12.75, rx: 5.25, ry: 4 }],
+        ["d", "ellipse", { cx: 12, cy: 12.75, rx: 5.25, ry: 4, anim: "nod", origin: "12 15", delay: .06 }],
         ["d", "path", { d: "M10 15.5h4v6.75h-4Z" }],
       ],
     },
@@ -301,5 +295,5 @@
         ["d", "circle", { cx: 15.25, cy: 15.25 + AY + 0.5, r: 1, anim: "blink", delay: 0.3 }],
       ],
     },
-  });
+  }, { strokeScale: .82 }); // Preserve narrow spaces in the original marks.
 })();

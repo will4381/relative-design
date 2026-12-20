@@ -20,8 +20,10 @@ const Icons = globalThis.Icons;
 const names = only || Icons.names;
 const DUR = 0.9, FRAMES = 12, CELL = 76;
 const rows = names.map((n) => {
+  const icon = Icons.ICONS[n];
+  const stagger = Math.max(0, ...icon.els.map(e => e[2].delay || 0), icon.delay || 0);
   const frames = Array.from({ length: FRAMES }, (_, i) => {
-    const t = ((i / (FRAMES - 1)) * DUR * 0.999).toFixed(3);
+    const t = ((i / (FRAMES - 1)) * (DUR + stagger)).toFixed(3);
     return `<div class="f"><div class="ghost">${Icons.svg(n, { trigger: "none", css: false, size: 48 })}</div>` +
       `<div style="--ic-seek:${t}s">${Icons.svg(n, { trigger: "play", css: false, size: 48 })}</div></div>`;
   }).join("");

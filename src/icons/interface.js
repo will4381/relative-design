@@ -19,20 +19,20 @@
     const pts = [];
     for (let i = 0; i < n; i++) {
       const a = (i * 360) / n - 90;
-      pts.push([...polar(rb, a - baseHalf), 0.75], [...polar(rt, a - tipHalf), 1], [...polar(rt, a + tipHalf), 1], [...polar(rb, a + baseHalf), 0.75]);
+      pts.push([...polar(rb, a - baseHalf), 1], [...polar(rt, a - tipHalf), 1.25], [...polar(rt, a + tipHalf), 1.25], [...polar(rb, a + baseHalf), 1]);
     }
     return roundPoly(pts);
   }
 
   // Rounded rect as a path: rect x/y attrs would collide with the motion params x/y.
-  const rr = (x, y, w, h, r) => `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1-${r} ${r}h-${w - 2 * r}a${r} ${r} 0 0 1-${r}-${r}v-${h - 2 * r}a${r} ${r} 0 0 1 ${r}-${r}Z`;
+  const rr = Icons.roundRect;
 
   const tray = "M4 15v2.5a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V15";
   Icons.define("interface", {
     plus: { anim: "turn", deg: 90, els: [["l", "path", { d: "M12 4.5v15M4.5 12h15" }]] },
     minus: { els: [["l", "path", { d: "M4.5 12h15", anim: "draw" }]] },
     cross: { anim: "turn", deg: 90, els: [["l", "path", { d: "M6 6l12 12M18 6 6 18" }]] },
-    check: { els: [["l", "path", { d: "M4.5 12.5l5 5 10-10", anim: "draw" }]] },
+    check: { els: [["l", "path", { d: "M4.5 12.25l3.75 3.75q1.25 1.25 2.5 0l8.75-8.75", anim: "draw" }]] },
 
     "plus-circle": {
       els: [
@@ -57,7 +57,7 @@
       s: 1.08,
       els: [
         ["s", "circle", { cx: 12, cy: 12, r: 9 }],
-        ["c", "path", { d: "M8 12.25l2.75 2.75L16 9.75", anim: "draw", delay: 0.12 }],
+        ["c", "path", { d: "M8 12.25l2 2q.75.75 1.5 0L16 9.75", anim: "draw", delay: 0.12 }],
       ],
     },
 
@@ -70,40 +70,36 @@
     },
     "more-horizontal": {
       els: [
-        ["s", "circle", { cx: 5, cy: 12, r: 1, anim: "bounce", y: -2.5 }],
-        ["s", "circle", { cx: 12, cy: 12, r: 1, anim: "bounce", y: -2.5, delay: 0.1 }],
-        ["s", "circle", { cx: 19, cy: 12, r: 1, anim: "bounce", y: -2.5, delay: 0.2 }],
+        ["s", "circle", { cx: 5, cy: 12, r: 1, anim: "typing" }],
+        ["s", "circle", { cx: 12, cy: 12, r: 1, anim: "typing", delay: 0.1 }],
+        ["s", "circle", { cx: 19, cy: 12, r: 1, anim: "typing", delay: 0.2 }],
       ],
     },
     "more-vertical": {
       els: [
-        ["s", "circle", { cx: 12, cy: 5, r: 1, anim: "pop", s: 1.35 }],
-        ["s", "circle", { cx: 12, cy: 12, r: 1, anim: "pop", s: 1.35, delay: 0.08 }],
-        ["s", "circle", { cx: 12, cy: 19, r: 1, anim: "pop", s: 1.35, delay: 0.16 }],
+        ["s", "circle", { cx: 12, cy: 5, r: 1, anim: "typing" }],
+        ["s", "circle", { cx: 12, cy: 12, r: 1, anim: "typing", delay: 0.08 }],
+        ["s", "circle", { cx: 12, cy: 19, r: 1, anim: "typing", delay: 0.16 }],
       ],
     },
 
     search: {
-      anim: "wiggle",
-      origin: "20.25 20.25",
-      deg: 10,
+      anim: "inspect", origin: "12 12",
       els: [
         // Filled, the lens is solid glass with a glint cut into it; the handle is a touch heavier, like a real loupe.
         ["s", "circle", { cx: 10.5, cy: 10.5, r: 6.75 }],
-        ["g", "path", { d: "M7.25 10.25a3.25 3.25 0 0 1 3-3" }],
-        ["l", "path", { d: "M15.5 15.5l4.75 4.75", style: "stroke-width:calc(var(--ic-stroke, 2px) * 1.6)" }],
+        ["g", "path", { d: "M7.25 10.25a3.25 3.25 0 0 1 3-3", weight: .82 }],
+        ["l", "path", { d: "M15.5 15.5l4.5 4.5", weight: 1.33 }],
       ],
     },
     filter: {
-      anim: "squash",
-      origin: "12 4",
       els: [
-        ["s", "path", { d: roundPoly([[1, 3.5, 2], [23, 3.5, 2], [14, 12.5, 2], [14, 20.5, 1.5], [10, 20.5, 1.5], [10, 12.5, 2]]) }],
+        ["s", "path", { d: "M5.25 5h13.5c1.8 0 2.6 2.05 1.35 3.35l-5.3 5.3q-.8.8-.8 2v1.6a1.75 1.75 0 0 1-1.1 1.65l-1 .4A1.4 1.4 0 0 1 10 18v-2.35q0-1.2-.8-2l-5.3-5.3C2.65 7.05 3.45 5 5.25 5Z", anim: "squash", origin: "12 18" }],
       ],
     },
     settings: {
       els: [
-        ["s", "path", { d: gear(8, 6.75, 9, 15, 9), anim: "turn", deg: 45, origin: "12 12" }],
+        ["s", "path", { d: gear(6, 6.75, 9.25, 20, 11), anim: "turn", deg: 60, origin: "12 12" }],
         ["c", "circle", { cx: 12, cy: 12, r: 2.75 }],
       ],
     },
@@ -116,30 +112,24 @@
       ],
     },
     home: {
-      anim: "bounce",
-      origin: "12 20.5",
-      y: -2.5,
       els: [
-        ["s", "path", { d: roundPoly([[12, 3.25, 2.5], [20, 9.5, 2], [20, 20.5, 3], [4, 20.5, 3], [4, 9.5, 2]]) }],
-        ["c", "path", { d: "M9.75 20.5v-3.75a2.25 2.25 0 0 1 4.5 0v3.75" }],
+        ["s", "path", { d: "M3.5 11.25c0-2.25.6-3.25 2.25-4.5L9 4.25q3-2.25 6 0l3.25 2.5c1.65 1.25 2.25 2.25 2.25 4.5v4.5q0 4.75-4.75 4.75h-7.5q-4.75 0-4.75-4.75Z" }],
+        ["c", "path", { d: "M9 20.5v-5a3 3 0 0 1 6 0v5", anim: "fold", origin: "9 20" }],
       ],
     },
 
-    // trash + pencil from _example.js; pencil body redrawn with a rounded nib.
     trash: {
       els: [
-        ["s", "path", { d: "M5.5 6.5h13l-.85 11.9a3 3 0 0 1-3 2.6h-5.3a3 3 0 0 1-3-2.6Z" }],
+        ["s", "path", { d: "M5.25 6.5h13.5l-.75 10Q17.75 21 13.5 21h-3Q6.25 21 6 16.5Z" }],
         // lid + handle hinge up from the right end
-        ["s", "path", { d: "M9 6.5V5a2.5 2.5 0 0 1 2.5-2.5h1A2.5 2.5 0 0 1 15 5v1.5Z", anim: "tilt", origin: "20.5 6.5", deg: 20 }],
-        ["l", "path", { d: "M3.5 6.5h17", anim: "tilt", origin: "20.5 6.5", deg: 20 }],
-        ["c", "path", { d: "M10 11v5" }],
-        ["c", "path", { d: "M14 11v5" }],
+        ["s", "path", { d: "M8.75 6.5v-.75q0-3 3.25-3t3.25 3v.75Z", anim: "tilt", origin: "20.5 6.5", deg: 12 }],
+        ["l", "path", { d: "M3.5 6.5h17", anim: "tilt", origin: "20.5 6.5", deg: 12 }],
+        ["c", "path", { d: "M9.75 11l.25 5.25", weight: .8 }],
+        ["c", "path", { d: "M14.25 11 14 16.25", weight: .8 }],
       ],
     },
     pencil: {
-      anim: "wiggle",
-      origin: "5 19",
-      deg: 10,
+      anim: "write", origin: "5 19",
       els: [
         ["s", "path", { d: "M8.5 5a3.5 3.5 0 0 1 7 0v.5h-7Z", transform: "rotate(45 12 12) translate(0 1)" }],
         ["s", "path", { d: roundPoly([[8.5, 9, 1], [15.5, 9, 1], [15.5, 17, 1], [12, 21.58, 1.75], [8.5, 17, 1]]), transform: "rotate(45 12 12) translate(0 1)" }],
@@ -148,14 +138,15 @@
 
     copy: {
       els: [
-        ["s", "path", { d: rr(3.5, 3.5, 12, 12, 3) }],
-        ["k", "path", { d: rr(8.5, 8.5, 12, 12, 3), anim: "nudge", x: 2, y: 2 }],
+        ["s", "path", { d: rr(3.5, 3.5, 12, 12, 3.75) }],
+        ["k", "path", { d: rr(8.5, 8.5, 12, 12, 3.75), anim: "nudge", x: 2, y: 2 }],
       ],
     },
     clipboard: {
       els: [
-        ["s", "path", { d: rr(4.75, 4.75, 14.5, 16.25, 3.5) }],
-        ["k", "path", { d: rr(8.5, 3, 7, 3.75, 1.5), anim: "bounce", y: -2.5, origin: "12 6.75" }],
+        ["s", "path", { d: rr(4.75, 4.75, 14.5, 16.25, 4.25) }],
+        ["k", "path", { d: rr(8.5, 3, 7, 3.75, 1.75), anim: "lift", y: -2, origin: "12 6.75" }],
+        ["c", "path", { d: "M9.25 13.5h5.5", anim: "draw", delay: .14 }],
       ],
     },
     link: {
@@ -182,10 +173,10 @@
 
     grid: {
       els: [
-        ["s", "path", { d: rr(3.5, 3.5, 6.25, 6.25, 2), anim: "pop", s: 1.14 }],
-        ["s", "path", { d: rr(14.25, 3.5, 6.25, 6.25, 2), anim: "pop", s: 1.14, delay: 0.07 }],
-        ["s", "path", { d: rr(14.25, 14.25, 6.25, 6.25, 2), anim: "pop", s: 1.14, delay: 0.14 }],
-        ["s", "path", { d: rr(3.5, 14.25, 6.25, 6.25, 2), anim: "pop", s: 1.14, delay: 0.21 }],
+        ["s", "path", { d: rr(3.5, 3.5, 6.25, 6.25, 2.25), anim: "pop", s: 1.14 }],
+        ["s", "path", { d: rr(14.25, 3.5, 6.25, 6.25, 2.25), anim: "pop", s: 1.14, delay: 0.07 }],
+        ["s", "path", { d: rr(14.25, 14.25, 6.25, 6.25, 2.25), anim: "pop", s: 1.14, delay: 0.14 }],
+        ["s", "path", { d: rr(3.5, 14.25, 6.25, 6.25, 2.25), anim: "pop", s: 1.14, delay: 0.21 }],
       ],
     },
     list: {

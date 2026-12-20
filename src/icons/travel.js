@@ -2,8 +2,7 @@
 (function () {
   const f = (v) => +v.toFixed(2);
   // Rounded rect as a path (x/y attrs are reserved for motion params).
-  const rr = (x, y, w, h, r) =>
-    `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1-${r} ${r}h-${w - 2 * r}a${r} ${r} 0 0 1-${r}-${r}v-${h - 2 * r}a${r} ${r} 0 0 1 ${r}-${r}Z`;
+  const rr = Icons.roundRect;
   // Closed polygon with every corner filleted by an arc: pts = [[x, y, radius], ...].
   // Fillets that don't fit an edge are scaled down to share it, so tips are always soft nubs.
   const soft = (pts) => {
@@ -84,7 +83,7 @@
     return d + `A${cap} ${cap} 0 0 1 ${pol(CRO_A[n], CRO_RI)}A${CRO_RI} ${CRO_RI} 0 1 0 ${pol(CRO_A[0], CRO_RI)}Z`;
   })();
   const wheel = (cx) => ["k", "circle", { cx, cy: 18.75, r: 2 }];
-  const ride = (delay) => ({ anim: "bounce", y: -1, origin: "12 16", delay });
+  const ride = (delay) => ({ anim: "ride", origin: "12 16", delay });
 
   Icons.define("travel", {
     bus: {
@@ -92,10 +91,10 @@
       anim: "nudge",
       x: 2.5,
       els: [
-        ["s", "path", { d: rr(3, 4.5, 18, 11.5, 3), ...ride(0.1) }],
-        ["d", "path", { d: rr(5.75, 7.5, 3.25, 3.5, 1), ...ride(0.1) }],
-        ["d", "path", { d: rr(10.75, 7.5, 3.25, 3.5, 1), ...ride(0.1) }],
-        ["d", "path", { d: rr(15.75, 7.5, 2.5, 3.5, 1), ...ride(0.1) }],
+        ["s", "path", { d: rr(3, 4.5, 18, 11.5, 3.75), ...ride(0.1) }],
+        ["d", "path", { d: rr(5.75, 7.5, 3.25, 3.5, 1.25), ...ride(0.1) }],
+        ["d", "path", { d: rr(10.75, 7.5, 3.25, 3.5, 1.25), ...ride(0.1) }],
+        ["d", "path", { d: rr(15.75, 7.5, 2.5, 3.5, 1.25), ...ride(0.1) }],
         wheel(6.75),
         wheel(17.25),
       ],
@@ -114,16 +113,16 @@
     train: {
       // front view like `car`: the body rocks on its bogies, the rails stay put
       els: [
-        ["s", "path", { d: rr(5, 3, 14, 14.5, 4.5), anim: "bounce", y: -1.5, origin: "12 17.5" }],
-        ["d", "path", { d: rr(8, 6, 8, 4.5, 1.5), anim: "bounce", y: -1.5, origin: "12 17.5" }],
-        ["d", "circle", { cx: 8.75, cy: 14, r: 1.25, anim: "bounce", y: -1.5, origin: "12 17.5" }],
-        ["d", "circle", { cx: 15.25, cy: 14, r: 1.25, anim: "bounce", y: -1.5, origin: "12 17.5" }],
+        ["s", "path", { d: rr(5, 3, 14, 14.5, 5.5), anim: "ride", origin: "12 17.5" }],
+        ["d", "path", { d: rr(8, 6, 8, 4.5, 1.75), anim: "ride", origin: "12 17.5" }],
+        ["d", "circle", { cx: 8.75, cy: 14, r: 1.25, anim: "ride", origin: "12 17.5" }],
+        ["d", "circle", { cx: 15.25, cy: 14, r: 1.25, anim: "ride", origin: "12 17.5" }],
         ["l", "path", { d: "M8.75 17.5 7 20.75M15.25 17.5 17 20.75" }],
       ],
     },
     ship: {
       els: [
-        ["s", "path", { d: rr(8, 4.5, 8, 7, 2), anim: "wiggle", deg: 8, origin: "12 16" }],
+        ["s", "path", { d: rr(8, 4.5, 8, 7, 2.25), anim: "wiggle", deg: 8, origin: "12 16" }],
         ["k", "path", { d: soft([[3, 10.5, 1.25], [21, 10.5, 1.25], [18, 16, 2], [6, 16, 2]]), anim: "wiggle", deg: 8, origin: "12 16" }],
         ["d", "circle", { cx: 8.5, cy: 13, r: 1, anim: "wiggle", deg: 8, origin: "12 16" }],
         ["d", "circle", { cx: 12, cy: 13, r: 1, anim: "wiggle", deg: 8, origin: "12 16" }],
@@ -143,8 +142,8 @@
     },
     fuel: {
       els: [
-        ["s", "path", { d: rr(4, 3.5, 10, 17, 2.5) }],
-        ["c", "path", { d: rr(7, 6.5, 4, 3.5, 1), anim: "pulse", delay: 0.1 }],
+        ["s", "path", { d: rr(4, 3.5, 10, 17, 3) }],
+        ["c", "path", { d: rr(7, 6.5, 4, 3.5, 1.25), anim: "pulse", delay: 0.1 }],
         ["l", "path", { d: "M14 12.5a2 2 0 0 1 2 2V17a1.875 1.875 0 0 0 3.75 0V8.5" }],
         // the nozzle hangs on its hook and sways
         ["k", "path", { d: rr(18.5, 5, 2.5, 5, 1.25), anim: "swing", deg: 10, origin: "19.75 5" }],
@@ -152,7 +151,7 @@
     },
     parking: {
       els: [
-        ["s", "path", { d: rr(3.5, 3.5, 17, 17, 4) }],
+        ["s", "path", { d: rr(3.5, 3.5, 17, 17, 5) }],
         // the P pulls into its bay and settles
         ["c", "path", { d: "M9.5 16.5v-9h3.25a2.75 2.75 0 0 1 0 5.5H9.5", anim: "enter", x: -3 }],
       ],
@@ -179,20 +178,20 @@
     },
     mountain: {
       els: [
-        // the sun rises from behind the ridge
-        ["s", "circle", { cx: 18.5, cy: 5, r: 2, anim: "enter", y: 3, delay: 0.05 }],
-        ["k", "path", { d: soft([[3, 19.5, 1.25], [9, 6, 2.25], [12.75, 12.5, 0.75], [15.5, 9, 2], [21, 19.5, 1.25]]) }],
+        ["s", "circle", { cx: 18.75, cy: 5.25, r: 1.95, anim: "lift", y: -2.5 }],
+        ["s", "path", { d: "M3 17 8.5 6.5c.85-1.6 3-1.6 3.85 0L15 11.75c.85-1.65 2.85-1.75 3.75 0L21 17c.6 1.4-.25 2.5-1.75 2.5H4.75C3.25 19.5 2.4 18.4 3 17Z" }],
+        ["c", "path", { d: "M15 11.75 12.75 16", weight: 0.85, anim: "draw", delay: 0.08 }],
       ],
     },
     school: {
       els: [
         ["s", "path", { d: soft([[3.5, 20.5, 1.25], [3.5, 12, 1.25], [7.5, 12, 0.75], [12, 7.5, 1.75], [16.5, 12, 0.75], [20.5, 12, 1.25], [20.5, 20.5, 1.25]]) }],
         ["l", "path", { d: "M12 8V3" }],
-        ["s", "path", { d: soft([[12, 3, 0.5], [16, 3, 1], [16, 6, 1], [12, 6, 0.5]]), anim: "squash", origin: "12 4.5" }],
+        ["s", "path", { d: soft([[12, 3, 0.5], [16, 3, 1], [16, 6, 1], [12, 6, 0.5]]), anim: "flutter", origin: "12 4.5" }],
         ["d", "circle", { cx: 12, cy: 12.75, r: 1.25 }],
         ["d", "circle", { cx: 6.5, cy: 16, r: 1 }],
         ["d", "circle", { cx: 17.5, cy: 16, r: 1 }],
-        ["c", "path", { d: "M10.25 20.5v-2.25a1.75 1.75 0 0 1 3.5 0v2.25" }],
+        ["c", "path", { d: "M10.25 20.5v-2.25a1.75 1.75 0 0 1 3.5 0v2.25", anim: "fold", origin: "10.25 18", delay: .1 }],
       ],
     },
     factory: {
@@ -225,7 +224,7 @@
       deg: -12,
       origin: "8.5 20.5",
       els: [
-        ["s", "path", { d: rr(5, 6.5, 14, 12.5, 3) }],
+        ["s", "path", { d: rr(5, 6.5, 14, 12.5, 3.75) }],
         ["l", "path", { d: "M9.5 6.5V5a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1.5" }],
         ["c", "path", { d: "M9 10v5.5M15 10v5.5" }],
         ["l", "path", { d: "M8.5 19v1.5M15.5 19v1.5" }],
@@ -239,23 +238,21 @@
       ],
     },
     pizza: {
-      anim: "bounce",
-      y: -2.5,
-      origin: "12 21",
+      anim: "tilt", deg: 9, origin: "4.5 7",
       els: [
         ["s", "path", { d: hull([[5, 6, 1.5], [19, 6, 1.5], [12, 19.5, 1.5]]) }],
         ["c", "path", { d: "M4.25 9.25h15.5" }],
-        ["d", "circle", { cx: 10, cy: 12.25, r: 1.25 }],
-        ["d", "circle", { cx: 14, cy: 13, r: 1 }],
-        ["d", "circle", { cx: 12, cy: 16, r: 0.9 }],
+        ["d", "circle", { cx: 10, cy: 12.25, r: 1.25, anim: "typing", delay: 0.0 }],
+        ["d", "circle", { cx: 14, cy: 13, r: 1, anim: "typing", delay: 0.12 }],
+        ["d", "circle", { cx: 12, cy: 16, r: 0.9, anim: "typing", delay: 0.24 }],
       ],
     },
     cake: {
       els: [
         ["s", "path", { d: hull([[12, 4, 0.75], [12, 6, 1.5]]), anim: "wiggle", deg: 14, origin: "12 7.5" }],
         ["l", "path", { d: "M12 10.5v2" }],
-        ["s", "path", { d: rr(4, 12.5, 16, 8, 2.5) }],
-        ["c", "path", { d: "M4 15.5q2 2 4 0q2 2 4 0q2 2 4 0q2 2 4 0" }],
+        ["s", "path", { d: rr(4, 12.5, 16, 8, 3) }],
+        ["c", "path", { d: "M4 15.5q2 2 4 0q2 2 4 0q2 2 4 0q2 2 4 0", anim: "draw", delay: .1 }],
         ["l", "path", { d: "M3 20.5h18" }],
       ],
     },
@@ -290,7 +287,7 @@
     },
     beer: {
       els: [
-        ["s", "path", { d: rr(4.5, 9.5, 11, 11.5, 2.5) }],
+        ["s", "path", { d: rr(4.5, 9.5, 11, 11.5, 3) }],
         ["l", "path", { d: "M15.5 13h1.5a2.5 2.5 0 0 1 2.5 2.5v1a2.5 2.5 0 0 1-2.5 2.5h-1.5" }],
         ["c", "path", { d: "M8.25 14.5v3.5M11.75 14.5v3.5" }],
         ["k", "path", { d: puffs([[6.75, 8.5, 2.5], [10.5, 6.75, 3], [14.25, 8.5, 2.5]], 10.5), anim: "squash", origin: "10.5 10.5" }],
@@ -312,12 +309,9 @@
       ],
     },
     croissant: {
-      // a fresh crescent puffs up
-      anim: "squash",
-      origin: "12 19",
       els: [
         ["s", "path", { d: CROISSANT }],
-        ["c", "path", { d: `M${pol(CRO_A[1], CRO_RI)}A9 9 0 0 0 ${pol(CRO_A[1], CRO_RO[1])}M${pol(CRO_A[2], CRO_RI)}A9 9 0 0 1 ${pol(CRO_A[2], CRO_RO[2])}` }],
+        ["c", "path", { d: `M${pol(CRO_A[1], CRO_RI)}A9 9 0 0 0 ${pol(CRO_A[1], CRO_RO[1])}M${pol(CRO_A[2], CRO_RI)}A9 9 0 0 1 ${pol(CRO_A[2], CRO_RO[2])}`, anim: "trace" }],
       ],
     },
     carrot: {
@@ -326,7 +320,7 @@
         ["l", "path", { d: "M17.9 6.1 20.75 3.25", anim: "wiggle", deg: 15, origin: "17.9 6.1", delay: 0.06 }],
         ["l", "path", { d: "M17.9 6.1 21.25 6.5", anim: "wiggle", deg: 15, origin: "17.9 6.1", delay: 0.12 }],
         ["k", "path", { d: hull([[15.75, 8.25, 3.75], [5.25, 18.75, 1.5]]) }],
-        ["c", "path", { d: "M14.33 13.91 12.9 12.48M7.7 12.92 8.76 13.98" }],
+        ["c", "path", { d: "M14.33 13.91 12.9 12.48M7.7 12.92 8.76 13.98", anim: "draw", delay: .12 }],
       ],
     },
     soup: {

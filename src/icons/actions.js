@@ -25,7 +25,7 @@
     }).join("") + "Z";
   };
   // Rounded rect as a path (x/y attrs are reserved for motion params).
-  const rr = (x, y, w, h, r) => `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1-${r} ${r}h-${w - 2 * r}a${r} ${r} 0 0 1-${r}-${r}v-${h - 2 * r}a${r} ${r} 0 0 1 ${r}-${r}Z`;
+  const rr = Icons.roundRect;
   // Circular arrow around (cx, cy) from angle a0 to a1 (degrees, y-down; a1 > a0 = clockwise),
   // 90° open head at a1 aimed along the chord of the last 25° so it follows the curve.
   const pt = (a, r, cx, cy) => [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)];
@@ -38,18 +38,18 @@
       `M${arm(1)}L${f(x1)} ${f(y1)}L${arm(-1)}`;
   };
 
-  const N = (x, y, delay) => ({ anim: "nudge", x, y, ...(delay ? { delay } : {}) });
-  const SQ = rr(3.5, 3.5, 17, 17, 4);
+  const N = (x, y, delay) => ({ anim: "glide", x, y, ...(delay ? { delay } : {}) });
+  const SQ = rr(3.5, 3.5, 17, 17, 5);
   const STEP = [[4.5, 5, 1.5], [4.5, 19, 1.5], [15, 12, 1.5]];
   const flipX = (pts) => pts.map(([x, y, r]) => [24 - x, y, r]);
-  // Box with a gap in its lid for the arrow to pass through.
-  const BOX = "M9 9.5H7a3.5 3.5 0 0 0-3.5 3.5v4A3.5 3.5 0 0 0 7 20.5h10a3.5 3.5 0 0 0 3.5-3.5v-4A3.5 3.5 0 0 0 17 9.5h-2";
+  // Open tray leaves the full arrowhead clear during travel.
+  const BOX = "M3.5 11.5v5a3.5 3.5 0 0 0 3.5 3.5h10a3.5 3.5 0 0 0 3.5-3.5v-5";
   const ARCHIVE_BODY = "M4.5 9h15v8a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z";
   const ARCHIVE_LID = "M4.5 4h15A1.5 1.5 0 0 1 21 5.5v2A1.5 1.5 0 0 1 19.5 9h-15A1.5 1.5 0 0 1 3 7.5v-2A1.5 1.5 0 0 1 4.5 4Z";
 
   Icons.define("actions", {
-    "arrow-up-left": { els: [["l", "path", { d: "M17.5 17.5l-11-11M15 6.5H6.5V15", ...N(-2.25, -2.25) }]] },
-    "arrow-down-right": { els: [["l", "path", { d: "M6.5 6.5l11 11M9 17.5h8.5V9", ...N(2.25, 2.25) }]] },
+    "arrow-up-left": { els: [["l", "path", { d: "M17.5 17.5L7.0 7.0M15 6.5h-6.5q-2 0 -2 2v6.5", ...N(-2.25, -2.25) }]] },
+    "arrow-down-right": { els: [["l", "path", { d: "M6.5 6.5L17.0 17.0M9 17.5h6.5q2 0 2 -2v-6.5", ...N(2.25, 2.25) }]] },
     // two halves overlap in the middle, so pulling apart stretches the shaft without a gap
     "arrow-left-right": {
       els: [
@@ -70,26 +70,26 @@
     // leading chevron goes first, the trailing one follows
     "chevrons-up": {
       els: [
-        ["l", "path", { d: "M6.5 18.25l5.5-5.5 5.5 5.5", ...N(0, -2.5, 0.08) }],
-        ["l", "path", { d: "M6.5 11.25l5.5-5.5 5.5 5.5", ...N(0, -2.5) }],
+        ["l", "path", { d: "M6.5 18.25l4-4q1.5-1.5 3 0l4 4", ...N(0, -2.5, 0.08) }],
+        ["l", "path", { d: "M6.5 11.25l4-4q1.5-1.5 3 0l4 4", ...N(0, -2.5) }],
       ],
     },
     "chevrons-down": {
       els: [
-        ["l", "path", { d: "M6.5 5.75l5.5 5.5 5.5-5.5", ...N(0, 2.5, 0.08) }],
-        ["l", "path", { d: "M6.5 12.75l5.5 5.5 5.5-5.5", ...N(0, 2.5) }],
+        ["l", "path", { d: "M6.5 5.75l4 4q1.5 1.5 3 0l4-4", ...N(0, 2.5, 0.08) }],
+        ["l", "path", { d: "M6.5 12.75l4 4q1.5 1.5 3 0l4-4", ...N(0, 2.5) }],
       ],
     },
     // chevron runs up to the wall, the wall gives a little
     "chevron-first": {
       els: [
-        ["l", "path", { d: "M17.5 6l-6 6 6 6", ...N(-2, 0) }],
+        ["l", "path", { d: "M17.5 6l-4.5 4.5q-1.5 1.5 0 3l4.5 4.5", ...N(-2, 0) }],
         ["l", "path", { d: "M6.5 6v12", ...N(-1, 0, 0.1) }],
       ],
     },
     "chevron-last": {
       els: [
-        ["l", "path", { d: "M6.5 6l6 6-6 6", ...N(2, 0) }],
+        ["l", "path", { d: "M6.5 6l4.5 4.5q1.5 1.5 0 3l-4.5 4.5", ...N(2, 0) }],
         ["l", "path", { d: "M17.5 6v12", ...N(1, 0, 0.1) }],
       ],
     },
@@ -121,48 +121,49 @@
     },
     "filter-x": {
       els: [
-        ["s", "path", { d: soft([[3, 4.5, 1.75], [16, 4.5, 1.75], [10.75, 10.75, 1.5], [10.75, 20, 1.25], [7.25, 20, 1.25], [7.25, 10.75, 1.5]]), anim: "squash", origin: "9.5 4.5" }],
-        ["l", "path", { d: "M15 14l5 5M20 14l-5 5", anim: "turn", deg: 90, origin: "17.5 16.5", delay: 0.06 }],
+        ["s", "path", { d: "M5 5.25h10.5c1.6 0 2.4 1.9 1.3 3.1l-4.25 4.5q-.8.85-.8 2V17q0 1.1-1.1 1.55l-1 .4A1.4 1.4 0 0 1 7.75 17.6v-3q0-1.1-.7-2L3.6 8.2c-1-1.25-.2-2.95 1.4-2.95Z", anim: "squash", origin: "10 18", delay: 0.1 }],
+        ["l", "path", { d: "M16.25 14.25l4.5 4.5M20.75 14.25l-4.5 4.5", anim: "turn", deg: 90, origin: "18.5 16.5" }],
       ],
     },
     delete: {
+      anim: "press", origin: "12 18",
       els: [
         ["s", "path", { d: soft([[3, 12, 2], [8.5, 5, 2.5], [21, 5, 3.5], [21, 19, 3.5], [8.5, 19, 2.5]]) }],
-        ["c", "path", { d: "M12 9.5l5 5M17 9.5l-5 5", anim: "shake", x: 1.25 }],
+        ["c", "path", { d: "M12 9.5l5 5M17 9.5l-5 5", anim: "turn", deg: 90, origin: "14.5 12" }],
       ],
     },
     // old box top-left, new box bottom-right, arrows trade places along the circle
     replace: {
       els: [
-        ["s", "path", { d: rr(3.5, 3.5, 6.5, 6.5, 2) }],
-        ["s", "path", { d: rr(14, 14, 6.5, 6.5, 2) }],
+        ["s", "path", { d: rr(3.5, 3.5, 6.5, 6.5, 2.25) }],
+        ["s", "path", { d: rr(14, 14, 6.5, 6.5, 2.25) }],
         ["l", "path", { d: arc(-80, -12, 7.5, 3.5), ...N(0.4, 1.25) }],
         ["l", "path", { d: arc(100, 168, 7.5, 3.5), ...N(-0.4, -1.25) }],
       ],
     },
     import: {
       els: [
-        ["l", "path", { d: "M12 3v12M8.5 11.5L12 15l3.5-3.5", ...N(0, 2.5) }],
-        ["l", "path", { d: BOX, anim: "squash", origin: "12 20.5", delay: 0.2 }],
+        ["l", "path", { d: "M12 3.5v10.25M8 9.75l4 4 4-4", anim: "glide", y: 1.9 }],
+        ["l", "path", { d: BOX, anim: "squash", origin: "12 20", delay: 0.21 }],
       ],
     },
     export: {
       els: [
-        ["l", "path", { d: "M12 15V3M8.5 6.5L12 3l3.5 3.5", ...N(0, -3) }],
-        ["l", "path", { d: BOX }],
+        ["l", "path", { d: "M12 13.75V3.5M8 7.5l4-4 4 4", anim: "glide", y: -2 }],
+        ["l", "path", { d: BOX, anim: "squash", origin: "12 20" }],
       ],
     },
     "archive-restore": {
       els: [
         ["s", "path", { d: ARCHIVE_BODY }],
         ["c", "path", { d: "M12 17.25V12.5M9.75 14.75L12 12.5l2.25 2.25", ...N(0, -1, 0.1) }],
-        ["k", "path", { d: ARCHIVE_LID, anim: "bounce", y: -2.5, origin: "12 9" }],
+        ["k", "path", { d: ARCHIVE_LID, anim: "lift", y: -2.5, origin: "12 9" }],
       ],
     },
     "copy-check": {
       els: [
-        ["s", "path", { d: rr(3.5, 3.5, 12, 12, 3), ...N(-1.5, -1.5) }],
-        ["k", "path", { d: rr(8.5, 8.5, 12, 12, 3) }],
+        ["s", "path", { d: rr(3.5, 3.5, 12, 12, 3.75), ...N(-1.5, -1.5) }],
+        ["k", "path", { d: rr(8.5, 8.5, 12, 12, 3.75) }],
         ["c", "path", { d: "M11.75 14.75l2 2 3.75-3.75", anim: "draw", delay: 0.12 }],
       ],
     },

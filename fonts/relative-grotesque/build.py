@@ -1,9 +1,9 @@
 """Build Relative Grotesque from Inter Tight (SIL OFL 1.1).
 
 Twists vs. upstream:
-- glyphs drawn 10% larger per em (Neue Montreal-like size and set width)
+- slightly enlarged text face with softened stroke ends
 - named weights sit 60 units heavier (Regular = 460) for a denser book weight
-- open digits (ss01) on by default
+- open digits, a single-storey a and a curved foot on l
 Usage: python3 build.py <src_dir>  (src_dir holds InterTight[wght].ttf + Italic)
 """
 import sys
@@ -12,9 +12,11 @@ from pathlib import Path
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.scaleUpem import scale_upem
 
-SCALE = 1.10
+SCALE = 1.035
 WEIGHT_SHIFT = {200: 260, 300: 360, 400: 460, 500: 560, 600: 660, 700: 760, 800: 860}
-OUT = Path(__file__).parent
+OUT = Path(__file__).resolve().parent
+sys.path.insert(0, str(OUT.parent))
+from terminals import round_terminals
 
 
 def bake_feature(font, tag):
@@ -43,20 +45,24 @@ def shift_weights(font):
 
 src = Path(sys.argv[1])
 for style in ("", "-Italic"):
-    font = TTFont(src / f"InterTight{style}[wght].ttf")
+    font = TTFont(src / f"InterTight{style}[wght].ttf", recalcTimestamp=False)
     upm = font["head"].unitsPerEm
     font["head"].unitsPerEm = round(upm / SCALE)
     scale_upem(font, upm)
-    bake_feature(font, "ss01")
+    for feature in ("ss01", "cv05", "cv11"):
+        bake_feature(font, feature)
+    round_terminals(font, reach=36)
     shift_weights(font)
 
+    if "DSIG" in font:
+        del font["DSIG"]
     for rec in font["name"].names:
         s = rec.toUnicode().replace("Inter Tight", "Relative Grotesque").replace("InterTight", "RelativeGrotesque")
         if rec.nameID == 0:
             s += " Relative Grotesque modifications Copyright 2026 Will Kusch."
         rec.string = s
 
-    stem = f"RelativeGrotesque{style}[wght]"
+    stem = f"RelativeGrotesque{style}-Variable"
     font.save(OUT / f"{stem}.ttf")
     font.flavor = "woff2"
     font.save(OUT / f"{stem}.woff2")

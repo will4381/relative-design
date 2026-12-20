@@ -39,6 +39,8 @@ import i_chevronRight from "./icons/chevron-right.js";
 import i_chevronsUpDown from "./icons/chevrons-up-down.js";
 import i_chevronDoubleRight from "./icons/chevron-double-right.js";
 import i_chevronDoubleLeft from "./icons/chevron-double-left.js";
+import i_arrowCircleLeft from "./icons/arrow-circle-left.js";
+import i_arrowCircleDown from "./icons/arrow-circle-down.js";
 import i_arrowCircleRight from "./icons/arrow-circle-right.js";
 import i_arrowCircleUp from "./icons/arrow-circle-up.js";
 import i_refresh from "./icons/refresh.js";
@@ -166,6 +168,35 @@ import i_anthropic from "./icons/anthropic.js";
 import i_chrome from "./icons/chrome.js";
 import i_safari from "./icons/safari.js";
 import i_firefox from "./icons/firefox.js";
+import i_vercel from "./icons/vercel.js";
+import i_linear from "./icons/linear.js";
+import i_supabase from "./icons/supabase.js";
+import i_framer from "./icons/framer.js";
+import i_asana from "./icons/asana.js";
+import i_trello from "./icons/trello.js";
+import i_bitbucket from "./icons/bitbucket.js";
+import i_git from "./icons/git.js";
+import i_vscode from "./icons/vscode.js";
+import i_soundcloud from "./icons/soundcloud.js";
+import i_vimeo from "./icons/vimeo.js";
+import i_adobe from "./icons/adobe.js";
+import i_premierePro from "./icons/premiere-pro.js";
+import i_afterEffects from "./icons/after-effects.js";
+import i_behance from "./icons/behance.js";
+import i_kick from "./icons/kick.js";
+import i_cent from "./icons/cent.js";
+import i_coinBitcoin from "./icons/coin-bitcoin.js";
+import i_coinEuro from "./icons/coin-euro.js";
+import i_coinPound from "./icons/coin-pound.js";
+import i_coinYen from "./icons/coin-yen.js";
+import i_coinRupee from "./icons/coin-rupee.js";
+import i_coinCent from "./icons/coin-cent.js";
+import i_coinPlus from "./icons/coin-plus.js";
+import i_coinMinus from "./icons/coin-minus.js";
+import i_coinCheck from "./icons/coin-check.js";
+import i_contactless from "./icons/contactless.js";
+import i_payout from "./icons/payout.js";
+import i_banknoteStack from "./icons/banknote-stack.js";
 import i_dollar from "./icons/dollar.js";
 import i_euro from "./icons/euro.js";
 import i_poundSterling from "./icons/pound-sterling.js";
@@ -250,6 +281,38 @@ import i_satelliteDish from "./icons/satellite-dish.js";
 import i_antenna from "./icons/antenna.js";
 import i_signal from "./icons/signal.js";
 import i_vibrate from "./icons/vibrate.js";
+import i_timeline from "./icons/timeline.js";
+import i_trackPlus from "./icons/track-plus.js";
+import i_timelineMarker from "./icons/timeline-marker.js";
+import i_playhead from "./icons/playhead.js";
+import i_trimStart from "./icons/trim-start.js";
+import i_trimEnd from "./icons/trim-end.js";
+import i_splitClip from "./icons/split-clip.js";
+import i_rippleDelete from "./icons/ripple-delete.js";
+import i_keyframe from "./icons/keyframe.js";
+import i_keyframePlus from "./icons/keyframe-plus.js";
+import i_keyframeMinus from "./icons/keyframe-minus.js";
+import i_frameBack from "./icons/frame-back.js";
+import i_frameForward from "./icons/frame-forward.js";
+import i_loopPlayback from "./icons/loop-playback.js";
+import i_inPoint from "./icons/in-point.js";
+import i_outPoint from "./icons/out-point.js";
+import i_clapperboard from "./icons/clapperboard.js";
+import i_aspectRatio from "./icons/aspect-ratio.js";
+import i_flipHorizontal from "./icons/flip-horizontal.js";
+import i_flipVertical from "./icons/flip-vertical.js";
+import i_safeArea from "./icons/safe-area.js";
+import i_transition from "./icons/transition.js";
+import i_fadeIn from "./icons/fade-in.js";
+import i_fadeOut from "./icons/fade-out.js";
+import i_crossfade from "./icons/crossfade.js";
+import i_audioMixer from "./icons/audio-mixer.js";
+import i_stereoLevels from "./icons/stereo-levels.js";
+import i_recordCircle from "./icons/record-circle.js";
+import i_playbackSpeed from "./icons/playback-speed.js";
+import i_speedRamp from "./icons/speed-ramp.js";
+import i_motionPath from "./icons/motion-path.js";
+import i_colorGrading from "./icons/color-grading.js";
 import i_bold from "./icons/bold.js";
 import i_italic from "./icons/italic.js";
 import i_underline from "./icons/underline.js";
@@ -308,6 +371,72 @@ import i_cpu from "./icons/cpu.js";
 import i_hash from "./icons/hash.js";
 import i_command from "./icons/command.js";
 import i_qrCode from "./icons/qr-code.js";
+import i_flagUs from "./icons/flag-us.js";
+import i_flagCa from "./icons/flag-ca.js";
+import i_flagMx from "./icons/flag-mx.js";
+import i_flagBr from "./icons/flag-br.js";
+import i_flagAr from "./icons/flag-ar.js";
+import i_flagCl from "./icons/flag-cl.js";
+import i_flagCo from "./icons/flag-co.js";
+import i_flagPe from "./icons/flag-pe.js";
+import i_flagCr from "./icons/flag-cr.js";
+import i_flagCu from "./icons/flag-cu.js";
+import i_flagJm from "./icons/flag-jm.js";
+import i_flagGb from "./icons/flag-gb.js";
+import i_flagEu from "./icons/flag-eu.js";
+import i_flagFr from "./icons/flag-fr.js";
+import i_flagDe from "./icons/flag-de.js";
+import i_flagIt from "./icons/flag-it.js";
+import i_flagIe from "./icons/flag-ie.js";
+import i_flagBe from "./icons/flag-be.js";
+import i_flagNl from "./icons/flag-nl.js";
+import i_flagLu from "./icons/flag-lu.js";
+import i_flagEs from "./icons/flag-es.js";
+import i_flagPt from "./icons/flag-pt.js";
+import i_flagCh from "./icons/flag-ch.js";
+import i_flagAt from "./icons/flag-at.js";
+import i_flagDk from "./icons/flag-dk.js";
+import i_flagSe from "./icons/flag-se.js";
+import i_flagFi from "./icons/flag-fi.js";
+import i_flagNo from "./icons/flag-no.js";
+import i_flagIs from "./icons/flag-is.js";
+import i_flagPl from "./icons/flag-pl.js";
+import i_flagUa from "./icons/flag-ua.js";
+import i_flagCz from "./icons/flag-cz.js";
+import i_flagHu from "./icons/flag-hu.js";
+import i_flagBg from "./icons/flag-bg.js";
+import i_flagRo from "./icons/flag-ro.js";
+import i_flagRu from "./icons/flag-ru.js";
+import i_flagEe from "./icons/flag-ee.js";
+import i_flagLv from "./icons/flag-lv.js";
+import i_flagLt from "./icons/flag-lt.js";
+import i_flagGr from "./icons/flag-gr.js";
+import i_flagTr from "./icons/flag-tr.js";
+import i_flagJp from "./icons/flag-jp.js";
+import i_flagCn from "./icons/flag-cn.js";
+import i_flagIn from "./icons/flag-in.js";
+import i_flagKr from "./icons/flag-kr.js";
+import i_flagTw from "./icons/flag-tw.js";
+import i_flagId from "./icons/flag-id.js";
+import i_flagSg from "./icons/flag-sg.js";
+import i_flagMy from "./icons/flag-my.js";
+import i_flagTh from "./icons/flag-th.js";
+import i_flagVn from "./icons/flag-vn.js";
+import i_flagPh from "./icons/flag-ph.js";
+import i_flagPk from "./icons/flag-pk.js";
+import i_flagBd from "./icons/flag-bd.js";
+import i_flagAe from "./icons/flag-ae.js";
+import i_flagIl from "./icons/flag-il.js";
+import i_flagQa from "./icons/flag-qa.js";
+import i_flagKw from "./icons/flag-kw.js";
+import i_flagAu from "./icons/flag-au.js";
+import i_flagNz from "./icons/flag-nz.js";
+import i_flagNg from "./icons/flag-ng.js";
+import i_flagGh from "./icons/flag-gh.js";
+import i_flagCi from "./icons/flag-ci.js";
+import i_flagSn from "./icons/flag-sn.js";
+import i_flagCm from "./icons/flag-cm.js";
+import i_flagZa from "./icons/flag-za.js";
 import i_sun from "./icons/sun.js";
 import i_moon from "./icons/moon.js";
 import i_cloudRain from "./icons/cloud-rain.js";
@@ -402,12 +531,21 @@ import i_shift from "./icons/shift.js";
 import i_control from "./icons/control.js";
 import i_escape from "./icons/escape.js";
 import i_tab from "./icons/tab.js";
+import i_backspace from "./icons/backspace.js";
+import i_tabBack from "./icons/tab-back.js";
 import i_deleteForward from "./icons/delete-forward.js";
 import i_capsLock from "./icons/caps-lock.js";
 import i_eject from "./icons/eject.js";
 import i_fn from "./icons/fn.js";
 import i_windows from "./icons/windows.js";
 import i_keycap from "./icons/keycap.js";
+import i_keyBack from "./icons/key-back.js";
+import i_keyEnter from "./icons/key-enter.js";
+import i_keycapPlus from "./icons/keycap-plus.js";
+import i_keycapMinus from "./icons/keycap-minus.js";
+import i_keySlash from "./icons/key-slash.js";
+import i_keySearch from "./icons/key-search.js";
+import i_keyGlobe from "./icons/key-globe.js";
 import i_keyCommand from "./icons/key-command.js";
 import i_keyOption from "./icons/key-option.js";
 import i_keyShift from "./icons/key-shift.js";
@@ -672,6 +810,8 @@ export const icons = {
   "chevrons-up-down": i_chevronsUpDown,
   "chevron-double-right": i_chevronDoubleRight,
   "chevron-double-left": i_chevronDoubleLeft,
+  "arrow-circle-left": i_arrowCircleLeft,
+  "arrow-circle-down": i_arrowCircleDown,
   "arrow-circle-right": i_arrowCircleRight,
   "arrow-circle-up": i_arrowCircleUp,
   "refresh": i_refresh,
@@ -799,6 +939,35 @@ export const icons = {
   "chrome": i_chrome,
   "safari": i_safari,
   "firefox": i_firefox,
+  "vercel": i_vercel,
+  "linear": i_linear,
+  "supabase": i_supabase,
+  "framer": i_framer,
+  "asana": i_asana,
+  "trello": i_trello,
+  "bitbucket": i_bitbucket,
+  "git": i_git,
+  "vscode": i_vscode,
+  "soundcloud": i_soundcloud,
+  "vimeo": i_vimeo,
+  "adobe": i_adobe,
+  "premiere-pro": i_premierePro,
+  "after-effects": i_afterEffects,
+  "behance": i_behance,
+  "kick": i_kick,
+  "cent": i_cent,
+  "coin-bitcoin": i_coinBitcoin,
+  "coin-euro": i_coinEuro,
+  "coin-pound": i_coinPound,
+  "coin-yen": i_coinYen,
+  "coin-rupee": i_coinRupee,
+  "coin-cent": i_coinCent,
+  "coin-plus": i_coinPlus,
+  "coin-minus": i_coinMinus,
+  "coin-check": i_coinCheck,
+  "contactless": i_contactless,
+  "payout": i_payout,
+  "banknote-stack": i_banknoteStack,
   "dollar": i_dollar,
   "euro": i_euro,
   "pound-sterling": i_poundSterling,
@@ -883,6 +1052,38 @@ export const icons = {
   "antenna": i_antenna,
   "signal": i_signal,
   "vibrate": i_vibrate,
+  "timeline": i_timeline,
+  "track-plus": i_trackPlus,
+  "timeline-marker": i_timelineMarker,
+  "playhead": i_playhead,
+  "trim-start": i_trimStart,
+  "trim-end": i_trimEnd,
+  "split-clip": i_splitClip,
+  "ripple-delete": i_rippleDelete,
+  "keyframe": i_keyframe,
+  "keyframe-plus": i_keyframePlus,
+  "keyframe-minus": i_keyframeMinus,
+  "frame-back": i_frameBack,
+  "frame-forward": i_frameForward,
+  "loop-playback": i_loopPlayback,
+  "in-point": i_inPoint,
+  "out-point": i_outPoint,
+  "clapperboard": i_clapperboard,
+  "aspect-ratio": i_aspectRatio,
+  "flip-horizontal": i_flipHorizontal,
+  "flip-vertical": i_flipVertical,
+  "safe-area": i_safeArea,
+  "transition": i_transition,
+  "fade-in": i_fadeIn,
+  "fade-out": i_fadeOut,
+  "crossfade": i_crossfade,
+  "audio-mixer": i_audioMixer,
+  "stereo-levels": i_stereoLevels,
+  "record-circle": i_recordCircle,
+  "playback-speed": i_playbackSpeed,
+  "speed-ramp": i_speedRamp,
+  "motion-path": i_motionPath,
+  "color-grading": i_colorGrading,
   "bold": i_bold,
   "italic": i_italic,
   "underline": i_underline,
@@ -941,6 +1142,72 @@ export const icons = {
   "hash": i_hash,
   "command": i_command,
   "qr-code": i_qrCode,
+  "flag-us": i_flagUs,
+  "flag-ca": i_flagCa,
+  "flag-mx": i_flagMx,
+  "flag-br": i_flagBr,
+  "flag-ar": i_flagAr,
+  "flag-cl": i_flagCl,
+  "flag-co": i_flagCo,
+  "flag-pe": i_flagPe,
+  "flag-cr": i_flagCr,
+  "flag-cu": i_flagCu,
+  "flag-jm": i_flagJm,
+  "flag-gb": i_flagGb,
+  "flag-eu": i_flagEu,
+  "flag-fr": i_flagFr,
+  "flag-de": i_flagDe,
+  "flag-it": i_flagIt,
+  "flag-ie": i_flagIe,
+  "flag-be": i_flagBe,
+  "flag-nl": i_flagNl,
+  "flag-lu": i_flagLu,
+  "flag-es": i_flagEs,
+  "flag-pt": i_flagPt,
+  "flag-ch": i_flagCh,
+  "flag-at": i_flagAt,
+  "flag-dk": i_flagDk,
+  "flag-se": i_flagSe,
+  "flag-fi": i_flagFi,
+  "flag-no": i_flagNo,
+  "flag-is": i_flagIs,
+  "flag-pl": i_flagPl,
+  "flag-ua": i_flagUa,
+  "flag-cz": i_flagCz,
+  "flag-hu": i_flagHu,
+  "flag-bg": i_flagBg,
+  "flag-ro": i_flagRo,
+  "flag-ru": i_flagRu,
+  "flag-ee": i_flagEe,
+  "flag-lv": i_flagLv,
+  "flag-lt": i_flagLt,
+  "flag-gr": i_flagGr,
+  "flag-tr": i_flagTr,
+  "flag-jp": i_flagJp,
+  "flag-cn": i_flagCn,
+  "flag-in": i_flagIn,
+  "flag-kr": i_flagKr,
+  "flag-tw": i_flagTw,
+  "flag-id": i_flagId,
+  "flag-sg": i_flagSg,
+  "flag-my": i_flagMy,
+  "flag-th": i_flagTh,
+  "flag-vn": i_flagVn,
+  "flag-ph": i_flagPh,
+  "flag-pk": i_flagPk,
+  "flag-bd": i_flagBd,
+  "flag-ae": i_flagAe,
+  "flag-il": i_flagIl,
+  "flag-qa": i_flagQa,
+  "flag-kw": i_flagKw,
+  "flag-au": i_flagAu,
+  "flag-nz": i_flagNz,
+  "flag-ng": i_flagNg,
+  "flag-gh": i_flagGh,
+  "flag-ci": i_flagCi,
+  "flag-sn": i_flagSn,
+  "flag-cm": i_flagCm,
+  "flag-za": i_flagZa,
   "sun": i_sun,
   "moon": i_moon,
   "cloud-rain": i_cloudRain,
@@ -1035,12 +1302,21 @@ export const icons = {
   "control": i_control,
   "escape": i_escape,
   "tab": i_tab,
+  "backspace": i_backspace,
+  "tab-back": i_tabBack,
   "delete-forward": i_deleteForward,
   "caps-lock": i_capsLock,
   "eject": i_eject,
   "fn": i_fn,
   "windows": i_windows,
   "keycap": i_keycap,
+  "key-back": i_keyBack,
+  "key-enter": i_keyEnter,
+  "keycap-plus": i_keycapPlus,
+  "keycap-minus": i_keycapMinus,
+  "key-slash": i_keySlash,
+  "key-search": i_keySearch,
+  "key-globe": i_keyGlobe,
   "key-command": i_keyCommand,
   "key-option": i_keyOption,
   "key-shift": i_keyShift,

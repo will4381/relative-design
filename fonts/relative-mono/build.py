@@ -1,8 +1,8 @@
 """Build Relative Mono from JetBrains Mono (SIL OFL 1.1).
 
-Twists vs. upstream, toward an engineered, Berkeley-Mono-like feel:
-- every quarter-turn curve is pulled toward its corner, so bowls read squarer and more mechanical
-- glyphs are narrowed inside the cell for more air between letters and a lighter colour
+Drawing choices:
+- open up the bowls, soften the terminals and retain the fixed 600-unit cell
+- keep the stroke rhythm consistent across upright and italic
 - the zero's centre dot becomes a short diagonal slash floating inside the bowl
 - coding ligatures removed (`!=` stays `!=`)
 Usage: python3 build.py <src_dir>  (src_dir holds JetBrainsMono[wght].ttf + -Italic)
@@ -15,12 +15,14 @@ from pathlib import Path
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import ttProgram
 
-OUT = Path(__file__).parent
-SLASH_DEGREES = 24  # leans right, like "/"
-SLASH_EXTEND = 92  # font units added to each end of the dot
+OUT = Path(__file__).resolve().parent
+sys.path.insert(0, str(OUT.parent))
+from terminals import round_terminals
+SLASH_DEGREES = 29  # leans right, like "/"
+SLASH_EXTEND = 74  # font units added to each end of the dot
 SLASH_WIDTH = 0.72  # slimmer across, near stem weight
-SQUARE = float(sys.argv[2]) if len(sys.argv) > 2 else 0.24  # how far quarter-curves move toward their corner
-NARROW = float(sys.argv[3]) if len(sys.argv) > 3 else 0.96  # horizontal scale about the cell centre
+SQUARE = float(sys.argv[2]) if len(sys.argv) > 2 else 0.035  # how far quarter-curves move toward their corner
+NARROW = float(sys.argv[3]) if len(sys.argv) > 3 else 1.00  # horizontal scale about the cell centre
 CELL_CENTER = 300
 MAX_TANGENT_SKEW = 14  # degrees from horizontal/vertical still counted as axis-aligned (italics lean ~9)
 
@@ -157,7 +159,7 @@ def square_glyph(coords, arcs):
 
 
 def reshape(font):
-    """Square up curves and narrow glyphs, in the default outline and in every weight master."""
+    """Adjust the bowls and stroke width, in the default outline and in every weight master."""
     glyf, hmtx = font["glyf"], font["hmtx"]
     narrow = lambda p: (CELL_CENTER + (p[0] - CELL_CENTER) * NARROW, p[1])
 
@@ -208,21 +210,24 @@ def drop_ligatures(font):
 
 src = Path(sys.argv[1])
 for style in ("", "-Italic"):
-    font = TTFont(src / f"JetBrainsMono{style}[wght].ttf")
+    font = TTFont(src / f"JetBrainsMono{style}[wght].ttf", recalcTimestamp=False)
     peaks = {tuple(sorted(v.axes.items())) for vs in font["gvar"].variations.values() for v in vs}
     assert all(p[0][1][0] in (0, -1) and p[0][1][2] in (0, 1) for p in peaks), f"expected simple masters, got {peaks}"
     slash_zero(font)
     reshape(font)
+    round_terminals(font, reach=32)
     drop_ligatures(font)
 
     font["name"].removeNames(nameID=7)  # upstream's trademark line does not apply
+    if "DSIG" in font:
+        del font["DSIG"]
     for rec in font["name"].names:
         s = rec.toUnicode().replace("JetBrains Mono", "Relative Mono").replace("JetBrainsMono", "RelativeMono")
         if rec.nameID == 0:
             s += " Relative Mono modifications Copyright 2026 Will Kusch."
         rec.string = s
 
-    stem = f"RelativeMono{style}[wght]"
+    stem = f"RelativeMono{style}-Variable"
     font.save(OUT / f"{stem}.ttf")
     font.flavor = "woff2"
     font.save(OUT / f"{stem}.woff2")

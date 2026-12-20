@@ -1,7 +1,5 @@
-// Companies: well-known marks re-drawn from grid geometry (no logo files or icon sets), proportions measured
-// against the real marks. Solid marks are closed `s` silhouettes: each path is the real shape inset by half a
-// stroke, so fill = the mark with softened corners and line = its 2px outline. Counters are evenodd holes or cuts.
-// Marks that are linear in reality (meta, airbnb, the amazon smile, uber's U) are strokes.
+// Original constructions on the 24-unit grid. Narrow counters and wordmarks use
+// lighter proportional strokes to keep the negative space open at UI sizes.
 (function () {
   const f = (v) => +v.toFixed(2);
   const rad = (d) => (d * Math.PI) / 180;
@@ -29,14 +27,7 @@
     return [p[0] + (n1[0] + n2[0]) * k, p[1] + (n1[1] + n2[1]) * k, p[2]];
   });
   const rr = (x, y, w, h, r) => `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1-${r} ${r}h-${w - 2 * r}a${r} ${r} 0 0 1-${r}-${r}v-${h - 2 * r}a${r} ${r} 0 0 1 ${r}-${r}Z`;
-  const pt = (cx, cy, rx, ry, deg) => [f(cx + rx * Math.cos(rad(deg))), f(cy + ry * Math.sin(rad(deg)))];
   const circle = (cx, cy, r) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
-  // S: two stacked elliptic bowls (an open stroke), top one opening right, bottom one opening left.
-  const S = (cx, top, rx, h) => {
-    const ry = h / 4, c1 = top + ry, c2 = top + 3 * ry;
-    const [ax, ay] = pt(cx, c1, rx, ry, -38), [bx, by] = pt(cx, c2, rx, ry, 142);
-    return `M${ax} ${ay}A${rx} ${ry} 0 1 0 ${cx} ${top + 2 * ry}A${rx} ${ry} 0 1 1 ${bx} ${by}`;
-  };
   const IN = 0.9; // inset: real edge → path centreline
 
   // ---- pen: a closed outline through vertices joined by lines, circular arcs or cubics ----
@@ -89,50 +80,6 @@
     }
     return d + "Z";
   };
-  // ---- band: a centreline of lines/arcs (tangent-continuous) thickened to half-width h, square ends filleted by r ----
-  // start [x, y]; segs: [x, y] line or {to, a, s} arc. Returns pen items.
-  const band = (start, segs, h, r = 0.4) => {
-    const pts = [start, ...segs.map((s) => (Array.isArray(s) ? s : s.to))];
-    const norm = (j, end) => { // unit normal (left of travel) at the start/end of centreline segment j
-      const s = segs[j], P = end ? pts[j + 1] : pts[j];
-      if (s.a) { const u = [(P[0] - s.a[0]), (P[1] - s.a[1])], l = Math.hypot(...u); return s.s ? [-u[0] / l, -u[1] / l] : [u[0] / l, u[1] / l]; }
-      const d = [pts[j + 1][0] - pts[j][0], pts[j + 1][1] - pts[j][1]], l = Math.hypot(...d); return [-d[1] / l, d[0] / l];
-    };
-    const off = (P, N, k) => [P[0] + N[0] * h * k, P[1] + N[1] * h * k];
-    const m = segs.length, out = [[...off(start, norm(0), 1), r]];
-    segs.forEach((s, j) => { const to = off(pts[j + 1], norm(j, true), 1); out.push(s.a ? { to, a: s.a, s: s.s } : to); });
-    out[out.length - 1] = Array.isArray(out[m]) ? [...out[m], r] : { ...out[m], r };
-    out.push([...off(pts[m], norm(m - 1, true), -1), r]);
-    for (let j = m - 1; j >= 0; j--) { const s = segs[j], to = off(pts[j], norm(j), -1); out.push(s.a ? { to, a: s.a, s: s.s ? 0 : 1 } : to); }
-    const last = out.length - 1; out[last] = Array.isArray(out[last]) ? [...out[last], r] : { ...out[last], r };
-    return out;
-  };
-
-
-  // google: thick G band (outer r 9) with its bar; terminal cut radially at -45°
-  const GOOGLE = pen([
-    [18.36, 5.64, 0.3],
-    { to: [21, 12.08], a: [12, 12], s: 0, r: 0.4 },
-    [13.37, 12.08, 0.35],
-    [13.37, 12.78, 0.35],
-    [19.91, 12.78],
-    { to: [17.62, 6.38], a: [12, 12], s: 1, r: 0.3 },
-  ]);
-
-  // apple: two top lobes, round bite on the right, narrower bottom with a soft dip; leaf angled up-right
-  const APPLE = pen([
-    { to: [12, 9.05], c: [10.2, 8.1, 11.2, 8.45] },
-    { to: [15.5, 8.25], c: [13.1, 8.3, 14.3, 8.05] },
-    { to: [17.85, 9.5], c: [16.6, 8.4, 17.3, 8.85], r: 0.75 },
-    { to: [18.2, 16.3], a: [20, 12.75], s: 0, r: 0.75 },
-    { to: [15.75, 20.1], c: [17.6, 18.1, 16.9, 20] },
-    { to: [12, 19.6], c: [14.7, 20.2, 13.4, 19.6] },
-    { to: [8.25, 20.1], c: [10.6, 19.6, 9.3, 20.2] },
-    { to: [5.6, 13.75], c: [7, 20, 5.6, 17] },
-    { to: [9, 8.1], c: [5.6, 10.25, 7.2, 8.1] },
-  ]);
-  const LEAF = "M12.6 6A3.6 3.6 0 0 1 15.4 3A3.6 3.6 0 0 1 12.6 6Z";
-
   // amazon: double-storey "a" (arch, stem with a foot flick, round bowl and counter) over the smile arrow
   const AMAZON_A = pen([
     [8.8, 6.25, 0.3],
@@ -150,55 +97,13 @@
   const SMILE = `M3.5 16.5Q12.5 22.25 ${SMILE_END.join(" ")}`;
   const SMILE_HEAD = "M17.28 16.08L20.25 16.5L19.83 19.47";
 
-  // stripe: heavy italic S, two tangent bowls, square-cut terminals
-  const STRIPE = (() => {
-    const C1 = [11.25, 8.75], C2 = [12.5, 15.4], r = Math.hypot(C2[0] - C1[0], C2[1] - C1[1]) / 2, M = [(C1[0] + C2[0]) / 2, (C1[1] + C2[1]) / 2];
-    return pen(band([16.75, C1[1] - r], [[C1[0], C1[1] - r], { to: M, a: C1, s: 0 }, { to: [C2[0], C2[1] + r], a: C2, s: 1 }, [7, C2[1] + r]], 1.4, 0.5));
-  })();
-
-  // paypal: two solid italic P's, the upper-left one in front
-  const PP = (dx, dy) => pen([
-    [6.43 + dx, 16.4 + dy, 0.5],
-    [6.43 + dx, 3.9 + dy, 0.6],
-    [11.94 + dx, 3.9 + dy],
-    { to: [11.94 + dx, 11 + dy], a: [11.94 + dx, 7.45 + dy], s: 1 },
-    [8.3 + dx, 11 + dy],
-    [8.3 + dx, 16.4 + dy, 0.5],
-  ]);
-  const ITALIC = "translate(1.77 0) skewX(-8.4)";
-
   // meta: the leaning infinity; loops lean in at the top, out at the bottom (its band is our stroke weight)
   const META = "M12 11.25C13.3 9.3 14.2 7 15.6 7C17.6 7 20.05 10 20.05 13.75C20.05 15.8 19.1 17.05 17.75 17.05C16.2 17.05 14.75 15.4 12 11.25" +
     "C10.7 9.3 9.8 7 8.4 7C6.4 7 3.95 10 3.95 13.75C3.95 15.8 4.9 17.05 6.25 17.05C7.8 17.05 9.25 15.4 12 11.25Z";
 
-  // shopify: the bag in perspective (peaked top edge, folded side panel), handle, S cut into the front
-  const BAG = inset([[7.5, 7.3, 0.6], [15.1, 5.25, 0.4], [17.9, 6.45, 0.5], [19.9, 19.8, 0.6], [14.3, 20.95, 0.4], [4.1, 19.1, 0.6]], IN);
-  const onTop = (x) => { const [a, b] = BAG, t = (x - a[0]) / (b[0] - a[0]); return `${x} ${f(a[1] + t * (b[1] - a[1]))}`; };
-  const HANDLE = `M${onTop(8.9)}C9.25 4.6 10.3 3.75 11.4 3.75C12.5 3.75 12.95 4.75 ${onTop(12.75)}`;
-  const SLIT = `M${BAG[1].slice(0, 2).map(f).join(" ")}L${BAG[4].slice(0, 2).map(f).join(" ")}`;
-
-  // notion: the cube (front face open) with its serif N
-  const CUBE = soft(inset([[3.4, 4, 0.75], [15.4, 3, 0.75], [20.6, 6.5, 0.75], [20.6, 19.6, 0.75], [6.5, 20.95, 0.75], [3.4, 17.4, 0.75]], IN)) +
-    soft([[6.75, 7.5, 0.5], [18.75, 6.75, 0.5], [18.75, 18.25, 0.5], [6.75, 19, 0.5]]);
-
   // slack: four pills, each with its dot, 90° rotational symmetry
   const PILL = rr(3.9, 8.65, 6.7, 1.95, 0.975);
   const DOT = pen([[8.65, 3.9, 0.85], [10.6, 3.9, 0.85], [10.6, 5.85, 0.15], [8.65, 5.85, 0.85]]);
-
-  // airbnb: the bélo (a thin band in reality, so a stroke)
-  const BELO = "M12 16.6C13.4 15 14.4 13.8 14.4 12.6A2.4 2.4 0 0 0 9.6 12.6C9.6 13.8 10.6 15 12 16.6C13.6 18.6 15.3 20.45 16.75 20.45" +
-    "C18.6 20.45 21.01 18.53 19.95 16.6L13.3 4.5C12.77 3.54 11.23 3.54 10.7 4.5L4.05 16.6C2.99 18.53 5.4 20.45 7.25 20.45C8.7 20.45 10.4 18.6 12 16.6Z";
-
-  // dropbox: five flat rhombi in the real layout, each shrunk a little about its centre so the soft corners keep gaps
-  const RA = 2.75, RB = 1.6;
-  const rhomb = (cx, cy) => soft([[cx - RA, cy, 0.4], [cx, cy - RB, 0.2], [cx + RA, cy, 0.4], [cx, cy + RB, 0.2]]);
-
-  // openai: six round lobes around a hexagonal hole, seams swirling out from its corners
-  const LOBE_D = 5.75, LOBE_R = 3.5;
-  const DIP_M = LOBE_D * Math.cos(rad(30)) + Math.sqrt(LOBE_R ** 2 - (LOBE_D / 2) ** 2);
-  const ROSETTE = [0, 1, 2, 3, 4, 5].map((i) => `${i ? "" : `M${pt(12, 12, DIP_M, DIP_M, -60).join(" ")}`}A${LOBE_R} ${LOBE_R} 0 1 1 ${pt(12, 12, DIP_M, DIP_M, 60 * i).join(" ")}`).join("") + "Z";
-  const HOLE = soft([0, 1, 2, 3, 4, 5].map((i) => [...pt(12, 12, 3, 3, -90 + 60 * i), 0.75]));
-  const SEAMS = [0, 1, 2, 3, 4, 5].map((i) => `M${pt(12, 12, 3, 3, -90 + 60 * i).join(" ")}L${pt(12, 12, DIP_M - 0.5, DIP_M - 0.5, -60 + 60 * i).join(" ")}`).join("");
 
   // anthropic: flat-topped A with its triangular counter, and the backslash slab
   const ANTHRO_A = soft(inset([[3, 18.25, 0.6], [8, 5.7, 0.5], [10.6, 5.7, 0.5], [15.8, 18.25, 0.6], [13, 18.25, 0.3], [11.97, 15.65, 0.2], [6.83, 15.65, 0.2], [5.8, 18.25, 0.3]], IN)) +
@@ -211,38 +116,27 @@
     return `M${R(12, 8).join(" ")}L${R(12 + Math.sqrt(81 - 16), 8).join(" ")}`;
   }).join("");
 
-  // safari: long needle on the real diagonal (SW half cut), ticks round the dial clear of the needle's path
-  const NU = [Math.cos(rad(-39)), Math.sin(rad(-39))], NN = [-NU[1], NU[0]];
-  const NP = (a, b) => [12 + NU[0] * a + NN[0] * b, 12 + NU[1] * a + NN[1] * b];
-  const NEEDLE = soft([[...NP(7.25, 0), 1.2], [...NP(0, 1.6), 0.4], [...NP(-7.25, 0), 1.2], [...NP(0, -1.6), 0.4]]);
-  const NEEDLE_SW = soft([[...NP(-7.25, 0), 1.2], [...NP(0, -1.6), 0.3], [...NP(0, 1.6), 0.3]]);
-  const TICKS = [0, 30, 60, 90, 180, 210, 240, 270].map((a) => `M${pt(12, 12, 6.5, 6.5, a).join(" ")}L${pt(12, 12, 7.25, 7.25, a).join(" ")}`).join("");
-
-  // firefox: the fox wrapped round an open globe: tail spike top-left, ear top-centre, snout poking into the globe
-  const GLOBE_C = [12.4, 12.3];
-  const FOX = pen([
-    [17.21, 5.79, 0.4],
-    { to: [7.35, 5.37], a: [12, 12], s: 1, r: 1 },
-    [7.87, 10.19, 0.3],
-    [11, 10.9, 1.2],
-    [7.57, 13.59, 0.3],
-    { to: [11.96, 7.32], a: GLOBE_C, s: 0 },
-    [14.6, 3.3, 1.2],
-  ]);
+  // Safari has 32 divisions, with two covered by the compass needle.
+  const ticks = Array.from({ length: 32 }, (_, i) => {
+    if (i === 4 || i === 20) return "";
+    const a = rad(i * 11.25);
+    const point = r => `${f(12 + r * Math.cos(a))} ${f(12 + r * Math.sin(a))}`;
+    return `M${point(7.85)}L${point(i % 2 ? 7.1 : 6.45)}`;
+  }).join("");
+  const needle = "M6.9 17.8Q5.75 18.55 6.2 17.1L10.3 10.95Q10.55 10.55 10.95 10.3L17.1 6.2Q18.5 5.5 17.8 6.9L13.7 13.05Q13.45 13.45 13.05 13.7Z" +
+    "M8.15 15.85l2.4-3.55q.2.9 1.15 1.15Z";
 
   Icons.define("companies", {
     google: {
-      // a lively wind-up twist about the centre
-      anim: "tilt",
-      deg: -20,
-      origin: "12 12",
-      els: [["s", "path", { d: GOOGLE }]],
+      anim: "tilt", deg: -28, origin: "12 12",
+      els: [
+        ["s", "path", { d: "M18.25 5.5 16 7.75A5.9 5.9 0 1 0 17.7 14H12.75V10.75H21C22 17 17.75 21.25 12 21.25a9.25 9.25 0 1 1 6.25-15.75Z", weight: 0.64 }],
+      ],
     },
     "apple-logo": {
       els: [
-        ["s", "path", { d: APPLE }],
-        // the leaf flips up from its stem end and settles
-        ["s", "path", { d: LEAF, anim: "tilt", deg: -16, origin: "12.6 6" }],
+        ["s", "path", { d: "M12 7.75C9.25 6.5 6 6 4.25 9.5 2.5 13 4.25 18.25 7 20.75 8.75 22.25 10 20.5 12 20.5s3.25 1.75 5-.25q1.65-1.8 2.5-4.25c-3.25-1.5-3.75-5.75-.5-7.75Q16.75 5.5 12 7.75Z", weight: 0.77 }],
+        ["s", "path", { d: "M12.3 5.5Q12.5 2.5 15.6 2.25q-.2 2.9-3.3 3.25Z", weight: 0.57, fill: "#fff", anim: "swing", deg: -32, origin: "12.3 5.5" }],
       ],
     },
     microsoft: {
@@ -259,26 +153,25 @@
       ],
     },
     stripe: {
-      anim: "wiggle",
-      deg: 10,
-      origin: "12 12",
-      els: [["s", "path", { d: STRIPE, transform: "translate(2.12 0) skewX(-10)" }]],
+      els: [
+        // The tilted dot of the wordmark’s i, optically centered on its tile.
+        ["s", "path", { d: rr(3.25, 3.25, 17.5, 17.5, 4.25) }],
+        ["d", "path", { d: "M6.75 9.25q0-.75.75-.9l9-1.95q.75-.15.75.65v7.7q0 .75-.75.9l-9 1.95q-.75.15-.75-.65Z", anim: "hinge", origin: "12 12" }],
+      ],
     },
     paypal: {
       els: [
-        ["s", "path", { d: PP(3, 3.6), transform: ITALIC, anim: "bounce", y: -1.5, origin: "14 21", delay: 0.1 }],
-        ["k", "path", { d: PP(0, 0), transform: ITALIC, anim: "bounce", y: -1.5, origin: "6.5 17.5" }],
+        ["s", "path", { d: "M10 16.25h2c4.75 0 7.25-3.25 7.75-7.25 2.75 4.5-.75 9.5-5.75 9.5h-.75l-.5 3H9.25Z", weight: .54, anim: "glide", x: 1, y: .8 }],
+        ["s", "path", { d: "M7 3h6.25c7.5 0 5 11-1.25 11H8.5l-.75 4H4.5Z", weight: 0.75, anim: "glide", x: -.75, y: -.6, delay: 0.08 }],
       ],
     },
     shopify: {
-      anim: "bounce",
-      y: -2.5,
-      origin: "12 20.5",
+      anim: "swing", origin: "12 4", deg: 12,
       els: [
-        ["s", "path", { d: soft(BAG) }],
-        ["l", "path", { d: HANDLE }],
-        ["c", "path", { d: SLIT }],
-        ["c", "path", { d: S(9.6, 9.75, 2.2, 8), transform: "translate(2.42 0) skewX(-10)" }],
+        ["l", "path", { d: "M8 8c1-6.25 5.5-8 6-2.25M10 7q1.75-7.5 5.25-1.5", weight: 0.6 }],
+        ["s", "path", { d: "M6 8l9.5-2.75 1.5 1.5 1.5.25 2 12.75-5.5 1.5-11.25-2Z", weight: 0.66 }],
+        ["c", "path", { d: "M15.5 5.25 15 21.25", weight: 0.55 }],
+        ["c", "path", { d: "M12 10.25c-3-.9-4.75 1.5-2 3.25s.5 4.5-2.5 3", weight: 0.98 }],
       ],
     },
     figma: {
@@ -293,9 +186,10 @@
     },
     notion: {
       els: [
-        ["s", "path", { d: CUBE, "fill-rule": "evenodd" }],
-        ["l", "path", { d: "M9.5 10.25H12M13.75 10.25H16.25M9.5 16H12" }],
-        ["l", "path", { d: "M10.75 16V10.25L13.65 14.17Q15 16 15 13.73V10.25", anim: "draw" }],
+        ["s", "path", { d: "M3.25 4l12.5-.75Q16.5 3.2 17 3.75l3.75 3.5V19q0 1-.95 1L7 21q-.75 0-1.25-.75l-2.5-3.5Z", weight: 0.79 }],
+        ["c", "path", { d: "M3.5 4.25 6.75 8l13.75-.75M6.75 8v12.5", weight: 0.74 }],
+        ["c", "path", { d: "M10.5 17.5v-6.25l5.75 6v-6.5", weight: 0.88, anim: "draw" }],
+        ["c", "path", { d: "M9.75 11.25h1.5M15.25 10.75h2M9.5 17.5h2", weight: 0.53 }],
       ],
     },
     slack: {
@@ -306,41 +200,46 @@
       els: [0, 90, 180, 270].flatMap((a) => [["s", "path", { d: PILL, transform: `rotate(${a} 12 12)` }], ["s", "path", { d: DOT, transform: `rotate(${a} 12 12)` }]]),
     },
     airbnb: {
-      anim: "heartbeat",
-      s: 1.12,
-      origin: "12 12",
-      els: [["l", "path", { d: BELO }]],
-    },
-    uber: {
-      // the wordmark U: bowl into a full-height right stem
-      els: [["l", "path", { d: "M7.25 4V15.25A4.75 4.75 0 0 0 16.75 15.25M16.75 4V20", anim: "nudge", x: 2 }]],
-    },
-    dropbox: {
       els: [
-        ["s", "path", { d: rhomb(7.5, 7.2), anim: "tilt", deg: -20, origin: `${7.5 - RA} 7.2` }],
-        ["s", "path", { d: rhomb(16.5, 7.2), anim: "tilt", deg: 20, origin: `${16.5 + RA} 7.2`, delay: 0.06 }],
-        ["s", "path", { d: rhomb(7.5, 12.95) }],
-        ["s", "path", { d: rhomb(16.5, 12.95) }],
-        ["s", "path", { d: rhomb(12, 16.75) }],
+        ["l", "path", { d: "M12 17C9 13.75 8.25 10 12 10s3 3.75 0 7C9.75 19.5 8 21 6.5 21c-3 0-4.25-2.5-3-5.5L8.75 5Q10 2.75 12 2.75T15.25 5l5.25 10.5c1.25 3 0 5.5-3 5.5-1.5 0-3.25-1.5-5.5-4Z", weight: 0.73, anim: "trace" }],
       ],
     },
-    zoom: {
-      // zooms in
-      anim: "pop",
-      s: 1.12,
-      origin: "12 12",
+    uber: {
       els: [
-        ["s", "path", { d: rr(3.25, 8.25, 11.25, 7.5, 2) }],
-        ["s", "path", { d: soft([[17.5, 10.5, 0.4], [20.75, 8.75, 0.6], [20.75, 15.25, 0.6], [17.5, 13.5, 0.4]]) }],
+        ["l", "path", { d: "M2.5 9v4.25a2 2 0 0 0 4 0V9v6.25", weight: 0.52, anim: "typeset", origin: "12 15.25" }],
+        ["l", "path", { d: "M8.75 9v6.25m0-2a2 2 0 1 1 4 0 2 2 0 1 1-4 0", weight: 0.52, anim: "typeset", origin: "12 15.25", delay: 0.065 }],
+        ["l", "path", { d: "M14.5 13h4a2 2 0 1 0-.5 1.6", weight: 0.52, anim: "typeset", origin: "12 15.25", delay: 0.13 }],
+        ["l", "path", { d: "M20.25 15.25v-4m0 1.75q0-1.75 1.75-1.75", weight: 0.52, anim: "typeset", origin: "12 15.25", delay: 0.195 }],
+      ],
+    },
+    dropbox: {
+      els: [[7, 6.25], [17, 6.25], [7, 12.75], [17, 12.75], [12, 16.65]].map(([x, y], i) => ["s", "path", {
+        d: `M${f(x - 4.15)} ${y}l4.15-2.6 4.15 2.6-4.15 2.6Z`,
+        weight: .45,
+        anim: "hinge", origin: `${x} ${f(y + 2.6)}`, delay: i * .05,
+      }]),
+    },
+    zoom: {
+      els: [
+        ["s", "circle", { cx: 12, cy: 12, r: 9.25, weight: 0.8 }],
+        ["d", "path", { d: "M5.75 9.25q0-.75.75-.75H12q1.75 0 1.75 1.75v4.5q0 .75-.75.75H7.5q-1.75 0-1.75-1.75Z", anim: "grow", origin: "13.75 12" }],
+        ["d", "path", { d: "M15 11l2.75-2q.75-.5.75.5v5q0 1-.75.5L15 13Z", anim: "fold", origin: "15 12" }],
       ],
     },
     openai: {
-      els: [["s", "path", { d: ROSETTE, anim: "turn", deg: 60, origin: "12 12" }], ["c", "path", { d: HOLE + SEAMS, anim: "turn", deg: 60, origin: "12 12" }]],
+      anim: "turn", deg: 60, origin: "12 12",
+      els: [
+        // Six identical strands. The inside elbow of each sits on the next straight run.
+        ...Array.from({ length: 6 }, (_, i) => ["l", "path", {
+          d: "M14.9 4.5A4.55 4.55 0 0 0 6.7 7.3V12L12 15.06",
+          transform: `rotate(${60 * i} 12 12)`, weight: .73,
+        }]),
+      ],
     },
     anthropic: {
       els: [
-        ["s", "path", { d: ANTHRO_A, "fill-rule": "evenodd", anim: "bounce", y: -1.75, origin: "9.4 18.25" }],
-        ["s", "path", { d: ANTHRO_SLASH, anim: "bounce", y: -1.75, origin: "16.6 18.25", delay: 0.1 }],
+        ["s", "path", { d: ANTHRO_A, "fill-rule": "evenodd", anim: "typeset", origin: "9.4 18.25" }],
+        ["s", "path", { d: ANTHRO_SLASH, anim: "typeset", origin: "16.6 18.25", delay: 0.1 }],
       ],
     },
     chrome: {
@@ -352,18 +251,130 @@
     },
     safari: {
       els: [
-        ["s", "circle", { cx: 12, cy: 12, r: 9 }],
-        ["c", "path", { d: TICKS }],
-        ["c", "path", { d: NEEDLE, anim: "wiggle", deg: 14, origin: "12 12" }],
-        ["d", "path", { d: NEEDLE_SW, anim: "wiggle", deg: 14, origin: "12 12" }],
+        // Keep the 45° positions open for the long needle. The short and long
+        // ticks are drawn together to keep the dial light at toolbar sizes.
+        ["s", "circle", { cx: 12, cy: 12, r: 9.25, weight: 0.74 }],
+        ["c", "path", { d: ticks, weight: .32 }],
+        // A single rotating silhouette keeps the hollow tail and hub concentric.
+        ["d", "path", { d: needle + circle(12, 12, .72), "fill-rule": "evenodd", anim: "swing", deg: -25, origin: "12 12" }],
       ],
     },
     firefox: {
-      // the fox curls round its globe
-      anim: "wiggle",
-      deg: 8,
-      origin: GLOBE_C.join(" "),
-      els: [["s", "path", { d: FOX }]],
+      anim: "tilt", deg: -22, origin: "12 12",
+      els: [
+        ["s", "path", { d: "M6 5.5Q5.75 7 6.5 8.25L9 6.5l-.25 2.75L12 11l-1 1.25q-3 .25-3.25 1.5c2 5.25 10.75 3.25 8.5-3Q15 7.5 10.75 7.5L13 6.75Q13.25 4.5 15.5 3C16.75 6 21 7 21 12.5a9 9 0 1 1-15-7Z", weight: 0.68 }],
+      ],
     },
-  });
+    vercel: {
+      els: [
+        ["s", "path", { d: "M10.75 5a1.45 1.45 0 0 1 2.5 0l7.5 12.5q1 1.75-1 1.75H4.25q-2 0-1-1.75Z", anim: "unfurl", origin: "12 19" }],
+      ],
+    },
+    linear: {
+      els: [
+        ["s", "circle", { cx: 12, cy: 12, r: 9 }],
+        ["c", "path", { d: "M4 7.5l12.5 12.5M3 10.75l10.25 10.25M3 15l6 6", weight: .72, anim: "draw" }],
+      ],
+    },
+    supabase: {
+      anim: "tilt", origin: "12 12", deg: 12,
+      els: [
+        ["s", "path", { d: "M13 4q0-2-1.6-.5l-8 9.25q-1.35 1.75.9 1.75H11V20q0 2 1.6.5l8-9.25q1.35-1.75-.9-1.75H13Z", weight: 0.81 }],
+        ["c", "path", { d: "M13 9.5 11 14.5", weight: 0.72, anim: "trace" }],
+      ],
+    },
+    framer: {
+      els: [
+        ["s", "path", { d: "M6 3.25h12v6h-6Z", weight: 0.78, anim: "hinge", origin: "12 9.25" }],
+        ["s", "path", { d: "M6 9.25h6l6 6h-6v6l-6-6Z", weight: 0.78 }],
+        ["c", "path", { d: "M6 15.25h6", weight: 0.74, anim: "draw", delay: 0.07 }],
+      ],
+    },
+    asana: {
+      // The three centers lie on one equilateral triangle about the pivot.
+      anim: "turn", deg: 120, origin: "12 12.5",
+      els: [0, 120, 240].map(angle => ["s", "circle", {
+        cx: 12, cy: 6.25, r: 3.5, transform: `rotate(${angle} 12 12.5)`,
+        weight: .82,
+      }]),
+    },
+    trello: {
+      els: [
+        ["s", "path", { d: rr(3.25, 3.25, 17.5, 17.5, 3.5) }],
+        ["d", "path", { d: rr(6.25, 6.5, 4.75, 11, 1.25), anim: "typeset", origin: "8.5 6.5" }],
+        ["d", "path", { d: rr(13, 6.5, 4.75, 7, 1.25), anim: "typeset", origin: "15.5 6.5", delay: 0.13 }],
+      ],
+    },
+    bitbucket: {
+      els: [
+        ["s", "path", { d: "M4.25 4.5h15.5q1.75 0 1.5 1.75L19 18.5q-.25 1.5-1.75 1.5H6.75Q5.25 20 5 18.5L2.75 6.25Q2.5 4.5 4.25 4.5Z", weight: 0.8 }],
+        ["c", "path", { d: "M9 9.75h6L14.25 15h-4.5Z", weight: 0.83, anim: "enter", y: -4 }],
+      ],
+    },
+    git: {
+      els: [
+        ["s", "path", { d: "M10.5 3.25q1.5-1.5 3 0l7.25 7.25q1.5 1.5 0 3l-7.25 7.25q-1.5 1.5-3 0L3.25 13.5q-1.5-1.5 0-3Z", weight: 0.84 }],
+        ["c", "path", { d: "M8 5.75 15.75 13M11 8.75v7", weight: 0.8, anim: "draw" }],
+        ["d", "circle", { cx: 11, cy: 8.75, r: 1.6, anim: "typing" }],
+        ["d", "circle", { cx: 15.75, cy: 13, r: 1.6, anim: "typing", delay: 0.09 }],
+        ["d", "circle", { cx: 11, cy: 15.75, r: 1.6, anim: "typing", delay: 0.18 }],
+      ],
+    },
+    vscode: {
+      anim: "unfurl", origin: "17 12",
+      els: [
+        ["s", "path", { d: "M16.75 3.25 21 5v14l-4.25 1.75L8 14l-3.25 2.5L3 15l3.25-3L3 9l1.75-1.5L8 10Z", weight: 0.67 }],
+        ["d", "path", { d: "M10.5 12 16.5 8v8Z", anim: "fold", origin: "16.5 12" }],
+      ],
+    },
+    soundcloud: {
+      els: [
+        ["l", "path", { d: "M3 12v4", weight: 0.77, anim: "meter", origin: "3 16" }],
+        ["l", "path", { d: "M6 10v6", weight: 0.77, anim: "meter", origin: "6 16", delay: 0.09 }],
+        ["l", "path", { d: "M9 8v8", weight: 0.77, anim: "meter", origin: "9 16", delay: 0.18 }],
+        ["s", "path", { d: "M12.25 8q0-1.25 1.5-1.25c3.25 0 4.5 2.5 4.5 4a3.25 3.25 0 0 1 0 6.5H13.5q-1.25 0-1.25-1.25Z", weight: 0.74 }],
+      ],
+    },
+    vimeo: {
+      anim: "unfurl", origin: "11 19",
+      els: [
+        ["s", "path", { d: "M3 9.5C5 7 7.5 5 9 5c2.75 0 2.5 7.5 4 9q.75.75 2.75-3c1-2.25.5-3-2.25-2 1.75-5 7.75-6.5 7.75-1.75C21.25 11 14 20 11 20c-2.75 0-3.5-10.75-5.25-10.75L4 10.5Z", weight: 0.67 }],
+      ],
+    },
+    adobe: {
+      els: [
+        ["s", "path", { d: "M3.25 4.25h6.5l-6.5 15Z", weight: 0.78, anim: "hinge", origin: "3 4" }],
+        ["s", "path", { d: "M20.75 4.25h-6.5l6.5 15Z", weight: 0.78, anim: "hinge", origin: "21 4", delay: 0.06 }],
+        ["s", "path", { d: "M12 11.25 15.25 19.75H13L12 17H9.5Z", weight: 0.68, anim: "enter", y: 2, delay: 0.13 }],
+      ],
+    },
+    "premiere-pro": {
+      els: [
+        ["s", "path", { d: rr(3, 3.5, 18, 17, 3.5) }],
+        ["c", "path", { d: "M7.5 16.25v-8.5h2.25a2.5 2.5 0 0 1 0 5H7.5", weight: 0.91, anim: "draw" }],
+        ["c", "path", { d: "M15 16.25v-5.5m0 2q.75-2.25 2.75-2.25", weight: 0.91, anim: "draw", delay: 0.14 }],
+      ],
+    },
+    "after-effects": {
+      els: [
+        ["s", "path", { d: rr(3, 3.5, 18, 17, 3.5) }],
+        ["c", "path", { d: "M6.25 16 9 7.75 11.75 16M7.25 13.5h3.5", weight: 0.8, anim: "draw" }],
+        ["c", "path", { d: "M14 13h4q0-2.75-2-2.75c-3.25 0-3.25 7.75 1.75 5.25", weight: 0.77, anim: "draw", delay: 0.14 }],
+      ],
+    },
+    behance: {
+      els: [
+        ["s", "path", { d: "M3 6.5h4.75c4.25 0 4.25 5 .5 5 4.5 0 4.5 6 .25 6H3Z", weight: 0.75 }],
+        ["d", "path", { d: "M5.25 8.25H7.5a1.15 1.15 0 0 1 0 2.3H5.25ZM5.25 12.5H8a1.5 1.5 0 0 1 0 3H5.25Z" }],
+        ["l", "path", { d: "M14 13.5h7a3.5 4 0 1 0-.75 2.5", anim: "trace" }],
+        ["l", "path", { d: "M15.5 6.5h4", weight: 0.8, anim: "draw", delay: 0.08 }],
+      ],
+    },
+    kick: {
+      anim: "press", origin: "12 20",
+      els: [
+        ["s", "path", { d: "M4 4h5.5v5h2V6.5H14V4h6v5h-2.75v1.75H15v2.5h2.25V15H20v5h-6v-2.5h-2.5V15h-2v5H4Z", weight: 0.7 }],
+      ],
+    },
+  }, { strokeScale: .82 }); // Preserve narrow spaces in the original marks.
 })();

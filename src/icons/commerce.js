@@ -1,8 +1,7 @@
 // Commerce: time, shopping, places. Block-scoped so helper consts never clash with sibling files.
 {
 // Rounded rect as a path (x/y attrs are reserved for motion params).
-const rr = (x, y, w, h, r) =>
-  `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1-${r} ${r}h-${w - 2 * r}a${r} ${r} 0 0 1-${r}-${r}v-${h - 2 * r}a${r} ${r} 0 0 1 ${r}-${r}Z`;
+const rr = Icons.roundRect;
 // Closed polygon with every corner rounded by a true arc. pts: [[x, y, r], ...] (r clamps to half the edge).
 const poly = (pts) => {
   const f = (n) => +n.toFixed(2);
@@ -18,9 +17,9 @@ const poly = (pts) => {
   });
   return d + "Z";
 };
-const CAL_BODY = ["s", "path", { d: rr(3.5, 4.75, 17, 15.75, 4) }];
+const CAL_BODY = ["s", "path", { d: rr(3.5, 4.75, 17, 15.75, 5) }];
 const CAL_RINGS = ["l", "path", { d: "M8 3v3.5M16 3v3.5" }];
-const CAL_RULE = ["l", "path", { d: "M3.5 9.5h17" }];
+const CAL_RULE = ["c", "path", { d: "M3.5 9.5h17", weight: .76 }];
 const PLANE = poly([[12, 3.25, 1.75], [13.75, 5.25, 1.5], [13.75, 9.25, 1], [20.5, 13.5, 1.5], [20.5, 15.5, 1.25], [13.75, 14.5, 1], [13.75, 17.75, 1], [15.75, 19.25, 1.25], [15.75, 20.5, 1], [12, 19.5, 1], [8.25, 20.5, 1], [8.25, 19.25, 1.25], [10.25, 17.75, 1], [10.25, 14.5, 1], [3.5, 15.5, 1.25], [3.5, 13.5, 1.5], [10.25, 9.25, 1], [10.25, 5.25, 1.5]]);
 
 Icons.define("commerce", {
@@ -41,10 +40,10 @@ Icons.define("commerce", {
     ],
   },
   "calendar-check": {
-    els: [CAL_BODY, CAL_RINGS, CAL_RULE, ["c", "path", { d: "M8.75 14.75 11 17l4.25-4.5", anim: "draw" }]],
+    els: [CAL_BODY, CAL_RINGS, CAL_RULE, ["c", "path", { d: "M8.75 14.75l1.5 1.5q.75.75 1.5 0l3.5-3.5", weight: .85, anim: "draw" }]],
   },
   "calendar-plus": {
-    els: [CAL_BODY, CAL_RINGS, CAL_RULE, ["c", "path", { d: "M12 12v5.5M9.25 14.75h5.5", anim: "grow" }]],
+    els: [CAL_BODY, CAL_RINGS, CAL_RULE, ["c", "path", { d: "M12 12.75v4.5M9.75 15h4.5", weight: .85, anim: "grow" }]],
   },
   alarm: {
     anim: "shake",
@@ -52,8 +51,8 @@ Icons.define("commerce", {
     els: [
       ["s", "circle", { cx: 12, cy: 13.5, r: 7.5 }],
       ["c", "path", { d: "M12 10v3.5l2.5 1.5" }],
-      ["l", "path", { d: "M3 6l3-3", anim: "wiggle", deg: 20, origin: "6 9" }],
-      ["l", "path", { d: "M21 6l-3-3", anim: "wiggle", deg: -20, origin: "18 9", delay: 0.06 }],
+      ["l", "path", { d: "M3.25 6.25q.5-2.75 3.5-3.25", anim: "wiggle", deg: 20, origin: "6 9" }],
+      ["l", "path", { d: "M20.75 6.25q-.5-2.75-3.5-3.25", anim: "wiggle", deg: -20, origin: "18 9", delay: 0.06 }],
     ],
   },
   hourglass: {
@@ -74,10 +73,10 @@ Icons.define("commerce", {
   },
   history: {
     els: [
-      // the arrow ring rewinds a full turn around the face; the hands stay put
-      ["l", "path", { d: "M3.5 9A9 9 0 1 1 3.3 14.3", anim: "turn", deg: -360, origin: "12 12" }],
-      ["l", "path", { d: "M3.5 4.5V9H8", anim: "turn", deg: -360, origin: "12 12" }],
-      ["l", "path", { d: "M12 7.5V12l3 2" }],
+      // The hands rewind while the rim rocks back around the face.
+      ["l", "path", { d: "M3.5 9A9 9 0 1 1 3.3 14.3", anim: "tilt", deg: -18, origin: "12 12" }],
+      ["l", "path", { d: "M3.5 4.5V9H8", anim: "tilt", deg: -18, origin: "12 12" }],
+      ["l", "path", { d: "M12 7.5V12l3 2", anim: "turn", deg: -360, origin: "12 12", delay: .06 }],
     ],
   },
   cart: {
@@ -104,22 +103,22 @@ Icons.define("commerce", {
     deg: -15,
     origin: "3 18.5",
     els: [
-      ["s", "path", { d: rr(3, 5.5, 18, 13, 3) }],
-      ["l", "path", { d: "M3 9.75h18" }],
+      ["s", "path", { d: rr(3, 5.5, 18, 13, 3.75) }],
+      ["c", "path", { d: "M3 9.75h18" }],
       ["c", "path", { d: "M7 14.5h3" }],
     ],
   },
   wallet: {
     els: [
-      ["s", "path", { d: rr(3.5, 6.5, 17, 14, 4) }],
+      ["s", "path", { d: rr(3.5, 6.5, 17, 14, 5) }],
       ["l", "path", { d: "M6.5 6.5 15 3.75a2 2 0 0 1 2.5 1.9v.85", anim: "tilt", deg: -18, origin: "6.5 6.5" }],
-      ["k", "path", { d: rr(14, 10.5, 7, 6, 2), anim: "nudge", x: 1.5, delay: 0.1 }],
+      ["k", "path", { d: rr(14, 10.5, 7, 6, 2.25), anim: "nudge", x: 1.5, delay: 0.1 }],
       ["d", "circle", { cx: 17.25, cy: 13.5, r: 1.1, anim: "nudge", x: 1.5, delay: 0.1 }],
     ],
   },
   coin: {
-    anim: "bounce",
-    origin: "12 21",
+    anim: "toss",
+    origin: "12 12",
     els: [
       ["s", "circle", { cx: 12, cy: 12, r: 9 }],
       ["c", "path", { d: "M14.5 9.5A2.5 2 0 0 0 12 7.75h-.25a2.25 2.125 0 0 0 0 4.25h.5a2.25 2.125 0 0 1 0 4.25H12a2.5 2 0 0 1-2.5-1.75M12 6v1.75M12 16.25V18" }],
@@ -143,43 +142,43 @@ Icons.define("commerce", {
   },
   gift: {
     els: [
-      ["s", "path", { d: rr(4.5, 10, 15, 11, 2.5) }],
+      ["s", "path", { d: rr(4.5, 10, 15, 11, 3) }],
       ["c", "path", { d: "M12 12v9" }],
-      ["k", "path", { d: rr(3, 7.5, 18, 4.5, 1.5), anim: "bounce", y: -3, origin: "12 12" }],
-      ["c", "path", { d: "M12 7.5V12", anim: "bounce", y: -3, origin: "12 12" }],
-      ["l", "path", { d: "M12 7.5V5.6A2.25 2.25 0 1 0 9.75 7.5H12Zm0 0V5.6a2.25 2.25 0 1 1 2.25 1.9H12Z", anim: "bounce", y: -3.5, origin: "12 12", delay: 0.05 }],
+      ["k", "path", { d: rr(3, 7.5, 18, 4.5, 1.75), anim: "lift", y: -3, origin: "12 12" }],
+      ["c", "path", { d: "M12 7.5V12", anim: "lift", y: -3, origin: "12 12" }],
+      ["l", "path", { d: "M12 7.5V5.6A2.25 2.25 0 1 0 9.75 7.5H12Zm0 0V5.6a2.25 2.25 0 1 1 2.25 1.9H12Z", anim: "lift", y: -3, origin: "12 12" }],
     ],
   },
   store: {
     els: [
-      ["s", "path", { d: rr(5, 9, 14, 12, 2.5) }],
+      ["s", "path", { d: rr(5, 9, 14, 12, 3) }],
       ["c", "path", { d: "M10 21v-3a2 2 0 0 1 4 0v3" }],
-      ["k", "path", { d: "M6.2 3.5h11.6a1.5 1.5 0 0 1 1.4 1L21 9.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 9.5l1.8-5a1.5 1.5 0 0 1 1.4-1Z", anim: "squash", origin: "12 3.5" }],
+      ["k", "path", { d: "M6.2 3.5h11.6a1.5 1.5 0 0 1 1.4 1L21 9.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 9.5l1.8-5a1.5 1.5 0 0 1 1.4-1Z", anim: "hinge", origin: "12 3.5" }],
     ],
   },
   truck: {
-    anim: "nudge",
-    x: 2.5,
+    anim: "glide", x: 2.25,
     els: [
-      ["s", "path", { d: rr(3, 4, 10.25, 11.5, 2.5), anim: "bounce", y: -1, origin: "12 15.5", delay: 0.12 }],
-      ["s", "path", { d: poly([[16, 8.5, 1], [18.25, 8.5, 1.5], [21, 12.5, 1.5], [21, 15.5, 1], [16, 15.5, 1]]), anim: "bounce", y: -1, origin: "12 15.5", delay: 0.08 }],
-      ["k", "circle", { cx: 7.75, cy: 18.75, r: 2 }],
-      ["k", "circle", { cx: 18.25, cy: 18.75, r: 2 }],
+      ["s", "path", { d: "M3 14.5V7.25a2.75 2.75 0 0 1 2.75-2.75h5.5A2.75 2.75 0 0 1 14 7.25V8h2.25a3 3 0 0 1 2.5 1.35l1.75 2.7q.5.8.5 1.75v1.45A1.75 1.75 0 0 1 19.25 17H5.5A2.5 2.5 0 0 1 3 14.5Z", anim: "ride", origin: "12 17", delay: 0.08 }],
+      ["c", "path", { d: "M14 8v4a1 1 0 0 0 1 1h5.5", weight: 0.82, anim: "ride", origin: "12 17", delay: 0.08 }],
+      ["c", "path", { d: "M14 12v4.75", weight: 0.82, anim: "ride", origin: "12 17", delay: 0.08 }],
+      ["s", "circle", { cx: 7, cy: 18, r: 2.25, fill: "#000" }],
+      ["g", "path", { d: "M7 18h.01" }],
+      ["s", "circle", { cx: 17, cy: 18, r: 2.25, fill: "#000" }],
+      ["g", "path", { d: "M17 18h.01" }],
     ],
   },
   percent: {
     els: [
-      ["l", "path", { d: "M18.5 5.5 5.5 18.5" }],
-      ["s", "circle", { cx: 7.5, cy: 7.5, r: 2.5, anim: "pop", s: 1.2 }],
-      ["s", "circle", { cx: 16.5, cy: 16.5, r: 2.5, anim: "pop", s: 1.2, delay: 0.12 }],
+      ["l", "path", { d: "M18.5 5.5 5.5 18.5", anim: "draw" }],
+      ["s", "circle", { cx: 7.5, cy: 7.5, r: 2.5, anim: "typing" }],
+      ["s", "circle", { cx: 16.5, cy: 16.5, r: 2.5, anim: "typing", delay: 0.12 }],
     ],
   },
   ticket: {
-    anim: "wiggle",
-    deg: 10,
     els: [
       ["s", "path", { d: "M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5v2a2.5 2.5 0 0 0 0 5v2a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5v-2a2.5 2.5 0 0 0 0-5Z" }],
-      ["c", "path", { d: "M9.5 8.5v7" }],
+      ["c", "path", { d: "M9.5 8.5v7", anim: "trace" }],
     ],
   },
   bank: {
@@ -192,38 +191,33 @@ Icons.define("commerce", {
     ],
   },
   "piggy-bank": {
-    // side view facing right: round body, nub snout, ear, two legs; a coin drops into the slot on hover
     els: [
-      ["s", "ellipse", { cx: 11.5, cy: 14.25, rx: 8, ry: 5.75, anim: "squash", origin: "11.5 21.5", delay: 0.35 }],
-      ["l", "path", { d: "M21 13v2.25" }],
-      ["l", "path", { d: "M14 8.9 15.5 6.25 17 9.6" }],
-      ["l", "path", { d: "M8 19.5v2M15 19.5v2" }],
-      ["d", "circle", { cx: 16, cy: 12.25, r: 1 }],
-      ["c", "path", { d: "M9.25 11h2.5" }],
-      ["s", "circle", { cx: 10.5, cy: 4.25, r: 1.75, anim: "enter", y: -4 }],
+      ["l", "path", { d: "M5 13q-3 0-2.5-2.75", anim: "swing", origin: "5 13", deg: 24, delay: 0.32 }],
+      ["s", "circle", { cx: 10, cy: 3.75, r: 1.65, weight: 0.8, anim: "enter", y: -3.5 }],
+      ["s", "path", { d: "M5 13.5c0-3.9 3.45-6.25 8-5.75l2.85-2.1c.95-.7 2.15 0 2 1.2l-.25 2.5q1.35 1 1.9 2.65h.5q1.25 0 1.25 1.25v2q0 1.25-1.25 1.25h-1.15l-1.6 1.9v1.1a1.5 1.5 0 0 1-1.5 1.5H15q-1.5 0-1.5-2h-3q0 2-1.5 2h-.75a1.5 1.5 0 0 1-1.5-1.5V18Q5 16.25 5 13.5Z" }],
+      ["d", "circle", { cx: 16, cy: 12.5, r: 1, anim: "blink" }],
+      ["c", "path", { d: "M8.75 11.5q1.5-.55 3-.25", weight: 0.8, anim: "squash", delay: 0.35 }],
     ],
   },
   globe: {
     els: [
       ["s", "circle", { cx: 12, cy: 12, r: 9 }],
       // chords end on the circle, so rotating about the centre keeps them meeting the outline
-      ["c", "ellipse", { cx: 12, cy: 12, rx: 4, ry: 9, anim: "wiggle", deg: 8, origin: "12 12" }],
-      ["c", "path", { d: "M3.71 8.5Q12 10.5 20.29 8.5M3.71 15.5Q12 17.5 20.29 15.5", anim: "wiggle", deg: 8, origin: "12 12" }],
+      ["c", "ellipse", { cx: 12, cy: 12, rx: 4, ry: 9, anim: "fold", origin: "12 12" }],
+      ["c", "path", { d: "M3.71 8.5Q12 10.5 20.29 8.5M3.71 15.5Q12 17.5 20.29 15.5" }],
     ],
   },
   map: {
-    anim: "squash",
+    anim: "fold", origin: "12 12",
     els: [
       ["s", "path", { d: "M3.5 6.6a1.5 1.5 0 0 1 1-1.4l3.6-1.3a2 2 0 0 1 1.4 0l5 1.8a2 2 0 0 0 1.4 0l2.6-.9a1.5 1.5 0 0 1 2 1.4v11.2a1.5 1.5 0 0 1-1 1.4l-3.6 1.3a2 2 0 0 1-1.4 0l-5-1.8a2 2 0 0 0-1.4 0l-2.6.9a1.5 1.5 0 0 1-2-1.4Z" }],
       ["c", "path", { d: "M8.8 4v14.1M15.2 5.9V20" }],
     ],
   },
   "map-pin": {
-    anim: "bounce",
-    origin: "12 21",
     els: [
-      ["s", "path", { d: "M10.6 19.7C7.6 16.9 5 13.8 5 10a7 7 0 0 1 14 0c0 3.8-2.6 6.9-5.6 9.7a2 2 0 0 1-2.8 0Z" }],
-      ["d", "circle", { cx: 12, cy: 10, r: 2.75 }],
+      ["s", "path", { d: "M10.6 19.7C7.6 16.9 5 13.8 5 10a7 7 0 0 1 14 0c0 3.8-2.6 6.9-5.6 9.7a2 2 0 0 1-2.8 0Z", anim: "press", origin: "12 21", delay: .12 }],
+      ["d", "circle", { cx: 12, cy: 10, r: 2.75, anim: "grow" }],
     ],
   },
   compass: {
@@ -248,18 +242,18 @@ Icons.define("commerce", {
     ],
   },
   plane: {
-    anim: "nudge",
+    anim: "launch",
     x: 2.5,
     y: -2.5,
     els: [["s", "path", { d: PLANE, transform: "rotate(45 12 12)" }]],
   },
   car: {
     els: [
-      ["l", "path", { d: "M5.5 10.5l1.4-4.2A2 2 0 0 1 8.8 5h6.4a2 2 0 0 1 1.9 1.3l1.4 4.2", anim: "bounce", y: -1.5, origin: "12 17.5" }],
-      ["s", "path", { d: rr(3.5, 10.5, 17, 7, 2.5), anim: "bounce", y: -1.5, origin: "12 17.5" }],
+      ["l", "path", { d: "M5.5 10.5l1.4-4.2A2 2 0 0 1 8.8 5h6.4a2 2 0 0 1 1.9 1.3l1.4 4.2", anim: "ride", origin: "12 17.5" }],
+      ["s", "path", { d: rr(3.5, 10.5, 17, 7, 3), anim: "ride", origin: "12 17.5" }],
       ["s", "path", { d: "M5.5 17.5V19a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1.5ZM15.5 17.5V19a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1.5Z" }],
-      ["d", "circle", { cx: 7.5, cy: 14, r: 1.25, anim: "bounce", y: -1.5, origin: "12 17.5" }],
-      ["d", "circle", { cx: 16.5, cy: 14, r: 1.25, anim: "bounce", y: -1.5, origin: "12 17.5" }],
+      ["d", "circle", { cx: 7.5, cy: 14, r: 1.25, anim: "ride", origin: "12 17.5" }],
+      ["d", "circle", { cx: 16.5, cy: 14, r: 1.25, anim: "ride", origin: "12 17.5" }],
     ],
   },
 });

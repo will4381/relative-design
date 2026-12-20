@@ -1,6 +1,6 @@
 """Build Relative Serif from Sorts Mill Goudy (Goudy Old Style revival, SIL OFL 1.1).
 
-The look: classic Goudy old-style, set heavy and tight with soft "ink spread" edges.
+The look: classic Goudy old-style, with open spacing with soft "ink spread" edges.
 1. Reshape: lowercase x-height raised (ascenders keep their length), everything
    narrowed slightly.
 2. Ink: each outline is grown with a round pen (Minkowski dilation, rounds outer
@@ -22,16 +22,16 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 
 SX = 1.0  # horizontal scale
-XH_BOOST = 1.14  # lowercase x-height multiplier
-TRACK = -42  # font units added to every advance at Regular; other weights keep the same gaps
-SOFT = 26  # corner rounding radius, font units (upm 1000)
+XH_BOOST = 1.125  # lowercase x-height multiplier
+TRACK = -8  # font units added to every advance at Regular; other weights keep the same gaps
+SOFT = 31  # corner rounding radius, font units (upm 1000)
 # style -> (usWeightClass, net outline growth per side in font units)
 STYLES = {
     "Light": (300, 10),
-    "Regular": (400, 22),
-    "Medium": (500, 30),
-    "SemiBold": (600, 38),
-    "Bold": (700, 48),
+    "Regular": (400, 16),
+    "Medium": (500, 24),
+    "SemiBold": (600, 32),
+    "Bold": (700, 40),
 }
 OUT = Path(__file__).parent
 
@@ -85,7 +85,7 @@ def ink(path, grow):
 
 
 def build(src, style, weight_class, grow):
-    font = TTFont(src)
+    font = TTFont(src, recalcTimestamp=False)
     gs = font.getGlyphSet()
     xh = font["OS/2"].sxHeight
     lower = lowercase_glyphs(font)

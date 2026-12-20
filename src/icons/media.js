@@ -19,7 +19,7 @@
   };
   const rpoly = (pts, r) => soft(pts, r);
   // Rounded rect as a path (x/y attrs are reserved for motion params).
-  const rr = (x, y, w, h, r) => `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1-${r} ${r}h-${w - 2 * r}a${r} ${r} 0 0 1-${r}-${r}v-${h - 2 * r}a${r} ${r} 0 0 1 ${r}-${r}Z`;
+  const rr = Icons.roundRect;
   const flipX = (pts) => pts.map(([x, y]) => [24 - x, y]);
   // Arc of radius r around (cx, cy), symmetric about the vertical, spanning ±deg from the top.
   const topArc = (cx, cy, r, deg) => {
@@ -27,28 +27,30 @@
     return `M${f(cx - s)} ${f(cy - c)}a${r} ${r} 0 0 1 ${f(2 * s)} 0`;
   };
 
-  const PLAY = [[7.5, 4.5], [7.5, 19.5], [20, 12]];
+  const PLAY = [[6.75, 3.5], [6.75, 20.5], [21, 12]];
   const SKIP = [[4.5, 5], [4.5, 19], [15, 12]];
   const FF1 = [[3, 5.5], [3, 18.5], [12, 12]];
   const FF2 = [[11.5, 5.5], [11.5, 18.5], [21, 12]];
   const SPK = rpoly([[3.5, 8.5], [7, 8.5], [11.5, 4.5], [11.5, 19.5], [7, 15.5], [3.5, 15.5]], 1.25);
-  const WAVE1 = "M15.25 9a4.25 4.25 0 0 1 0 6";
-  const WAVE2 = "M18.25 5.5a9 9 0 0 1 0 13";
-  const BATT = { d: rr(3, 6.5, 15.5, 11, 3) };
+  const WAVE1 = "M15.5 9.25q2 2.75 0 5.5";
+  const WAVE2 = "M18.5 6q4.75 6 0 12";
+  const BATT = { d: rr(3, 6.5, 15.5, 11, 3.75) };
 
   const head = (cx, cy, m) => ["s", "ellipse", { cx, cy, rx: 2.75, ry: 2.25, transform: `rotate(-20 ${cx} ${cy})`, ...m }];
   const CLAP = { transform: "rotate(-5 3.5 7.25)", anim: "tilt", origin: "3.5 7.25", deg: 5 };
   const KEYS = [[8, 9, 0], [12, 9, 0.18], [16, 9, 0.06], [8, 12, 0.24], [12, 12, 0.12], [16, 12, 0.3]];
 
   Icons.define("media", {
-    play: { anim: "nudge", x: 2.5, els: [["s", "path", { d: rpoly(PLAY, 1.75) }]] },
+    play: { anim: "nudge", x: 2.5, els: [["s", "path", { d: rpoly(PLAY, 2.25) }]] },
     pause: {
       els: [
-        ["s", "path", { d: rr(6, 4.5, 4, 15, 1.5), anim: "squash", origin: "8 19.5" }],
-        ["s", "path", { d: rr(14, 4.5, 4, 15, 1.5), anim: "squash", origin: "16 19.5", delay: 0.1 }],
+        ["s", "path", { d: rr(5.75, 4.5, 4.5, 15, 2.25), anim: "squash", origin: "8 19.5" }],
+        ["s", "path", { d: rr(13.75, 4.5, 4.5, 15, 2.25), anim: "squash", origin: "16 19.5", delay: 0.1 }],
       ],
     },
-    stop: { anim: "pop", s: 1.14, els: [["s", "path", { d: rr(4.5, 4.5, 15, 15, 4) }]] },
+    stop: {
+      anim: "press", origin: "12 18",
+      els: [["s", "path", { d: rr(4.5, 4.5, 15, 15, 5) }]] },
     "skip-forward": {
       els: [
         ["s", "path", { d: rpoly(SKIP, 1.5), anim: "nudge", x: 2.5 }],
@@ -80,64 +82,65 @@
     "volume-high": {
       els: [
         ["s", "path", { d: SPK, anim: "squash", origin: "11.5 12" }],
-        ["l", "path", { d: WAVE1, anim: "pulse", delay: 0.1 }],
-        ["l", "path", { d: WAVE2, anim: "pulse", delay: 0.22 }],
+        ["l", "path", { d: WAVE1, weight: .88, anim: "pulse", delay: 0.1 }],
+        ["l", "path", { d: WAVE2, weight: .88, anim: "pulse", delay: 0.22 }],
       ],
     },
     "volume-low": {
-      els: [["s", "path", { d: SPK, anim: "squash", origin: "11.5 12" }], ["l", "path", { d: WAVE1, anim: "pulse", delay: 0.1 }]],
+      els: [["s", "path", { d: SPK, anim: "squash", origin: "11.5 12" }], ["l", "path", { d: WAVE1, weight: .88, anim: "pulse", delay: 0.1 }]],
     },
     "volume-off": {
       els: [["s", "path", { d: SPK }], ["l", "path", { d: "M15.5 9.5l5 5m0-5l-5 5", anim: "grow" }]],
     },
     "music-note": {
-      // beamed eighth notes; each note (head + stem) hops in turn
+      // Keep the stems connected to the beam as the pair swings.
+      anim: "swing", origin: "14 6", deg: 8,
       els: [
-        ["s", "path", { d: rpoly([[8.9, 6.5], [18.9, 3.5], [18.9, 5.5], [8.9, 8.5]], 1), anim: "bounce", y: -2, origin: "12 19.75", delay: 0.07 }],
-        ["l", "path", { d: "M8.9 17V7.5", anim: "bounce", y: -2, origin: "6.5 19.75" }],
-        head(6.5, 17.5, { anim: "bounce", y: -2, origin: "6.5 19.75" }),
-        ["l", "path", { d: "M18.9 15V4.5", anim: "bounce", y: -2, origin: "16.5 17.75", delay: 0.14 }],
-        head(16.5, 15.5, { anim: "bounce", y: -2, origin: "16.5 17.75", delay: 0.14 }),
+        ["s", "path", { d: rpoly([[8.9, 6.5], [18.9, 3.5], [18.9, 5.5], [8.9, 8.5]], 1) }],
+        ["l", "path", { d: "M8.9 17V7.5" }],
+        head(6.5, 17.5, {}),
+        ["l", "path", { d: "M18.9 15V4.5" }],
+        head(16.5, 15.5, {}),
       ],
     },
     headphones: {
       els: [
         ["l", "path", { d: "M4.5 13.5V11a7.5 7.5 0 0 1 15 0v2.5" }],
-        ["s", "path", { d: rr(3, 12.5, 5, 8, 2.5), anim: "bounce", y: -1.5, origin: "5.5 20.5" }],
-        ["s", "path", { d: rr(16, 12.5, 5, 8, 2.5), anim: "bounce", y: -1.5, origin: "18.5 20.5", delay: 0.12 }],
+        ["s", "path", { d: rr(3, 12.5, 5, 8, 2.5), anim: "tilt", deg: -12, origin: "4.5 13.5" }],
+        ["s", "path", { d: rr(16, 12.5, 5, 8, 2.5), anim: "tilt", deg: 12, origin: "19.5 13.5" }],
       ],
     },
     camera: {
       els: [
-        ["s", "path", { d: "M7 7h1.5l1.1-1.65A2 2 0 0 1 11.27 4.5h1.46a2 2 0 0 1 1.66.85L15.5 7H17a4 4 0 0 1 4 4v5.5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4Z", anim: "squash", origin: "12 20.5" }],
-        ["c", "circle", { cx: 12, cy: 13.5, r: 3.25, anim: "pop", s: 1.15, delay: 0.08 }],
+        ["s", "path", { d: "M3 12c0-3 1.5-5 4.25-5.25C9.25 6.5 8.5 4 12 4s2.75 2.5 4.75 2.75C19.5 7 21 9 21 12v2.5q0 5.5-5.5 5.5h-7Q3 20 3 14.5Z" }],
+        ["c", "circle", { cx: 12, cy: 12.75, r: 3.5, anim: "blink" }],
       ],
     },
     image: {
       els: [
-        ["s", "path", { d: rr(3.5, 3.5, 17, 17, 4) }],
-        ["c", "path", { d: soft([[7, 16.5], [10.5, 12.5], [13.25, 15.5], [14.75, 14], [17, 16.5]], 0.75, false) }],
+        ["s", "path", { d: rr(3.5, 3.5, 17, 17, 5) }],
+        ["c", "path", { d: "M7 16.25l2.25-3q1.25-1.75 2.5 0l1 1.25q.5.5 1 0 1-1.25 2 .25L17 16.25", weight: .85 }],
         ["d", "circle", { cx: 15.25, cy: 8.75, r: 1.75, anim: "enter", y: 2 }],
       ],
     },
     film: {
       // clapperboard: the bar claps shut on its left hinge, the slate jolts
       els: [
-        ["s", "path", { d: rr(3.5, 10.75, 17, 9.75, 3), anim: "squash", origin: "12 10.75", delay: 0.22 }],
-        ["k", "path", { d: rr(3.5, 4.25, 17, 3, 1.25), ...CLAP }],
+        ["s", "path", { d: rr(3.5, 10.75, 17, 9.75, 3.75), anim: "squash", origin: "12 10.75", delay: 0.22 }],
+        ["k", "path", { d: rr(3.5, 4.25, 17, 3, 1.5), ...CLAP }],
         ["c", "path", { d: "M8.5 7.25l1.75-3M13.5 7.25l1.75-3", ...CLAP }],
       ],
     },
     monitor: {
       els: [
-        ["s", "path", { d: rr(3, 3.5, 18, 13, 3) }],
-        ["c", "path", { d: "M6.75 9.5l2.75-2.75", anim: "draw" }],
+        ["s", "path", { d: rr(3, 3.5, 18, 13, 3.75) }],
+        ["c", "path", { d: "M6.75 9.5l2.75-2.75", anim: "glide", x: 5, y: 2.5 }],
         ["l", "path", { d: "M12 16.5v4M8 20.5h8" }],
       ],
     },
     laptop: {
       els: [
-        ["s", "path", { d: rr(4.5, 4, 15, 11.5, 3), anim: "blink", origin: "12 15.5" }],
+        ["s", "path", { d: rr(4.5, 4, 15, 11.5, 3.75), anim: "blink", origin: "12 15.5" }],
         ["l", "path", { d: "M3 19.5h18" }],
       ],
     },
@@ -145,7 +148,7 @@
       anim: "shake",
       x: 1.5,
       els: [
-        ["s", "path", { d: rr(6, 3, 12, 18, 3.5) }],
+        ["s", "path", { d: rr(6, 3, 12, 18, 4.25) }],
         ["c", "path", { d: "M10.75 17.5h2.5" }],
       ],
     },
@@ -153,7 +156,7 @@
       anim: "tilt",
       deg: -16,
       els: [
-        ["s", "path", { d: rr(4, 3, 16, 18, 3.5) }],
+        ["s", "path", { d: rr(4, 3, 16, 18, 4.25) }],
         ["c", "path", { d: "M10.5 17.5h3" }],
       ],
     },
@@ -161,15 +164,15 @@
       els: [
         ["s", "path", { d: "M8.5 6.5l.6-2.35A1.5 1.5 0 0 1 10.55 3h2.9a1.5 1.5 0 0 1 1.45 1.15l.6 2.35" }],
         ["s", "path", { d: "M8.5 17.5l.6 2.35A1.5 1.5 0 0 0 10.55 21h2.9a1.5 1.5 0 0 0 1.45-1.15l.6-2.35" }],
-        ["s", "path", { d: rr(6, 6, 12, 12, 3.5) }],
+        ["s", "path", { d: rr(6, 6, 12, 12, 4.25) }],
         ["c", "path", { d: "M12 9.25V12l1.75 1.25", anim: "turn", deg: 360, origin: "12 12" }],
       ],
     },
     keyboard: {
       els: [
-        ["s", "path", { d: rr(3, 5, 18, 14, 3.5) }],
-        ...KEYS.map(([cx, cy, delay]) => ["d", "circle", { cx, cy, r: 1, anim: "nudge", y: 1, delay }]),
-        ["c", "path", { d: "M8.5 15.5h7", anim: "nudge", y: 1, delay: 0.38 }],
+        ["s", "path", { d: rr(3, 5, 18, 14, 4.25) }],
+        ...KEYS.map(([cx, cy, delay]) => ["d", "circle", { cx, cy, r: 1, anim: "nudge", y: .5, delay }]),
+        ["c", "path", { d: "M8.5 15.5h7", anim: "nudge", y: .5, delay: 0.38 }],
       ],
     },
     mouse: {
@@ -181,13 +184,13 @@
     printer: {
       els: [
         ["s", "path", { d: "M7 8V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" }],
-        ["s", "path", { d: rr(3, 8, 18, 9.5, 3) }],
-        ["k", "path", { d: rr(7, 13.5, 10, 7.5, 1.5), anim: "enter", y: -4 }],
+        ["s", "path", { d: rr(3, 8, 18, 9.5, 3.75) }],
+        ["k", "path", { d: rr(7, 13.5, 10, 7.5, 1.75), anim: "enter", y: -4 }],
       ],
     },
     speaker: {
       els: [
-        ["s", "path", { d: rr(5, 3, 14, 18, 3.5) }],
+        ["s", "path", { d: rr(5, 3, 14, 18, 4.25) }],
         ["d", "circle", { cx: 12, cy: 7, r: 1.25 }],
         ["c", "circle", { cx: 12, cy: 14.5, r: 3.25, anim: "heartbeat", s: 1.2 }],
       ],
@@ -204,14 +207,14 @@
       els: [
         ["s", "path", BATT],
         ["l", "path", { d: "M21 10.5v3" }],
-        ["d", "path", { d: rr(6, 10, 6, 4, 1), anim: "grow", origin: "6 12" }],
+        ["d", "path", { d: rr(6, 10, 6, 4, 1.25), anim: "grow", origin: "6 12" }],
       ],
     },
     "battery-charging": {
       els: [
         ["s", "path", BATT],
-        ["l", "path", { d: "M21 10.5v3" }],
-        ["c", "path", { d: soft([[12.5, 9], [9.5, 12.25], [13, 11.75], [10, 15]], 0.75, false), anim: "pop", s: 1.1 }],
+        ["l", "path", { d: "M21 10.5v3", anim: "pulse", delay: .21 }],
+        ["c", "path", { d: "M11.75 9.5l-3 2.75 4-.5-3 2.75", weight: .68, anim: "trace" }],
       ],
     },
     wifi: {
@@ -222,7 +225,8 @@
         ["l", "path", { d: topArc(12, 18.5, 13.5, 38), anim: "pulse", delay: 0.24 }],
       ],
     },
-    bluetooth: { anim: "wiggle", deg: 10, els: [["l", "path", { d: soft([[7, 7.5], [17, 16.5], [12, 21], [12, 3], [17, 7.5], [7, 16.5]], 0.75, false) }]] },
+    bluetooth: {
+      els: [["l", "path", { d: soft([[7, 7.5], [17, 16.5], [12, 21], [12, 3], [17, 7.5], [7, 16.5]], 0.75, false), anim: "trace" }]] },
     plug: {
       anim: "nudge",
       y: -2.5,

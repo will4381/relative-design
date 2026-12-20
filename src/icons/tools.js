@@ -2,8 +2,7 @@
 (function () {
   const f = (v) => +v.toFixed(2);
   // Rounded rect as a path (x/y attrs are reserved for motion params).
-  const rr = (x, y, w, h, r) =>
-    `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1-${r} ${r}h-${w - 2 * r}a${r} ${r} 0 0 1-${r}-${r}v-${h - 2 * r}a${r} ${r} 0 0 1 ${r}-${r}Z`;
+  const rr = Icons.roundRect;
   // Closed polygon with every corner filleted by an arc: pts = [[x, y, radius], ...] (concave corners too).
   // Fillets that don't fit an edge are scaled down to share it, so tips are always soft nubs.
   const soft = (pts) => {
@@ -56,10 +55,6 @@
   const W_T = "rotate(45 12 12)";
   // Hammer, drawn upright (head up) then laid on the diagonal: blunt face left, tapered claw right.
   const H_T = "translate(-1 1) rotate(45 12 12)";
-  // Pipette, drawn upright (bulb up) then laid on the diagonal.
-  const P_T = "translate(.75 -1.25) rotate(45 12 12)";
-  // Flashlight, drawn upright (lamp up) then laid on the diagonal.
-  const F_T = "translate(-1.25 1.25) rotate(45 12 12)";
   // Gavel: head across the up-left end of a diagonal handle; block below for it to strike.
   const G_T = "rotate(-45 12 12)";
 
@@ -86,24 +81,25 @@
     },
     ruler: {
       els: [
-        ["s", "path", { d: rr(8.25, 2.25, 7.5, 19.5, 2), transform: "rotate(45 12 12)" }],
+        ["s", "path", { d: rr(8.25, 2.25, 7.5, 19.5, 2.25), transform: "rotate(45 12 12)" }],
         ...[[5.75, 3], [10.25, 4], [14.75, 3]].map(([y, l], i) =>
           ["c", "path", { d: `M8.25 ${y}h${l}`, transform: "rotate(45 12 12)", anim: "draw", delay: i * 0.1 }]),
       ],
     },
     pipette: {
-      // dropper: the bulb squeezes and a drop falls from the tip
+      anim: "tilt", deg: -16, origin: "4 20",
       els: [
-        ["s", "path", { d: soft([[10.5, 9, 0.5], [13.5, 9, 0.5], [13.5, 15, 2.5], [12, 19.75, 1], [10.5, 15, 2.5]]), transform: P_T }],
-        ["k", "path", { d: "M8.5 8.75h7", transform: P_T }],
-        ["k", "circle", { cx: 12, cy: 4.5, r: 2.75, transform: P_T, anim: "squash", origin: at(12, 7.25, 45, 0.75, -1.25) }],
-        ["s", "path", { d: hull([[8.15, 19.25, 0.6], [8.15, 20.25, 1.1]]), anim: "enter", y: -2.5, delay: 0.2 }],
+        ["s", "path", { d: "M10.25 9.25 4.75 14.75Q4 15.5 4 17v1.25L3.25 20q-.5 1.25.75.75L5.75 20H7q1.5 0 2.25-.75L14.75 13.75Z" }],
+        ["l", "path", { d: "M9 8l7 7" }],
+        ["s", "path", { d: "M11 10l6-6a2.83 2.83 0 0 1 4 4l-6 6Z" }],
+        ["c", "path", { d: "M10.25 9.25l4.5 4.5", weight: 0.85 }],
+        ["c", "path", { d: "M7.5 16.5l2.25-2.25", weight: 0.72, anim: "trace" }],
       ],
     },
     "paint-bucket": {
       // tipped can pouring: it tips further round its lip, then the drop falls off the stream
       els: [
-        ["s", "path", { d: rr(8, 9, 10, 10, 2.5), transform: "rotate(-30 13 14)", anim: "tilt", deg: -12, origin: "6.6 12" }],
+        ["s", "path", { d: rr(8, 9, 10, 10, 3), transform: "rotate(-30 13 14)", anim: "tilt", deg: -12, origin: "6.6 12" }],
         ["l", "path", { d: "M9 9a4 4 0 0 1 8 0", transform: "rotate(-30 13 14)", anim: "tilt", deg: -12, origin: "6.6 12" }],
         ["l", "path", { d: "M6.6 12C5.25 13 4.5 14.25 4.5 16" }],
         ["s", "path", { d: hull([[4.5, 17.5, 0.9], [4.5, 19.5, 1.5]]), anim: "enter", y: -3, delay: 0.3 }],
@@ -118,18 +114,15 @@
       ],
     },
     briefcase: {
-      anim: "bounce",
-      y: -2,
-      origin: "12 20.5",
       els: [
-        ["s", "path", { d: rr(3, 7, 18, 13.5, 3.5) }],
-        ["l", "path", { d: "M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" }],
-        ["d", "path", { d: rr(10.5, 11.75, 3, 3, 1), anim: "pop", s: 1.35, delay: 0.3 }],
+        ["s", "path", { d: rr(3, 7, 18, 13.5, 4.25) }],
+        ["l", "path", { d: "M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7", anim: "hinge", origin: "12 7" }],
+        ["d", "path", { d: rr(10.5, 11.75, 3, 3, 1.25), anim: "pop", s: 1.35, delay: 0.3 }],
       ],
     },
     calculator: {
       els: [
-        ["s", "path", { d: rr(4.5, 2.5, 15, 19, 3.5) }],
+        ["s", "path", { d: rr(4.5, 2.5, 15, 19, 4.25) }],
         ["c", "path", { d: "M8.5 7h7", anim: "draw", delay: 0.45 }],
         ...[[8.5, 12.25, 0], [12, 12.25, 0.2], [15.5, 12.25, 0.1], [8.5, 16.75, 0.3], [12, 16.75, 0.05], [15.5, 16.75, 0.15]].map(([cx, cy, delay]) =>
           ["d", "circle", { cx, cy, r: 1.15, anim: "pop", s: 0.55, delay }]),
@@ -155,7 +148,7 @@
     },
     notebook: {
       els: [
-        ["s", "path", { d: rr(6, 2.5, 13.5, 19, 3) }],
+        ["s", "path", { d: rr(6, 2.5, 13.5, 19, 3.75) }],
         ["l", "path", { d: "M3.5 7.5h4.5M3.5 12h4.5M3.5 16.5h4.5", anim: "wiggle", deg: 8, origin: "6 12" }],
         ["c", "path", { d: "M10.5 8h5", anim: "draw" }],
         ["c", "path", { d: "M10.5 12.5h5", anim: "draw", delay: 0.12 }],
@@ -163,25 +156,23 @@
     },
     newspaper: {
       els: [
-        ["s", "path", { d: rr(3, 4, 18, 16, 3.5) }],
+        ["s", "path", { d: rr(3, 4, 18, 16, 4.25) }],
         ["c", "path", { d: "M7 8.25h10", anim: "draw" }],
-        ["d", "path", { d: rr(6.25, 11.25, 5, 5, 1), anim: "grow", delay: 0.12 }],
+        ["d", "path", { d: rr(6.25, 11.25, 5, 5, 1.25), anim: "grow", delay: 0.12 }],
         ["c", "path", { d: "M14.5 12.25h3", anim: "draw", delay: 0.2 }],
         ["c", "path", { d: "M14.5 15.75h3", anim: "draw", delay: 0.28 }],
       ],
     },
     library: {
       els: [
-        ["s", "path", { d: rr(3.5, 3.5, 4.5, 17, 1.5), anim: "bounce", y: -2, origin: "5.75 20.5" }],
-        ["s", "path", { d: rr(10.5, 7.5, 4.5, 13, 1.5), anim: "bounce", y: -2, origin: "12.75 20.5", delay: 0.1 }],
-        ["k", "path", { d: rr(16.25, 6, 4.5, 14.5, 1.5), transform: "rotate(-14 20.75 20.5)", anim: "bounce", y: -2, origin: "18.5 20.5", delay: 0.1 }],
+        ["s", "path", { d: rr(3.5, 3.5, 4.5, 17, 1.75), anim: "lift", y: -2, origin: "5.75 20.5" }],
+        ["s", "path", { d: rr(10.5, 7.5, 4.5, 13, 1.75), anim: "lift", y: -2, origin: "12.75 20.5", delay: 0.1 }],
+        ["k", "path", { d: rr(16.25, 6, 4.5, 14.5, 1.75), transform: "rotate(-14 20.75 20.5)", anim: "lift", y: -2, origin: "18.5 20.5", delay: 0.1 }],
       ],
     },
     "graduation-cap": {
       // tossed in the air; the tassel swings after
-      anim: "bounce",
-      y: -2.5,
-      origin: "12 19",
+      anim: "lift", y: -2.5,
       els: [
         ["s", "path", { d: "M7.5 12v4c0 1.66 2 3 4.5 3s4.5-1.34 4.5-3v-4Z" }],
         ["k", "path", { d: soft([[3, 9, 2], [12, 4.5, 1.5], [21, 9, 2], [12, 13.5, 1.5]]) }],
@@ -190,15 +181,12 @@
       ],
     },
     glasses: {
-      anim: "bounce",
-      y: -2.5,
-      origin: "12 18.5",
       els: [
         ["s", "circle", { cx: 7, cy: 14.5, r: 3.75 }],
         ["s", "circle", { cx: 17, cy: 14.5, r: 3.75 }],
         ["l", "path", { d: "M10.5 13.25a2 2 0 0 1 3 0" }],
-        ["l", "path", { d: "M3.25 14.5V10.5a3 3 0 0 1 2.25-2.9", anim: "wiggle", deg: -12, origin: "3.25 14.5", delay: 0.2 }],
-        ["l", "path", { d: "M20.75 14.5V10.5a3 3 0 0 0-2.25-2.9", anim: "wiggle", deg: 12, origin: "20.75 14.5", delay: 0.2 }],
+        ["l", "path", { d: "M3.25 14.5V10.5a3 3 0 0 1 2.25-2.9", anim: "tilt", deg: -12, origin: "3.25 14.5", delay: 0.2 }],
+        ["l", "path", { d: "M20.75 14.5V10.5a3 3 0 0 0-2.25-2.9", anim: "tilt", deg: 12, origin: "20.75 14.5", delay: 0.2 }],
       ],
     },
     anchor: {
@@ -223,19 +211,19 @@
     },
     flashlight: {
       els: [
-        ["s", "path", { d: rr(9.5, 9.5, 5, 10.5, 2), transform: F_T }],
-        ["k", "path", { d: soft([[7.25, 4, 1.25], [16.75, 4, 1.25], [14.75, 9.75, 1], [9.25, 9.75, 1]]), transform: F_T }],
-        ["d", "circle", { cx: 12, cy: 14, r: 1, transform: F_T, anim: "pop", s: 0.5 }],
-        ["l", "path", { d: "M12 1.5V-.25", transform: F_T, anim: "pulse", delay: 0.12 }],
-        ["l", "path", { d: "M7.75 1.75 6.75.25M16.25 1.75l1-1.5", transform: F_T, anim: "pulse", delay: 0.22 }],
+        ["s", "path", { d: "M3.75 16.5 10 10.25V8.5q0-.75.75-1.5l1-1a1.5 1.5 0 0 1 2 0L18 10.25a1.5 1.5 0 0 1 0 2l-1 1q-.75.75-1.5.75h-1.75L7.5 20.25a2.65 2.65 0 0 1-3.75-3.75Z" }],
+        ["c", "path", { d: "M10 10.25 13.75 14", weight: 0.82 }],
+        ["d", "circle", { cx: 8.25, cy: 15.75, r: 1 }],
+        ["l", "path", { d: "M16.25 3.25v-.5M20.75 7.75h.5", anim: "typing", delay: .14, weight: .78 }],
+        ["l", "path", { d: "M18.5 5.5l2-2", weight: 0.84, anim: "enter", x: -2, y: 2, delay: 0.1 }],
       ],
     },
     toolbox: {
       els: [
-        ["s", "path", { d: rr(3, 10.5, 18, 10, 3) }],
-        ["k", "path", { d: "M3 13V10a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v3Z", anim: "bounce", y: -2.5, origin: "12 13" }],
-        ["l", "path", { d: "M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2", anim: "bounce", y: -2.5, origin: "12 13" }],
-        ["d", "path", { d: rr(10.5, 14.5, 3, 2.5, 1) }],
+        ["s", "path", { d: rr(3, 10.5, 18, 10, 3.75) }],
+        ["k", "path", { d: "M3 13V10a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v3Z", anim: "lift", y: -2.5, origin: "12 13" }],
+        ["l", "path", { d: "M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2", anim: "lift", y: -2.5, origin: "12 13" }],
+        ["d", "path", { d: rr(10.5, 14.5, 3, 2.5, 1.25) }],
       ],
     },
     bed: {
@@ -249,7 +237,7 @@
     },
     sofa: {
       els: [
-        ["s", "path", { d: rr(5, 4.5, 14, 9, 3), anim: "bounce", y: -1.5, origin: "12 13.5", delay: 0.12 }],
+        ["s", "path", { d: rr(5, 4.5, 14, 9, 3.75), anim: "hinge", origin: "12 13.5", delay: 0.12 }],
         ["k", "path", { d: "M3 12a2 2 0 0 1 4 0v2.5h10V12a2 2 0 0 1 4 0v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z", anim: "squash", origin: "12 20" }],
         ["l", "path", { d: "M6 20v1.25M18 20v1.25" }],
       ],
@@ -257,8 +245,8 @@
     "door-open": {
       els: [
         ["l", "path", { d: "M5 21V6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v15M3 21h18" }],
-        ["s", "path", { d: soft([[5, 6, 0.5], [13.5, 7.5, 1.25], [13.5, 19.5, 1.25], [5, 21, 0.5]]), anim: "squash", origin: "5 13.5" }],
-        ["d", "circle", { cx: 10.75, cy: 13.5, r: 1, anim: "squash", origin: "5 13.5" }],
+        ["s", "path", { d: soft([[5, 6, 0.5], [13.5, 7.5, 1.25], [13.5, 19.5, 1.25], [5, 21, 0.5]]), anim: "fold", origin: "5 13.5" }],
+        ["d", "circle", { cx: 10.75, cy: 13.5, r: 1, anim: "fold", origin: "5 13.5" }],
       ],
     },
     shirt: {
@@ -274,7 +262,7 @@
       deg: 10,
       origin: "12 3",
       els: [
-        ["s", "path", { d: rr(4.5, 6, 15, 15, 4.5) }],
+        ["s", "path", { d: rr(4.5, 6, 15, 15, 5.5) }],
         ["l", "path", { d: "M9.5 6V5.5a2.5 2.5 0 0 1 5 0V6" }],
         ["c", "path", { d: "M8 13.5h8v2.5a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2Z", anim: "squash", origin: "12 13.5", delay: 0.15 }],
       ],
@@ -297,9 +285,9 @@
     },
     gavel: {
       els: [
-        ["s", "path", { d: rr(4.5, 17.25, 9.5, 3.75, 1.75) }],
+        ["s", "path", { d: rr(4.5, 17.25, 9.5, 3.75, 1.875) }],
         ["l", "path", { d: "M12 9v12", transform: `translate(1.5 -1.5) ${G_T}`, anim: "tilt", deg: -14, origin: at(12, 21, -45, 1.5, -1.5) }],
-        ["s", "path", { d: rr(6.75, 3.5, 10.5, 5.5, 2), transform: `translate(1.5 -1.5) ${G_T}`, anim: "tilt", deg: -14, origin: at(12, 21, -45, 1.5, -1.5) }],
+        ["s", "path", { d: rr(6.75, 3.5, 10.5, 5.5, 2.25), transform: `translate(1.5 -1.5) ${G_T}`, anim: "tilt", deg: -14, origin: at(12, 21, -45, 1.5, -1.5) }],
       ],
     },
   });

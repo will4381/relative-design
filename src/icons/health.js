@@ -41,12 +41,7 @@
     }).join("") + "Z";
   };
   // Rounded rect as a path (rect x/y attrs are reserved for motion params).
-  const rr = (x, y, w, h, r) => `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1-${r} ${r}h-${w - 2 * r}a${r} ${r} 0 0 1-${r}-${r}v-${h - 2 * r}a${r} ${r} 0 0 1 ${r}-${r}Z`;
-  // Open circular arc, angles in degrees (0 = right, clockwise on screen).
-  const arc = (cx, cy, r, a0, a1) => {
-    const p = (a) => `${f(cx + r * Math.cos((a * Math.PI) / 180))} ${f(cy + r * Math.sin((a * Math.PI) / 180))}`;
-    return `M${p(a0)}A${r} ${r} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} ${a1 > a0 ? 1 : 0} ${p(a1)}`;
-  };
+  const rr = Icons.roundRect;
   const R45 = "rotate(45 12 12)";
 
   // status.js heart, shared so the pack has one heart.
@@ -64,15 +59,6 @@
       `H${f(12 - a + sx)}A${r} ${r} 0 1 1 ${P(-a - nx, 0)}A${r} ${r} 0 1 1 ${P(-a + sx, -h)}Z`;
   })();
 
-  // Brain from the side: lobes bulge between soft notches over a flatter base, brain-stem nub lower right.
-  // Each point carries the radius of the outward arc to the next point (0 = straight).
-  const BRAIN = (() => {
-    const P = [[4.5, 13.25, 3.25], [5, 8, 3.25], [9.25, 4.75, 3.25], [14.75, 4.75, 3.25], [18.75, 7.5, 3.25], [19.25, 12.75, 3],
-      [16.5, 16.25, 0], [16, 19, 1.25], [13.5, 19, 0], [13, 16.75, 10]];
-    return P.map(([x, y], i) => { const [, , r] = P[(i + P.length - 1) % P.length];
-      return i ? (r ? `A${r} ${r} 0 0 1 ${x} ${y}` : `L${x} ${y}`) : `M${x} ${y}`; }).join("") + `A10 10 0 0 1 4.5 13.25Z`;
-  })();
-
   Icons.define("health", {
     "heart-pulse": {
       anim: "heartbeat",
@@ -84,13 +70,11 @@
       ],
     },
     pill: {
-      // hops and tumbles end over end
-      anim: "bounce",
-      y: -2,
-      origin: "12 20",
+      // Tumbles end over end.
+      anim: "turn", deg: 180, origin: "12 12",
       els: [
-        ["s", "path", { d: rr(8, 2, 8, 20, 4), transform: R45, anim: "wiggle", deg: 16, origin: "12 12" }],
-        ["c", "path", { d: "M8 12h8", transform: R45, anim: "wiggle", deg: 16, origin: "12 12" }],
+        ["s", "path", { d: rr(8, 2, 8, 20, 4), transform: R45 }],
+        ["c", "path", { d: "M8 12h8", transform: R45 }],
       ],
     },
     stethoscope: {
@@ -104,7 +88,7 @@
     syringe: {
       els: [
         ["l", "path", { d: "M12 18v4.25", transform: R45 }],
-        ["s", "path", { d: rr(8.75, 6.5, 6.5, 11.5, 2), transform: R45 }],
+        ["s", "path", { d: rr(8.75, 6.5, 6.5, 11.5, 2.25), transform: R45 }],
         ["l", "path", { d: "M7.5 6.5h9", transform: R45 }],
         // plunger pushes in along the barrel
         ["l", "path", { d: "M9.5 2h5M12 2v8", transform: R45, anim: "nudge", x: -1.4, y: 1.4 }],
@@ -117,7 +101,7 @@
         ["l", "path", { d: "M14.5 8.5a6.5 6.5 0 0 1 1.5 12.5" }],
         ["l", "path", { d: "M6 16.5h6.5" }],
         // tube focuses down onto the slide
-        ["s", "path", { d: rr(7.75, 2.5, 4.5, 10, 1.75), transform: "rotate(-25 10 12.5)", anim: "nudge", y: 1.25 }],
+        ["s", "path", { d: rr(7.75, 2.5, 4.5, 10, 2), transform: "rotate(-25 10 12.5)", anim: "nudge", y: 1.25 }],
       ],
     },
     flask: {
@@ -143,7 +127,7 @@
     },
     atom: {
       els: [
-        ...[0, 60, 120].map((a) => ["l", "ellipse", { cx: 12, cy: 12, rx: 9, ry: 3.75, transform: `rotate(${a} 12 12)`, anim: "turn", deg: 60, origin: "12 12" }]),
+        ...[0, 60, 120].map((a) => ["l", "ellipse", { cx: 12, cy: 12, rx: 9, ry: 3.75, weight: .74, transform: `rotate(${a} 12 12)`, anim: "turn", deg: 60, origin: "12 12" }]),
         ["s", "circle", { cx: 12, cy: 12, r: 0.75, anim: "pop", s: 1.25, delay: 0.2 }],
       ],
     },
@@ -151,33 +135,31 @@
       els: [
         ["l", "path", { d: "M7.5 3C7.5 7.5 16.5 7.5 16.5 12S7.5 16.5 7.5 21", anim: "squash", origin: "12 12" }],
         ["l", "path", { d: "M16.5 3C16.5 7.5 7.5 7.5 7.5 12S16.5 16.5 16.5 21", anim: "squash", origin: "12 12", delay: 0.1 }],
-        ["l", "path", { d: "M10.5 3.75h3M10.5 12h3M10.5 20.25h3", anim: "squash", origin: "12 12", delay: 0.05 }],
+        ["l", "path", { d: "M10.5 3.75h3M10.5 12h3M10.5 20.25h3", weight: .68, anim: "squash", origin: "12 12", delay: 0.05 }],
       ],
     },
     brain: {
       els: [
-        ["s", "path", { d: BRAIN, anim: "squash", origin: "12 20.5" }],
-        ["c", "path", { d: "M7.75 11.5c1.5-.25 2.75.5 3.25 1.75", anim: "draw", delay: 0.1 }],
-        ["c", "path", { d: "M13.25 7.75c.25 1.5 1.25 2.5 2.75 2.75", anim: "draw", delay: 0.2 }],
+        ["s", "path", { d: "M12 5c-1.75-3.25-6-2.25-6 1.5Q2.5 7.5 3.75 11.25C2 14 3 16.5 5.5 17.25 5.5 21 10 22.25 12 19c2 3.25 6.5 2 6.5-1.75Q22 16 20.25 11.25 21.5 7.5 18 6.5C18 2.75 13.75 1.75 12 5Z" }],
+        ["c", "path", { d: "M12 4.5v15", weight: 0.86 }],
+        ["c", "path", { d: "M6 6.5q0 2.25 2.25 2.75M5.5 17.25q-.25-2.5 2.5-3.25", weight: 0.8, anim: "draw" }],
+        ["c", "path", { d: "M18 6.5q0 2.25-2.25 2.75M18.5 17.25Q18.75 14.75 16 14", weight: 0.8, anim: "draw", delay: 0.12 }],
       ],
     },
     accessibility: {
-      // rolls forward, head bobs
-      anim: "nudge",
-      x: 2,
+      anim: "glide", x: 1.6,
       els: [
-        ["s", "circle", { cx: 12.75, cy: 4.25, r: 2, anim: "bounce", y: -1.25, origin: "12.75 6.25", delay: 0.12 }],
-        ["l", "path", { d: "M12.25 8.75 11.75 14H16.5l2 5h1.25M12 11h3.5" }],
-        ["l", "path", { d: arc(10, 15.75, 5, 15, 255) }],
+        ["s", "circle", { cx: 10, cy: 4.25, r: 1.8, anim: "nod", origin: "10 6" }],
+        ["l", "path", { d: "M10.25 8.25l.75 5.25h4.75q1.25 0 1.75 1.25l1.75 4h1.5M10.5 9.5h5", anim: "tilt", deg: 7, origin: "11 13.5" }],
+        ["l", "path", { d: "M7 10.5a5.5 5.5 0 1 0 7.25 7", anim: "tilt", origin: "9.2 15.5", deg: 14 }],
       ],
     },
     "person-standing": {
-      anim: "bounce",
-      y: -2.5,
-      origin: "12 21",
       els: [
-        ["s", "circle", { cx: 12, cy: 4.5, r: 2 }],
-        ["l", "path", { d: "M8 14.5l1.15-4a1.5 1.5 0 0 1 1.45-1.1h2.8a1.5 1.5 0 0 1 1.45 1.1l1.15 4M12 9.5v5.5M8.75 21 12 15l3.25 6" }],
+        ["s", "circle", { cx: 12, cy: 4, r: 1.8, anim: "nod", origin: "12 6" }],
+        ["l", "path", { d: "M12 9v5.25M8.5 21l3.5-6.75L15.5 21" }],
+        ["l", "path", { d: "M12 9C9 9 6.5 8.75 4 8", anim: "tilt", origin: "12 9", deg: 22 }],
+        ["l", "path", { d: "M12 9c3 0 5.5-.25 8-1", anim: "tilt", origin: "12 9", deg: -22, delay: 0.045 }],
       ],
     },
     hand: {
@@ -204,8 +186,7 @@
     },
     bandage: {
       // pressed on
-      anim: "squash",
-      origin: "12 12",
+      anim: "press", origin: "12 12",
       els: [
         ["s", "path", { d: rr(2.5, 8, 19, 8, 4), transform: R45 }],
         ["c", "path", { d: "M9 8v8M15 8v8", transform: R45 }],
@@ -220,24 +201,24 @@
       ],
     },
     ambulance: {
-      // drives off, roof light flashes
-      anim: "nudge",
-      x: 2.5,
-      // same body, cab and wheels as commerce's truck
+      anim: "glide", x: 2.25,
       els: [
-        ["s", "path", { d: "M6.75 6V4.75a1 1 0 0 1 1-1h.75a1 1 0 0 1 1 1V6", anim: "pulse" }],
-        ["s", "path", { d: rr(3, 6, 10.25, 9.5, 2.5) }],
-        ["c", "path", { d: "M8.13 8.75v4M6.13 10.75h4" }],
-        ["s", "path", { d: soft([[16, 8.5, 1], [18.25, 8.5, 1.5], [21, 12.5, 1.5], [21, 15.5, 1], [16, 15.5, 1]]) }],
-        ["k", "circle", { cx: 7.75, cy: 18.75, r: 2 }],
-        ["k", "circle", { cx: 18.25, cy: 18.75, r: 2 }],
+        ["s", "path", { d: "M3 14.5V7.25a2.75 2.75 0 0 1 2.75-2.75h5.5A2.75 2.75 0 0 1 14 7.25V8h2.25a3 3 0 0 1 2.5 1.35l1.75 2.7q.5.8.5 1.75v1.45A1.75 1.75 0 0 1 19.25 17H5.5A2.5 2.5 0 0 1 3 14.5Z", anim: "ride", origin: "12 17", delay: 0.08 }],
+        ["c", "path", { d: "M14 8v4a1 1 0 0 0 1 1h5.5", weight: 0.82, anim: "ride", origin: "12 17", delay: 0.08 }],
+        ["c", "path", { d: "M8.5 8v4.5M6.25 10.25h4.5", weight: 0.88, anim: "ride", origin: "12 17", delay: 0.08 }],
+        ["l", "path", { d: "M7 2.25h3", anim: "pulse" }],
+        ["s", "circle", { cx: 7, cy: 18, r: 2.25, fill: "#000" }],
+        ["g", "path", { d: "M7 18h.01" }],
+        ["s", "circle", { cx: 17, cy: 18, r: 2.25, fill: "#000" }],
+        ["g", "path", { d: "M17 18h.01" }],
       ],
     },
     dumbbell: {
-      anim: "bounce",
-      y: -2.5,
-      origin: "12 17",
+
+
+
       // plates are narrow on the grid; the stroke gives them their visible width and ~1.5 corner radius
+      anim: "lift", y: -3,
       els: [
         ["l", "path", { d: "M9.25 12h5.5" }],
         ["s", "path", { d: rr(3, 8.5, 1.5, 7, 0.75) }],
@@ -255,12 +236,9 @@
       ],
     },
     ear: {
-      anim: "wiggle",
-      deg: 9,
-      origin: "9 19",
       els: [
         ["l", "path", { d: "M6 9.5a6 6 0 0 1 12 0c0 3-2.25 4.25-3.25 6S13.5 21 10 21a3 3 0 0 1-2.75-1.75" }],
-        ["l", "path", { d: "M9.25 9.75a2.75 2.75 0 0 1 5.5 0c0 1.5-1.25 2.25-2.25 2.25" }],
+        ["l", "path", { d: "M9.25 9.75a2.75 2.75 0 0 1 5.5 0c0 1.5-1.25 2.25-2.25 2.25", anim: "trace" }],
       ],
     },
     frown: {
@@ -280,13 +258,10 @@
       ],
     },
     laugh: {
-      anim: "bounce",
-      y: -2.5,
-      origin: "12 21",
       els: [
         FACE,
-        ["c", "path", { d: "M7.5 10.5c.5-1.5 2.5-1.5 3 0M13.5 10.5c.5-1.5 2.5-1.5 3 0" }],
-        ["d", "path", { d: hull([[8.75, 13.75, 1], [15.25, 13.75, 1], [12, 14.75, 3.25]]), anim: "squash", origin: "12 13", delay: 0.12 }],
+        ["c", "path", { d: "M7.5 10.5c.5-1.5 2.5-1.5 3 0M13.5 10.5c.5-1.5 2.5-1.5 3 0", anim: "blink", origin: "12 10" }],
+        ["d", "path", { d: hull([[8.75, 13.75, 1], [15.25, 13.75, 1], [12, 14.75, 3.25]]), anim: "heartbeat", origin: "12 13", delay: 0.12 }],
       ],
     },
     angry: {
@@ -301,30 +276,24 @@
       ],
     },
     skull: {
-      anim: "wiggle",
-      deg: 10,
-      origin: "12 21",
       els: [
         ["s", "path", { d: "M7.5 16.15A8 8 0 1 1 16.5 16.15V19a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2Z" }],
-        ["d", "circle", { cx: 9, cy: 11.25, r: 2 }],
-        ["d", "circle", { cx: 15, cy: 11.25, r: 2 }],
+        ["d", "circle", { cx: 9, cy: 11.25, r: 2, anim: "blink" }],
+        ["d", "circle", { cx: 15, cy: 11.25, r: 2, anim: "blink", delay: .11 }],
         ["c", "path", { d: "M10.5 18v3M13.5 18v3" }],
       ],
     },
     bone: {
-      // a dog shakes it
-      anim: "wiggle",
-      deg: 15,
-      origin: "12 12",
+      // The identical ends exchange places.
+      anim: "turn", deg: 180, origin: "12 12",
       els: [["s", "path", { d: BONE, transform: "rotate(-45 12 12)" }]],
     },
     weight: {
-      // dropped in, lands with a thud
-      anim: "enter",
-      y: -4,
+      // The handle and weight travel together.
+      anim: "lift", y: -2.5,
       els: [
         ["l", "circle", { cx: 12, cy: 6.25, r: 2.75 }],
-        ["s", "path", { d: soft([[6.25, 9.5, 2], [17.75, 9.5, 2], [20.5, 20.5, 2.25], [3.5, 20.5, 2.25]]), anim: "squash", origin: "12 20.5", delay: 0.45 }],
+        ["s", "path", { d: soft([[6.25, 9.5, 2], [17.75, 9.5, 2], [20.5, 20.5, 2.25], [3.5, 20.5, 2.25]]) }],
       ],
     },
     siren: {
@@ -333,7 +302,7 @@
       els: [
         ["s", "path", { d: "M6.5 17v-4.5a5.5 5.5 0 0 1 11 0V17Z" }],
         ["c", "path", { d: "M9.5 13a2.5 2.5 0 0 1 2.5-2.5" }],
-        ["s", "path", { d: rr(4, 17, 16, 4, 1.5) }],
+        ["s", "path", { d: rr(4, 17, 16, 4, 1.75) }],
         ["l", "path", { d: "M12 2.5V4", anim: "pulse" }],
         ["l", "path", { d: "M5.25 5.25l1.1 1.1M18.75 5.25l-1.1 1.1", anim: "pulse", delay: 0.1 }],
         ["l", "path", { d: "M3 11.75h1.5M19.5 11.75H21", anim: "pulse", delay: 0.2 }],

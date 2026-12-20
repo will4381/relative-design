@@ -1,0 +1,12 @@
+/* Allo Variable, with a softer display setting and open figures. */
+@font-face {
+  font-family: "Relative Round";
+  src: url("./allo/AlloVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-variation-settings: "ROND" 72;
+  font-feature-settings: "ss03", "ss04", "ss05";
+  font-display: swap;
+}
+:root {
+  --font-relative-round: "Relative Round", ui-rounded, system-ui, sans-serif;
+}

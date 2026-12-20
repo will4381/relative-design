@@ -60,7 +60,8 @@ write("all.js", names.map((n) => `import ${local(n)} from "./icons/${n}.js";`).j
 const css = Icons.css();
 write("icons.css", css + "\n");
 write("css.js", `export const css = ${JSON.stringify(css)};\n`);
-fs.copyFileSync(path.join(root, "src/runtime.js"), path.join(dist, "index.js"));
+const hover = fs.readFileSync(path.join(root, "src/hover.js"), "utf8");
+write("index.js", fs.readFileSync(path.join(root, "src/runtime.js"), "utf8").replace("// HOVER", () => hover));
 
 // --- react --------------------------------------------------------------------------------
 fs.copyFileSync(path.join(root, "src/react.js"), path.join(dist, "react/create.js"));
@@ -100,7 +101,7 @@ export interface SvgOptions {
   variant?: IconVariant;
   /** px or any CSS length. Default 24 */
   size?: number | string;
-  /** Stroke width on the 24 grid. Default 2 */
+  /** Stroke width on the 24 grid. Default ${Icons.defaultStroke} */
   stroke?: number;
   trigger?: IconTrigger;
   /** Accessible label. Without it the icon is aria-hidden */
@@ -118,13 +119,14 @@ export declare function inner(icon: IconData, variant: IconVariant, id: string, 
 write("icons/icon.d.ts", `import type { IconData } from "../index.js";\ndeclare const icon: IconData;\nexport default icon;\n`);
 write("icons/index.d.ts", `import type { IconData } from "../index.js";\n` + names.map((n) => `export declare const ${camel(n)}Icon: IconData;`).join("\n") + "\n");
 write("all.d.ts", `import type { IconData, IconName } from "./index.js";\nexport declare const icons: Record<IconName, IconData>;\nexport declare const names: IconName[];\n`);
-write("react/index.d.ts", `import type { ForwardRefExoticComponent, RefAttributes, SVGProps, MemoExoticComponent } from "react";
+write("react/index.d.ts", `import type { CSSProperties, ForwardRefExoticComponent, RefAttributes, SVGProps, MemoExoticComponent } from "react";
 import type { IconData, IconTrigger, IconVariant } from "../index.js";
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, "stroke" | "ref" | "color"> {
+  style?: CSSProperties & Partial<Record<"--ic-dur" | "--ic-ease" | "--ic-stroke" | "--ic-gap" | "--ic-iter", string>>;
   variant?: IconVariant;
   /** px or any CSS length. Default 24 */
   size?: number | string;
-  /** Stroke width on the 24 grid. Default 2 */
+  /** Stroke width on the 24 grid. Default ${Icons.defaultStroke} */
   stroke?: number;
   trigger?: IconTrigger;
   /** Accessible label. Without it the icon is aria-hidden */
@@ -135,7 +137,7 @@ export type IconComponent = MemoExoticComponent<ForwardRefExoticComponent<IconPr
 export declare function createIcon(icon: IconData, displayName?: string): IconComponent;
 ${names.map((n) => `export declare const ${pascal(n)}: IconComponent;\nexport declare const ${pascal(n)}Icon: IconComponent;`).join("\n")}
 `);
-write("react/dynamic.d.ts", `import type { IconName } from "../index.js";\nimport type { IconProps } from "./index.js";\nexport declare function DynamicIcon(props: IconProps & { name: IconName }): JSX.Element | null;\n`);
+write("react/dynamic.d.ts", `import type { IconName } from "../index.js";\nimport type { IconProps } from "./index.js";\nexport declare function DynamicIcon(props: IconProps & { name: IconName }): import("react").ReactElement | null;\n`);
 
 // --- static svgs --------------------------------------------------------------------------
 for (const variant of ["line", "fill"])
@@ -143,9 +145,8 @@ for (const variant of ["line", "fill"])
 
 // --- gallery ------------------------------------------------------------------------------
 const gallery = fs.readFileSync(path.join(root, "src/gallery.html"), "utf8")
+  .replace("// HOVER", () => hover)
   .replace("<!-- ICONS -->", () => `<script>\n${engine.replace(/<\/script/g, "<\\/script")}\n</script>`);
-write("gallery.html", gallery);
-fs.writeFileSync(path.join(root, "preview.html"),
-  `<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n${gallery}`);
-
+write("gallery.html", gallery.replace("./fonts/fonts.css", "../fonts/fonts.css"));
+fs.writeFileSync(path.join(root, "preview.html"), gallery);
 console.log(`${names.length} icons from ${files.length} categories → dist/`);

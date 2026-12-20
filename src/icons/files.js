@@ -1,12 +1,12 @@
 // Files, data & dev icons. Block-scoped so shared consts don't clash with sibling <script>s.
 {
-const FILE = "M8 3h5.5L19 8.5V18a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z";
-const FOLD = "M13.5 3.5v3a2 2 0 0 0 2 2h3";
-const FOLDER = "M3 7a3 3 0 0 1 3-3h3.6a2 2 0 0 1 1.4.6L12.5 6H18a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z";
+const FILE = "M5 7.5Q5 3 9.5 3h2q1.75 0 3 1.25l3.25 3.25Q19 8.75 19 10.5v6Q19 21 14.5 21h-5Q5 21 5 16.5Z";
+const FOLD = "M12.75 3.5v2.75q0 2.75 2.75 2.75h3";
+const FOLDER = "M3 8.5Q3 4 7.5 4h1.25c2.75 0 2.25 2.25 5.25 2.25h2.5Q21 6.25 21 10.75v4.5Q21 20 16.25 20h-8.5Q3 20 3 15.25Z";
 const CLOUD = "M7 19A4 4 0 0 1 7 11A5.5 5.5 0 0 1 18 11.1A4 4 0 0 1 17 19Z";
 const CLOUD_HI = "M7 17A4 4 0 0 1 7 9A5.5 5.5 0 0 1 18 9.1A4 4 0 0 1 17 17Z";
 // note: core reads x/y attrs as motion params, so every rect is written as a path
-const SQUARE = "M7 3.5h10a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4Z";
+const SQUARE = Icons.roundRect(3, 3.5, 18, 17, 5);
 const FINDER = "h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3a1.5 1.5 0 0 1-1.5-1.5v-3a1.5 1.5 0 0 1 1.5-1.5Z";
 const RING = "M4 6c0 1.66 3.58 3 8 3s8-1.34 8-3"; // front rim of a disc, reused for the database bands
 
@@ -15,33 +15,32 @@ Icons.define("files", {
     els: [
       ["s", "path", { d: FILE }],
       // corner flips forward and back from the crease
-      ["c", "path", { d: FOLD, anim: "tilt", deg: 40, origin: "13.5 3.5" }],
+      ["c", "path", { d: FOLD, weight: .82, anim: "tilt", deg: 40, origin: "12.75 3.5" }],
     ],
   },
   "file-text": {
     els: [
       ["s", "path", { d: FILE }],
-      ["c", "path", { d: FOLD }],
-      ["c", "path", { d: "M9 12.5h6", anim: "draw" }],
+      ["c", "path", { d: FOLD, weight: .82 }],
+      ["c", "path", { d: "M9 13h6", anim: "draw" }],
       ["c", "path", { d: "M9 17h4", anim: "draw", delay: 0.12 }],
     ],
   },
   "file-plus": {
     els: [
       ["s", "path", { d: FILE }],
-      ["c", "path", { d: FOLD }],
-      ["c", "path", { d: "M12 11.5v6M9 14.5h6", anim: "grow" }],
+      ["c", "path", { d: FOLD, weight: .82 }],
+      ["c", "path", { d: "M12 12.25v5M9.5 14.75h5", anim: "grow" }],
     ],
   },
   folder: {
-    anim: "squash",
-    origin: "12 20",
+    anim: "hinge", origin: "12 20",
     els: [["s", "path", { d: FOLDER }]],
   },
   "folder-open": {
     els: [
-      ["s", "path", { d: "M3 18V7a3 3 0 0 1 3-3h3.6a2 2 0 0 1 1.4.6L12.5 6H16a3 3 0 0 1 3 3v1.5" }],
-      ["k", "path", { d: "M7.6 10.5h12.3a1.5 1.5 0 0 1 1.45 1.9l-1.6 5.6A2.75 2.75 0 0 1 17.1 20H4.5a1.5 1.5 0 0 1-1.42-1.97l2.15-5.9A2.5 2.5 0 0 1 7.6 10.5Z", anim: "tilt", deg: 15, origin: "3.5 20" }],
+      ["s", "path", { d: "M3 18V8.5Q3 4 7.5 4h1.25c2.75 0 2.25 2.25 5.25 2.25h1q4 0 4 4.25V17" }],
+      ["k", "path", { d: "M7.6 10.5h12.3a1.5 1.5 0 0 1 1.45 1.9l-1.6 5.6A2.75 2.75 0 0 1 17.1 20H4.5a1.5 1.5 0 0 1-1.42-1.97l2.15-5.9A2.5 2.5 0 0 1 7.6 10.5Z", anim: "hinge", origin: "12 20" }],
     ],
   },
   "folder-plus": {
@@ -54,7 +53,7 @@ Icons.define("files", {
     els: [
       ["s", "path", { d: "M4.5 9h15v8a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z", anim: "squash", origin: "12 20", delay: 0.08 }],
       ["c", "path", { d: "M10 13h4", anim: "squash", origin: "12 20", delay: 0.08 }],
-      ["k", "path", { d: "M4.5 4h15A1.5 1.5 0 0 1 21 5.5v2A1.5 1.5 0 0 1 19.5 9h-15A1.5 1.5 0 0 1 3 7.5v-2A1.5 1.5 0 0 1 4.5 4Z", anim: "bounce", y: -2, origin: "12 9" }],
+      ["k", "path", { d: "M4.5 4h15A1.5 1.5 0 0 1 21 5.5v2A1.5 1.5 0 0 1 19.5 9h-15A1.5 1.5 0 0 1 3 7.5v-2A1.5 1.5 0 0 1 4.5 4Z", anim: "lift", y: -2, origin: "12 9" }],
     ],
   },
   cloud: {
@@ -76,9 +75,9 @@ Icons.define("files", {
   database: {
     // three stacked discs; each upper one knocks a gap into the one below, so fill stays separated
     els: [
-      ["s", "path", { d: "M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3v6c0 1.66-3.58 3-8 3s-8-1.34-8-3Z", anim: "bounce", y: -2, origin: "12 21", delay: 0.16 }],
-      ["k", "path", { d: RING + "v6c0 1.66-3.58 3-8 3s-8-1.34-8-3Z", anim: "bounce", y: -2, origin: "12 15", delay: 0.08 }],
-      ["k", "ellipse", { cx: 12, cy: 6, rx: 8, ry: 3, anim: "bounce", y: -2, origin: "12 9" }],
+      ["s", "path", { d: "M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3v6c0 1.66-3.58 3-8 3s-8-1.34-8-3Z", anim: "lift", y: -2, origin: "12 21", delay: 0.16 }],
+      ["k", "path", { d: RING + "v6c0 1.66-3.58 3-8 3s-8-1.34-8-3Z", anim: "lift", y: -2, origin: "12 15", delay: 0.08 }],
+      ["k", "ellipse", { cx: 12, cy: 6, rx: 8, ry: 3, anim: "lift", y: -2, origin: "12 9" }],
     ],
   },
   server: {
@@ -121,20 +120,19 @@ Icons.define("files", {
   },
   bug: {
     els: [
-      // legs scuttle from their roots while the body jitters
-      ["l", "path", { d: "M6.5 13H3.5M6.5 17.5l-2.5 2M6.5 9.5L4 7.5", anim: "wiggle", deg: 12, origin: "6.5 13" }],
-      ["l", "path", { d: "M17.5 13h3M17.5 17.5l2.5 2M17.5 9.5l2.5-2", anim: "wiggle", deg: -12, origin: "17.5 13" }],
-      ["s", "path", { d: "M12 8a5.5 5.5 0 0 1 5.5 5.5v2a5.5 5.5 0 0 1-11 0v-2A5.5 5.5 0 0 1 12 8Z", anim: "shake", x: 0.75 }],
-      ["c", "path", { d: "M12 12.5v5", anim: "shake", x: 0.75 }],
-      ["k", "path", { d: "M8.5 8a3.5 3.5 0 0 1 7 0Z", anim: "shake", x: 0.75 }],
+      ["l", "path", { d: "M4 8q.5 2 3 2M3 14h3M4 20q.5-2 3-2", weight: 0.9, anim: "swing", origin: "12 13", deg: -7 }],
+      ["l", "path", { d: "M20 8q-.5 2-3 2M21 14h-3M20 20q-.5-2-3-2", weight: 0.9, anim: "swing", origin: "12 13", deg: 7 }],
+      ["l", "path", { d: "M8 3l2 2m4 0 2-2", weight: 0.85, anim: "wiggle", origin: "12 6", deg: 10 }],
+      ["s", "path", { d: "M6.5 11.5C6.5 8 9 5 12 5s5.5 3 5.5 6.5V15a5.5 5.5 0 0 1-11 0Z" }],
+      ["c", "path", { d: "M7 10h10M12 10v6.25", weight: 0.8, anim: "draw" }],
     ],
   },
   package: {
+    anim: "tilt", deg: -9, origin: "5 18",
     els: [
-      ["s", "path", { d: "M4 7.5l8 4.5 8-4.5v9L12 21l-8-4.5Z" }],
-      ["c", "path", { d: "M12 12v9" }],
-      // top face lifts like a lid hinged at the back-left edge
-      ["k", "path", { d: "M12 3l8 4.5-8 4.5-8-4.5Z", anim: "tilt", deg: -18, origin: "4 7.5" }],
+      ["s", "path", { d: "M10.5 3.5a3.5 3.5 0 0 1 3 0l5.75 2.75A3 3 0 0 1 21 9v6q0 2-1.75 2.9l-5.75 2.75a3.5 3.5 0 0 1-3 0L4.75 17.9Q3 17 3 15V9a3 3 0 0 1 1.75-2.75Z" }],
+      ["c", "path", { d: "M3.75 7.5 12 11.5l8.25-4M12 11.5v9.25", weight: 0.87 }],
+      ["c", "path", { d: "M8 5.25l8.25 4v3.5", weight: 0.85, anim: "trace" }],
     ],
   },
   save: {
@@ -159,8 +157,9 @@ Icons.define("files", {
   },
   "chart-line": {
     els: [
-      ["l", "path", { d: "M3.5 3.5v13a4 4 0 0 0 4 4h13" }],
-      ["l", "path", { d: "M8 14.5l3.5-4 3 3 5.5-6", anim: "draw" }],
+      ["l", "path", { d: "M3.5 4v13a3 3 0 0 0 3 3H21" }],
+      ["l", "path", { d: "M7.5 14.5 11 10l3.5 2.5L20 6", anim: "trace" }],
+      ["s", "circle", { cx: 20, cy: 6, r: 0.72, anim: "typing", delay: 0.3 }],
     ],
   },
   "chart-pie": {

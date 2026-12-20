@@ -22,14 +22,14 @@
 
   // Lens with r=2 arcs at both corners, so the eye has no points.
   const EYE = "M4 10.27C6.6 8.77 8 5.75 12 5.75s5.4 3.02 8 4.52a2 2 0 0 1 0 3.46c-2.6 1.5-4 4.52-8 4.52s-5.4-3.02-8-4.52a2 2 0 0 1 0-3.46Z";
-  const BELL = "M6 9.25a6 6 0 0 1 12 0V12l1.65 2.5a1 1 0 0 1-.83 1.5H5.18a1 1 0 0 1-.83-1.5L6 12Z";
-  const BELL_CLAPPER = "M10 20.5c1.3.65 2.7.65 4 0";
+  const BELL = "M12 3.25c3.75 0 6 2.5 6.25 6.25.25 3 2 3.5 2 5.25 0 2.25-2.75 2.5-8.25 2.5s-8.25-.25-8.25-2.5c0-1.75 1.75-2.25 2-5.25C6 5.75 8.25 3.25 12 3.25Z";
+  const BELL_CLAPPER = "M10 20.5q2 1.5 4 0";
   const SHIELD =
-    "M11.25 3.3a2 2 0 0 1 1.5 0l6.2 2.45A1.6 1.6 0 0 1 20 7.25V11.5c0 4-3 7.1-6.7 9.1Q12 21.3 10.7 20.6C7 18.6 4 15.5 4 11.5V7.25a1.6 1.6 0 0 1 1.05-1.5Z";
+    "M12 3.25c1.75 0 3.75 1.25 6 1.75q2.25.5 2.25 3v3.25c0 4.25-3.25 7.5-6.5 9q-1.75 1-3.5 0c-3.25-1.5-6.5-4.75-6.5-9V8Q3.75 5.5 6 5c2.25-.5 4.25-1.75 6-1.75Z";
   const HAND =
     "M5.5 10.5H8.5L11.1 4.75a1.9 1.9 0 0 1 3.55 1.2L13.9 9.75h4.35a2.5 2.5 0 0 1 2.45 2.95l-1.15 5.85A3 3 0 0 1 16.6 21H5.5Z";
   // Rounded rect as a path (rect x/y attrs are reserved for motion params).
-  const rr = (x, y, w, h, r) => `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1-${r} ${r}h-${w - 2 * r}a${r} ${r} 0 0 1-${r}-${r}v-${h - 2 * r}a${r} ${r} 0 0 1 ${r}-${r}Z`;
+  const rr = Icons.roundRect;
   const flip = "rotate(180 12 12)";
   const slash = ["k", "path", { d: "M3.5 3.5l17 17", anim: "draw" }];
   const HEART =
@@ -38,17 +38,18 @@
 
   Icons.define("status", {
     lock: {
+      // A locked shackle stays seated when the lock rattles.
+      anim: "shake", x: 1.3,
       els: [
-        // tugged: shackle lifts, body jolts a beat later
-        ["l", "path", { d: "M8 10.5V7.5a4 4 0 0 1 8 0v3", anim: "bounce", y: -2.5, origin: "12 10.5" }],
-        ["s", "path", { d: rr(4.5, 10.5, 15, 10.5, 3), anim: "shake", x: 1, delay: 0.18 }],
-        ["c", "path", { d: "M12 14.5v2.5", anim: "shake", x: 1, delay: 0.18 }],
+        ["l", "path", { d: "M8 10.5V7.5a4 4 0 0 1 8 0v3" }],
+        ["s", "path", { d: rr(4.5, 10.5, 15, 10.5, 3.75) }],
+        ["c", "path", { d: "M12 14.5v2.5" }],
       ],
     },
     unlock: {
       els: [
         ["l", "path", { d: "M8 10.5V7a4 4 0 0 1 7.75-1.4", anim: "tilt", deg: -30, origin: "8 10.5" }],
-        ["s", "path", { d: rr(4.5, 10.5, 15, 10.5, 3) }],
+        ["s", "path", { d: rr(4.5, 10.5, 15, 10.5, 3.75) }],
         ["c", "path", { d: "M12 14.5v2.5" }],
       ],
     },
@@ -68,9 +69,10 @@
       ],
     },
     bookmark: {
-      // ribbon gets tugged down and springs back
+      anim: "fold", origin: "6 12",
       els: [
-        ["s", "path", { d: roundPoly([[5, 3], [19, 3], [19, 21.25], [12, 16.75], [5, 21.25]], [3, 3, 2, 1.5, 2]), anim: "nudge", y: 2.5 }],
+        ["s", "path", { d: "M5.25 8.25q0-4.75 4.75-4.75h4q4.75 0 4.75 4.75v10c0 2.5-1.75 3.25-3.75 1.75-2.25-1.75-3.75-1.75-6 0-2 1.5-3.75.75-3.75-1.75Z" }],
+        ["c", "path", { d: "M10 8.5h4", anim: "draw" }],
       ],
     },
     star: {
@@ -91,14 +93,15 @@
     },
     flag: {
       els: [
-        ["s", "path", { d: "M5 4c2.5-1.25 5-1.25 7 0s4.5 1.25 7 0v9c-2.5 1.25-5 1.25-7 0s-4.5-1.25-7 0Z", anim: "squash", origin: "5 8.5" }],
+        ["s", "path", { d: "M5 4c2.5-1.25 5-1.25 7 0s4.5 1.25 7 0v9c-2.5 1.25-5 1.25-7 0s-4.5-1.25-7 0Z", anim: "flutter", origin: "5 8.5" }],
         ["l", "path", { d: "M5 4v17" }],
       ],
     },
     bell: {
+      anim: "swing", origin: "12 4", deg: -16,
       els: [
-        ["s", "path", { d: BELL, anim: "swing", deg: 16, origin: "12 3.25" }],
-        ["l", "path", { d: BELL_CLAPPER, anim: "swing", deg: 22, origin: "12 3.25", delay: 0.08 }],
+        ["s", "path", { d: BELL }],
+        ["l", "path", { d: BELL_CLAPPER, anim: "swing", deg: 24, origin: "12 17", delay: 0.08 }],
       ],
     },
     "bell-off": {
@@ -111,19 +114,15 @@
     "info-circle": {
       els: [
         ["s", "circle", { cx: 12, cy: 12, r: 9 }],
-        ["c", "path", { d: "M12 11v5.5", anim: "squash", origin: "12 16.5", delay: 0.14 }],
-        ["d", "circle", { cx: 12, cy: 7.75, r: 1.25, anim: "bounce", y: -2.5 }],
+        ["c", "path", { d: "M12 11v5.5", anim: "draw" }],
+        ["d", "circle", { cx: 12, cy: 7.75, r: 1.25, anim: "typing", delay: .16 }],
       ],
     },
     "alert-triangle": {
-      // the sign rocks on its base
-      anim: "wiggle",
-      deg: 9,
-      origin: "12 19.75",
       els: [
         ["s", "path", { d: roundPoly([[12, 0.75], [23, 20], [1, 20]], 2.5) }],
-        ["c", "path", { d: "M12 9.75v3.75" }],
-        ["d", "circle", { cx: 12, cy: 16.5, r: 1.25 }],
+        ["c", "path", { d: "M12 9.25v3.5", anim: "typeset", origin: "12 12.75" }],
+        ["d", "circle", { cx: 12, cy: 16.5, r: 1.25, anim: "typing", delay: .11 }],
       ],
     },
     "alert-circle": {
@@ -136,12 +135,13 @@
     "help-circle": {
       els: [
         ["s", "circle", { cx: 12, cy: 12, r: 9 }],
-        ["c", "path", { d: "M9.5 9.5a2.5 2.5 0 1 1 3.6 2.25c-.65.35-1.1.9-1.1 1.6v.4", anim: "wiggle", deg: 12, origin: "12 16.75" }],
-        ["d", "circle", { cx: 12, cy: 16.75, r: 1.25, anim: "bounce", y: -1.5, delay: 0.1 }],
+        ["c", "path", { d: "M9.5 9.5a2.5 2.5 0 1 1 3.6 2.25c-.65.35-1.1.9-1.1 1.6v.4", anim: "draw" }],
+        ["d", "circle", { cx: 12, cy: 16.75, r: 1.25, anim: "typing", delay: .25 }],
       ],
     },
     shield: {
-      els: [["s", "path", { d: SHIELD, anim: "pop", s: 1.14, origin: "12 12" }]],
+      anim: "sheen",
+      els: [["s", "path", { d: SHIELD }]],
     },
     "shield-check": {
       els: [
@@ -165,13 +165,13 @@
     "toggle-on": {
       els: [
         ["s", "path", { d: rr(3, 6.5, 18, 11, 5.5) }],
-        ["d", "circle", { cx: 15.5, cy: 12, r: 2.75, anim: "nudge", x: -3 }],
+        ["d", "circle", { cx: 15.25, cy: 12, r: 2.5, anim: "glide", x: -6.5 }],
       ],
     },
     "toggle-off": {
       els: [
         ["s", "path", { d: rr(3, 6.5, 18, 11, 5.5) }],
-        ["c", "circle", { cx: 8.5, cy: 12, r: 2.25, anim: "nudge", x: 3 }],
+        ["d", "circle", { cx: 8.75, cy: 12, r: 2.5, anim: "glide", x: 6.5 }],
       ],
     },
     loader: {
@@ -183,7 +183,7 @@
       origin: "5 21",
       els: [
         ["s", "path", { d: HAND }],
-        ["k", "path", { d: rr(3, 10.5, 4, 10.5, 1.5) }],
+        ["k", "path", { d: rr(3, 10.5, 4, 10.5, 1.75) }],
       ],
     },
     "thumbs-down": {
@@ -192,7 +192,7 @@
       origin: "19 3",
       els: [
         ["s", "path", { d: HAND, transform: flip }],
-        ["k", "path", { d: rr(3, 10.5, 4, 10.5, 1.5), transform: flip }],
+        ["k", "path", { d: rr(3, 10.5, 4, 10.5, 1.75), transform: flip }],
       ],
     },
     ban: {

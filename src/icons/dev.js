@@ -17,7 +17,7 @@
     return closed ? d + "Z" : d + `L${pts[n - 1][0]} ${pts[n - 1][1]}`;
   };
   // Rounded rect as a path (x/y attrs are reserved for motion params).
-  const rr = (x, y, w, h, r) => `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1-${r} ${r}h-${w - 2 * r}a${r} ${r} 0 0 1-${r}-${r}v-${h - 2 * r}a${r} ${r} 0 0 1 ${r}-${r}Z`;
+  const rr = Icons.roundRect;
   const flip = (pts) => pts.map(([x, y, r]) => [24 - x, y, r]);
   const polar = (cx, cy, r, deg) => [cx + r * Math.cos((deg * Math.PI) / 180), cy + r * Math.sin((deg * Math.PI) / 180)];
   // Arc of radius r around (cx, cy), symmetric about the vertical, spanning ±deg from the top (as wifi in media.js).
@@ -27,21 +27,21 @@
   };
 
   // Shared silhouettes from files.js / media.js.
-  const FILE = "M8 3h5.5L19 8.5V18a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z";
-  const FOLD = "M13.5 3.5v3a2 2 0 0 0 2 2h3";
-  const FOLDER = "M3 7a3 3 0 0 1 3-3h3.6a2 2 0 0 1 1.4.6L12.5 6H18a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z";
+  const FILE = "M5 7.5Q5 3 9.5 3h2q1.75 0 3 1.25l3.25 3.25Q19 8.75 19 10.5v6Q19 21 14.5 21h-5Q5 21 5 16.5Z";
+  const FOLD = "M12.75 3.5v2.75q0 2.75 2.75 2.75h3";
+  const FOLDER = "M3 8.5Q3 4 7.5 4h1.25c2.75 0 2.25 2.25 5.25 2.25h2.5Q21 6.25 21 10.75v4.5Q21 20 16.25 20h-8.5Q3 20 3 15.25Z";
   const CLOUD = "M7 19A4 4 0 0 1 7 11A5.5 5.5 0 0 1 18 11.1A4 4 0 0 1 17 19Z";
-  const SQUARE = "M7 3.5h10a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4Z";
+  const SQUARE = Icons.roundRect(3, 3.5, 18, 17, 5);
   const slash = ["k", "path", { d: "M3.5 3.5l17 17", anim: "draw", delay: 0.1 }];
 
   // git: same node (r 2.5, `s`) and stroke as git-branch / git-commit.
   const node = (cx, cy, delay) => ["s", "circle", { cx, cy, r: 2.5, anim: "pop", s: 1.22, ...(delay ? { delay } : {}) }];
 
-  // Magnifier drawn inside a file/folder; wiggles from the handle tip like `search`.
+  // Keep the scan inside the paper or folder.
   const lens = (cx, cy, r, len) => {
     const o = r / Math.SQRT2;
     const tip = [f(cx + o + len), f(cy + o + len)];
-    return ["c", "path", { d: `M${f(cx + o)} ${f(cy + o)}L${tip[0]} ${tip[1]}M${f(cx - r)} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0-${2 * r} 0Z`, anim: "wiggle", deg: 12, origin: tip.join(" ") }];
+    return ["c", "path", { d: `M${f(cx + o)} ${f(cy + o)}L${tip[0]} ${tip[1]}M${f(cx - r)} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0-${2 * r} 0Z`, anim: "inspect", origin: tip.join(" ") }];
   };
 
   // binary digits: 0 = pill, 1 = stem with a soft flag
@@ -96,7 +96,7 @@
     regex: {
       els: [
         ["l", "path", { d: star(15.5, 8.5, 5), anim: "turn", deg: 60, origin: "15.5 8.5" }],
-        ["s", "circle", { cx: 6.5, cy: 17.5, r: 1.75, anim: "bounce", y: -2.5, origin: "6.5 20.25", delay: 0.12 }],
+        ["s", "circle", { cx: 6.5, cy: 17.5, r: 1.75, anim: "typing", delay: .14 }],
       ],
     },
     webhook: {
@@ -106,17 +106,17 @@
     network: {
       // signal pulses out from the hub to the leaves
       els: [
-        ["s", "path", { d: rr(9, 3, 6, 6, 2), anim: "pulse" }],
+        ["s", "path", { d: rr(9, 3, 6, 6, 2.25), anim: "pulse" }],
         ["l", "path", { d: "M12 9v3M6 15v-.5A2.5 2.5 0 0 1 8.5 12h7a2.5 2.5 0 0 1 2.5 2.5v.5", anim: "pulse", delay: 0.1 }],
-        ["s", "path", { d: rr(3, 15, 6, 6, 2), anim: "pulse", delay: 0.2 }],
-        ["s", "path", { d: rr(15, 15, 6, 6, 2), anim: "pulse", delay: 0.2 }],
+        ["s", "path", { d: rr(3, 15, 6, 6, 2.25), anim: "pulse", delay: 0.2 }],
+        ["s", "path", { d: rr(15, 15, 6, 6, 2.25), anim: "pulse", delay: 0.2 }],
       ],
     },
     workflow: {
       els: [
-        ["s", "path", { d: rr(3, 3, 7, 7, 2.5), anim: "pop", s: 1.15 }],
+        ["s", "path", { d: rr(3, 3, 7, 7, 3), anim: "pop", s: 1.15 }],
         ["l", "path", { d: "M10 6.5h5a2.5 2.5 0 0 1 2.5 2.5v5", anim: "draw", delay: 0.1 }],
-        ["s", "path", { d: rr(14, 14, 7, 7, 2.5), anim: "pop", s: 1.15, delay: 0.35 }],
+        ["s", "path", { d: rr(14, 14, 7, 7, 3), anim: "pop", s: 1.15, delay: 0.35 }],
       ],
     },
     "git-merge": {
@@ -159,22 +159,18 @@
       ],
     },
     container: {
-      // hoisted by a crane, lands with a squash
-      anim: "bounce",
-      y: -2.5,
-      origin: "12 18.5",
       els: [
-        ["s", "path", { d: rr(3, 5.5, 18, 13, 2.5) }],
-        ["c", "path", { d: "M7.5 9v6M12 9v6M16.5 9v6" }],
+        ["s", "path", { d: rr(3, 5.5, 18, 13, 3) }],
+        ["c", "path", { d: "M7.5 9v6M12 9v6M16.5 9v6", anim: "draw" }],
       ],
     },
     boxes: {
-      // stacked crates hop in turn, the top one last
+      // The pair rises beneath the upper crate.
       els: [
-        ["s", "path", { d: rr(3, 14.25, 6.75, 6.75, 2) }],
-        ["s", "path", { d: rr(14.25, 14.25, 6.75, 6.75, 2) }],
-        ["s", "path", { d: rr(8.63, 3, 6.75, 6.75, 2) }],
-      ].map((e, i) => (e[2] = { ...e[2], anim: "bounce", y: [-1.5, -1.5, -2.5][i], origin: `${[6.38, 17.63, 12][i]} ${[21, 21, 9.75][i]}`, delay: [0, 0.08, 0.2][i] }, e)),
+        ["s", "path", { d: rr(3, 14.25, 6.75, 6.75, 2.25) }],
+        ["s", "path", { d: rr(14.25, 14.25, 6.75, 6.75, 2.25) }],
+        ["s", "path", { d: rr(8.63, 3, 6.75, 6.75, 2.25) }],
+      ].map((e, i) => (e[2] = { ...e[2], anim: "lift", y: [-1.5, -1.5, -2.5][i], origin: `${[6.38, 17.63, 12][i]} ${[21, 21, 9.75][i]}`, delay: [0, 0.08, 0.2][i] }, e)),
     },
     infinity: {
       els: [["l", "path", { d: "M12 12C10 9 8.5 8.25 6.75 8.25A3.75 3.75 0 0 0 6.75 15.75C8.5 15.75 10 15 12 12S15.5 8.25 17.25 8.25A3.75 3.75 0 0 1 17.25 15.75C15.5 15.75 14 15 12 12Z", anim: "draw" }]],
@@ -194,21 +190,15 @@
       ],
     },
     sigma: {
-      anim: "wiggle",
-      deg: 10,
-      els: [["l", "path", { d: soft([[17.5, 6.5, 0], [17.5, 4, 1.25], [6.5, 4, 2], [12.5, 12, 1.5], [6.5, 20, 2], [17.5, 20, 1.25], [17.5, 17.5, 0]], false) }]],
+      els: [["l", "path", { d: soft([[17.5, 6.5, 0], [17.5, 4, 1.25], [6.5, 4, 2], [12.5, 12, 1.5], [6.5, 20, 2], [17.5, 20, 1.25], [17.5, 17.5, 0]], false), anim: "draw" }]],
     },
     pi: {
-      anim: "wiggle",
-      deg: 10,
-      els: [["l", "path", { d: "M4 9.5A3 3 0 0 1 7 6.5H20M9.5 6.5V14q0 4-3 6M15.5 6.5V17a3 3 0 0 0 3 3h1" }]],
+      els: [["l", "path", { d: "M4 9.5A3 3 0 0 1 7 6.5H20M9.5 6.5V14q0 4-3 6M15.5 6.5V17a3 3 0 0 0 3 3h1", anim: "draw" }]],
     },
     function: {
-      anim: "wiggle",
-      deg: 10,
       els: [
-        ["l", "path", { d: "M18.5 5C17.8 3.6 15 3 14.4 5.2L9.6 18.8C9 21 6.2 20.4 5.5 19" }],
-        ["l", "path", { d: "M8 10h8.5" }],
+        ["l", "path", { d: "M18.5 5C17.8 3.6 15 3 14.4 5.2L9.6 18.8C9 21 6.2 20.4 5.5 19", anim: "draw" }],
+        ["l", "path", { d: "M8 10h8.5", anim: "draw", delay: 0.13 }],
       ],
     },
     variable: {
@@ -243,11 +233,11 @@
         ["l", "path", { d: "M12 3.5v2.5M12 18v2.5", transform: "rotate(-45 12 12)", anim: "grow", origin: "12 12", delay: 0.1 }],
       ],
     },
-    "file-search": { els: [["s", "path", { d: FILE }], ["c", "path", { d: FOLD }], lens(11.25, 13.25, 3, 2.75)] },
+    "file-search": { els: [["s", "path", { d: FILE }], ["c", "path", { d: FOLD, weight: .82 }], lens(11.25, 13.25, 3, 2.75)] },
     "file-code": {
       els: [
         ["s", "path", { d: FILE }],
-        ["c", "path", { d: FOLD }],
+        ["c", "path", { d: FOLD, weight: .82 }],
         ["c", "path", { d: "M10 12l-2 2.25 2 2.25", anim: "nudge", x: -1.25 }],
         ["c", "path", { d: "M14 12l2 2.25-2 2.25", anim: "nudge", x: 1.25 }],
       ],

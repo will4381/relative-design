@@ -40,6 +40,8 @@ import i_chevronRight from "../icons/chevron-right.js";
 import i_chevronsUpDown from "../icons/chevrons-up-down.js";
 import i_chevronDoubleRight from "../icons/chevron-double-right.js";
 import i_chevronDoubleLeft from "../icons/chevron-double-left.js";
+import i_arrowCircleLeft from "../icons/arrow-circle-left.js";
+import i_arrowCircleDown from "../icons/arrow-circle-down.js";
 import i_arrowCircleRight from "../icons/arrow-circle-right.js";
 import i_arrowCircleUp from "../icons/arrow-circle-up.js";
 import i_refresh from "../icons/refresh.js";
@@ -167,6 +169,35 @@ import i_anthropic from "../icons/anthropic.js";
 import i_chrome from "../icons/chrome.js";
 import i_safari from "../icons/safari.js";
 import i_firefox from "../icons/firefox.js";
+import i_vercel from "../icons/vercel.js";
+import i_linear from "../icons/linear.js";
+import i_supabase from "../icons/supabase.js";
+import i_framer from "../icons/framer.js";
+import i_asana from "../icons/asana.js";
+import i_trello from "../icons/trello.js";
+import i_bitbucket from "../icons/bitbucket.js";
+import i_git from "../icons/git.js";
+import i_vscode from "../icons/vscode.js";
+import i_soundcloud from "../icons/soundcloud.js";
+import i_vimeo from "../icons/vimeo.js";
+import i_adobe from "../icons/adobe.js";
+import i_premierePro from "../icons/premiere-pro.js";
+import i_afterEffects from "../icons/after-effects.js";
+import i_behance from "../icons/behance.js";
+import i_kick from "../icons/kick.js";
+import i_cent from "../icons/cent.js";
+import i_coinBitcoin from "../icons/coin-bitcoin.js";
+import i_coinEuro from "../icons/coin-euro.js";
+import i_coinPound from "../icons/coin-pound.js";
+import i_coinYen from "../icons/coin-yen.js";
+import i_coinRupee from "../icons/coin-rupee.js";
+import i_coinCent from "../icons/coin-cent.js";
+import i_coinPlus from "../icons/coin-plus.js";
+import i_coinMinus from "../icons/coin-minus.js";
+import i_coinCheck from "../icons/coin-check.js";
+import i_contactless from "../icons/contactless.js";
+import i_payout from "../icons/payout.js";
+import i_banknoteStack from "../icons/banknote-stack.js";
 import i_dollar from "../icons/dollar.js";
 import i_euro from "../icons/euro.js";
 import i_poundSterling from "../icons/pound-sterling.js";
@@ -251,6 +282,38 @@ import i_satelliteDish from "../icons/satellite-dish.js";
 import i_antenna from "../icons/antenna.js";
 import i_signal from "../icons/signal.js";
 import i_vibrate from "../icons/vibrate.js";
+import i_timeline from "../icons/timeline.js";
+import i_trackPlus from "../icons/track-plus.js";
+import i_timelineMarker from "../icons/timeline-marker.js";
+import i_playhead from "../icons/playhead.js";
+import i_trimStart from "../icons/trim-start.js";
+import i_trimEnd from "../icons/trim-end.js";
+import i_splitClip from "../icons/split-clip.js";
+import i_rippleDelete from "../icons/ripple-delete.js";
+import i_keyframe from "../icons/keyframe.js";
+import i_keyframePlus from "../icons/keyframe-plus.js";
+import i_keyframeMinus from "../icons/keyframe-minus.js";
+import i_frameBack from "../icons/frame-back.js";
+import i_frameForward from "../icons/frame-forward.js";
+import i_loopPlayback from "../icons/loop-playback.js";
+import i_inPoint from "../icons/in-point.js";
+import i_outPoint from "../icons/out-point.js";
+import i_clapperboard from "../icons/clapperboard.js";
+import i_aspectRatio from "../icons/aspect-ratio.js";
+import i_flipHorizontal from "../icons/flip-horizontal.js";
+import i_flipVertical from "../icons/flip-vertical.js";
+import i_safeArea from "../icons/safe-area.js";
+import i_transition from "../icons/transition.js";
+import i_fadeIn from "../icons/fade-in.js";
+import i_fadeOut from "../icons/fade-out.js";
+import i_crossfade from "../icons/crossfade.js";
+import i_audioMixer from "../icons/audio-mixer.js";
+import i_stereoLevels from "../icons/stereo-levels.js";
+import i_recordCircle from "../icons/record-circle.js";
+import i_playbackSpeed from "../icons/playback-speed.js";
+import i_speedRamp from "../icons/speed-ramp.js";
+import i_motionPath from "../icons/motion-path.js";
+import i_colorGrading from "../icons/color-grading.js";
 import i_bold from "../icons/bold.js";
 import i_italic from "../icons/italic.js";
 import i_underline from "../icons/underline.js";
@@ -309,6 +372,72 @@ import i_cpu from "../icons/cpu.js";
 import i_hash from "../icons/hash.js";
 import i_command from "../icons/command.js";
 import i_qrCode from "../icons/qr-code.js";
+import i_flagUs from "../icons/flag-us.js";
+import i_flagCa from "../icons/flag-ca.js";
+import i_flagMx from "../icons/flag-mx.js";
+import i_flagBr from "../icons/flag-br.js";
+import i_flagAr from "../icons/flag-ar.js";
+import i_flagCl from "../icons/flag-cl.js";
+import i_flagCo from "../icons/flag-co.js";
+import i_flagPe from "../icons/flag-pe.js";
+import i_flagCr from "../icons/flag-cr.js";
+import i_flagCu from "../icons/flag-cu.js";
+import i_flagJm from "../icons/flag-jm.js";
+import i_flagGb from "../icons/flag-gb.js";
+import i_flagEu from "../icons/flag-eu.js";
+import i_flagFr from "../icons/flag-fr.js";
+import i_flagDe from "../icons/flag-de.js";
+import i_flagIt from "../icons/flag-it.js";
+import i_flagIe from "../icons/flag-ie.js";
+import i_flagBe from "../icons/flag-be.js";
+import i_flagNl from "../icons/flag-nl.js";
+import i_flagLu from "../icons/flag-lu.js";
+import i_flagEs from "../icons/flag-es.js";
+import i_flagPt from "../icons/flag-pt.js";
+import i_flagCh from "../icons/flag-ch.js";
+import i_flagAt from "../icons/flag-at.js";
+import i_flagDk from "../icons/flag-dk.js";
+import i_flagSe from "../icons/flag-se.js";
+import i_flagFi from "../icons/flag-fi.js";
+import i_flagNo from "../icons/flag-no.js";
+import i_flagIs from "../icons/flag-is.js";
+import i_flagPl from "../icons/flag-pl.js";
+import i_flagUa from "../icons/flag-ua.js";
+import i_flagCz from "../icons/flag-cz.js";
+import i_flagHu from "../icons/flag-hu.js";
+import i_flagBg from "../icons/flag-bg.js";
+import i_flagRo from "../icons/flag-ro.js";
+import i_flagRu from "../icons/flag-ru.js";
+import i_flagEe from "../icons/flag-ee.js";
+import i_flagLv from "../icons/flag-lv.js";
+import i_flagLt from "../icons/flag-lt.js";
+import i_flagGr from "../icons/flag-gr.js";
+import i_flagTr from "../icons/flag-tr.js";
+import i_flagJp from "../icons/flag-jp.js";
+import i_flagCn from "../icons/flag-cn.js";
+import i_flagIn from "../icons/flag-in.js";
+import i_flagKr from "../icons/flag-kr.js";
+import i_flagTw from "../icons/flag-tw.js";
+import i_flagId from "../icons/flag-id.js";
+import i_flagSg from "../icons/flag-sg.js";
+import i_flagMy from "../icons/flag-my.js";
+import i_flagTh from "../icons/flag-th.js";
+import i_flagVn from "../icons/flag-vn.js";
+import i_flagPh from "../icons/flag-ph.js";
+import i_flagPk from "../icons/flag-pk.js";
+import i_flagBd from "../icons/flag-bd.js";
+import i_flagAe from "../icons/flag-ae.js";
+import i_flagIl from "../icons/flag-il.js";
+import i_flagQa from "../icons/flag-qa.js";
+import i_flagKw from "../icons/flag-kw.js";
+import i_flagAu from "../icons/flag-au.js";
+import i_flagNz from "../icons/flag-nz.js";
+import i_flagNg from "../icons/flag-ng.js";
+import i_flagGh from "../icons/flag-gh.js";
+import i_flagCi from "../icons/flag-ci.js";
+import i_flagSn from "../icons/flag-sn.js";
+import i_flagCm from "../icons/flag-cm.js";
+import i_flagZa from "../icons/flag-za.js";
 import i_sun from "../icons/sun.js";
 import i_moon from "../icons/moon.js";
 import i_cloudRain from "../icons/cloud-rain.js";
@@ -403,12 +532,21 @@ import i_shift from "../icons/shift.js";
 import i_control from "../icons/control.js";
 import i_escape from "../icons/escape.js";
 import i_tab from "../icons/tab.js";
+import i_backspace from "../icons/backspace.js";
+import i_tabBack from "../icons/tab-back.js";
 import i_deleteForward from "../icons/delete-forward.js";
 import i_capsLock from "../icons/caps-lock.js";
 import i_eject from "../icons/eject.js";
 import i_fn from "../icons/fn.js";
 import i_windows from "../icons/windows.js";
 import i_keycap from "../icons/keycap.js";
+import i_keyBack from "../icons/key-back.js";
+import i_keyEnter from "../icons/key-enter.js";
+import i_keycapPlus from "../icons/keycap-plus.js";
+import i_keycapMinus from "../icons/keycap-minus.js";
+import i_keySlash from "../icons/key-slash.js";
+import i_keySearch from "../icons/key-search.js";
+import i_keyGlobe from "../icons/key-globe.js";
 import i_keyCommand from "../icons/key-command.js";
 import i_keyOption from "../icons/key-option.js";
 import i_keyShift from "../icons/key-shift.js";
@@ -672,6 +810,8 @@ export const ChevronRight = /*#__PURE__*/ createIcon(i_chevronRight, "ChevronRig
 export const ChevronsUpDown = /*#__PURE__*/ createIcon(i_chevronsUpDown, "ChevronsUpDown");
 export const ChevronDoubleRight = /*#__PURE__*/ createIcon(i_chevronDoubleRight, "ChevronDoubleRight");
 export const ChevronDoubleLeft = /*#__PURE__*/ createIcon(i_chevronDoubleLeft, "ChevronDoubleLeft");
+export const ArrowCircleLeft = /*#__PURE__*/ createIcon(i_arrowCircleLeft, "ArrowCircleLeft");
+export const ArrowCircleDown = /*#__PURE__*/ createIcon(i_arrowCircleDown, "ArrowCircleDown");
 export const ArrowCircleRight = /*#__PURE__*/ createIcon(i_arrowCircleRight, "ArrowCircleRight");
 export const ArrowCircleUp = /*#__PURE__*/ createIcon(i_arrowCircleUp, "ArrowCircleUp");
 export const Refresh = /*#__PURE__*/ createIcon(i_refresh, "Refresh");
@@ -799,6 +939,35 @@ export const Anthropic = /*#__PURE__*/ createIcon(i_anthropic, "Anthropic");
 export const Chrome = /*#__PURE__*/ createIcon(i_chrome, "Chrome");
 export const Safari = /*#__PURE__*/ createIcon(i_safari, "Safari");
 export const Firefox = /*#__PURE__*/ createIcon(i_firefox, "Firefox");
+export const Vercel = /*#__PURE__*/ createIcon(i_vercel, "Vercel");
+export const Linear = /*#__PURE__*/ createIcon(i_linear, "Linear");
+export const Supabase = /*#__PURE__*/ createIcon(i_supabase, "Supabase");
+export const Framer = /*#__PURE__*/ createIcon(i_framer, "Framer");
+export const Asana = /*#__PURE__*/ createIcon(i_asana, "Asana");
+export const Trello = /*#__PURE__*/ createIcon(i_trello, "Trello");
+export const Bitbucket = /*#__PURE__*/ createIcon(i_bitbucket, "Bitbucket");
+export const Git = /*#__PURE__*/ createIcon(i_git, "Git");
+export const Vscode = /*#__PURE__*/ createIcon(i_vscode, "Vscode");
+export const Soundcloud = /*#__PURE__*/ createIcon(i_soundcloud, "Soundcloud");
+export const Vimeo = /*#__PURE__*/ createIcon(i_vimeo, "Vimeo");
+export const Adobe = /*#__PURE__*/ createIcon(i_adobe, "Adobe");
+export const PremierePro = /*#__PURE__*/ createIcon(i_premierePro, "PremierePro");
+export const AfterEffects = /*#__PURE__*/ createIcon(i_afterEffects, "AfterEffects");
+export const Behance = /*#__PURE__*/ createIcon(i_behance, "Behance");
+export const Kick = /*#__PURE__*/ createIcon(i_kick, "Kick");
+export const Cent = /*#__PURE__*/ createIcon(i_cent, "Cent");
+export const CoinBitcoin = /*#__PURE__*/ createIcon(i_coinBitcoin, "CoinBitcoin");
+export const CoinEuro = /*#__PURE__*/ createIcon(i_coinEuro, "CoinEuro");
+export const CoinPound = /*#__PURE__*/ createIcon(i_coinPound, "CoinPound");
+export const CoinYen = /*#__PURE__*/ createIcon(i_coinYen, "CoinYen");
+export const CoinRupee = /*#__PURE__*/ createIcon(i_coinRupee, "CoinRupee");
+export const CoinCent = /*#__PURE__*/ createIcon(i_coinCent, "CoinCent");
+export const CoinPlus = /*#__PURE__*/ createIcon(i_coinPlus, "CoinPlus");
+export const CoinMinus = /*#__PURE__*/ createIcon(i_coinMinus, "CoinMinus");
+export const CoinCheck = /*#__PURE__*/ createIcon(i_coinCheck, "CoinCheck");
+export const Contactless = /*#__PURE__*/ createIcon(i_contactless, "Contactless");
+export const Payout = /*#__PURE__*/ createIcon(i_payout, "Payout");
+export const BanknoteStack = /*#__PURE__*/ createIcon(i_banknoteStack, "BanknoteStack");
 export const Dollar = /*#__PURE__*/ createIcon(i_dollar, "Dollar");
 export const Euro = /*#__PURE__*/ createIcon(i_euro, "Euro");
 export const PoundSterling = /*#__PURE__*/ createIcon(i_poundSterling, "PoundSterling");
@@ -883,6 +1052,38 @@ export const SatelliteDish = /*#__PURE__*/ createIcon(i_satelliteDish, "Satellit
 export const Antenna = /*#__PURE__*/ createIcon(i_antenna, "Antenna");
 export const Signal = /*#__PURE__*/ createIcon(i_signal, "Signal");
 export const Vibrate = /*#__PURE__*/ createIcon(i_vibrate, "Vibrate");
+export const Timeline = /*#__PURE__*/ createIcon(i_timeline, "Timeline");
+export const TrackPlus = /*#__PURE__*/ createIcon(i_trackPlus, "TrackPlus");
+export const TimelineMarker = /*#__PURE__*/ createIcon(i_timelineMarker, "TimelineMarker");
+export const Playhead = /*#__PURE__*/ createIcon(i_playhead, "Playhead");
+export const TrimStart = /*#__PURE__*/ createIcon(i_trimStart, "TrimStart");
+export const TrimEnd = /*#__PURE__*/ createIcon(i_trimEnd, "TrimEnd");
+export const SplitClip = /*#__PURE__*/ createIcon(i_splitClip, "SplitClip");
+export const RippleDelete = /*#__PURE__*/ createIcon(i_rippleDelete, "RippleDelete");
+export const Keyframe = /*#__PURE__*/ createIcon(i_keyframe, "Keyframe");
+export const KeyframePlus = /*#__PURE__*/ createIcon(i_keyframePlus, "KeyframePlus");
+export const KeyframeMinus = /*#__PURE__*/ createIcon(i_keyframeMinus, "KeyframeMinus");
+export const FrameBack = /*#__PURE__*/ createIcon(i_frameBack, "FrameBack");
+export const FrameForward = /*#__PURE__*/ createIcon(i_frameForward, "FrameForward");
+export const LoopPlayback = /*#__PURE__*/ createIcon(i_loopPlayback, "LoopPlayback");
+export const InPoint = /*#__PURE__*/ createIcon(i_inPoint, "InPoint");
+export const OutPoint = /*#__PURE__*/ createIcon(i_outPoint, "OutPoint");
+export const Clapperboard = /*#__PURE__*/ createIcon(i_clapperboard, "Clapperboard");
+export const AspectRatio = /*#__PURE__*/ createIcon(i_aspectRatio, "AspectRatio");
+export const FlipHorizontal = /*#__PURE__*/ createIcon(i_flipHorizontal, "FlipHorizontal");
+export const FlipVertical = /*#__PURE__*/ createIcon(i_flipVertical, "FlipVertical");
+export const SafeArea = /*#__PURE__*/ createIcon(i_safeArea, "SafeArea");
+export const Transition = /*#__PURE__*/ createIcon(i_transition, "Transition");
+export const FadeIn = /*#__PURE__*/ createIcon(i_fadeIn, "FadeIn");
+export const FadeOut = /*#__PURE__*/ createIcon(i_fadeOut, "FadeOut");
+export const Crossfade = /*#__PURE__*/ createIcon(i_crossfade, "Crossfade");
+export const AudioMixer = /*#__PURE__*/ createIcon(i_audioMixer, "AudioMixer");
+export const StereoLevels = /*#__PURE__*/ createIcon(i_stereoLevels, "StereoLevels");
+export const RecordCircle = /*#__PURE__*/ createIcon(i_recordCircle, "RecordCircle");
+export const PlaybackSpeed = /*#__PURE__*/ createIcon(i_playbackSpeed, "PlaybackSpeed");
+export const SpeedRamp = /*#__PURE__*/ createIcon(i_speedRamp, "SpeedRamp");
+export const MotionPath = /*#__PURE__*/ createIcon(i_motionPath, "MotionPath");
+export const ColorGrading = /*#__PURE__*/ createIcon(i_colorGrading, "ColorGrading");
 export const Bold = /*#__PURE__*/ createIcon(i_bold, "Bold");
 export const Italic = /*#__PURE__*/ createIcon(i_italic, "Italic");
 export const Underline = /*#__PURE__*/ createIcon(i_underline, "Underline");
@@ -941,6 +1142,72 @@ export const Cpu = /*#__PURE__*/ createIcon(i_cpu, "Cpu");
 export const Hash = /*#__PURE__*/ createIcon(i_hash, "Hash");
 export const Command = /*#__PURE__*/ createIcon(i_command, "Command");
 export const QrCode = /*#__PURE__*/ createIcon(i_qrCode, "QrCode");
+export const FlagUs = /*#__PURE__*/ createIcon(i_flagUs, "FlagUs");
+export const FlagCa = /*#__PURE__*/ createIcon(i_flagCa, "FlagCa");
+export const FlagMx = /*#__PURE__*/ createIcon(i_flagMx, "FlagMx");
+export const FlagBr = /*#__PURE__*/ createIcon(i_flagBr, "FlagBr");
+export const FlagAr = /*#__PURE__*/ createIcon(i_flagAr, "FlagAr");
+export const FlagCl = /*#__PURE__*/ createIcon(i_flagCl, "FlagCl");
+export const FlagCo = /*#__PURE__*/ createIcon(i_flagCo, "FlagCo");
+export const FlagPe = /*#__PURE__*/ createIcon(i_flagPe, "FlagPe");
+export const FlagCr = /*#__PURE__*/ createIcon(i_flagCr, "FlagCr");
+export const FlagCu = /*#__PURE__*/ createIcon(i_flagCu, "FlagCu");
+export const FlagJm = /*#__PURE__*/ createIcon(i_flagJm, "FlagJm");
+export const FlagGb = /*#__PURE__*/ createIcon(i_flagGb, "FlagGb");
+export const FlagEu = /*#__PURE__*/ createIcon(i_flagEu, "FlagEu");
+export const FlagFr = /*#__PURE__*/ createIcon(i_flagFr, "FlagFr");
+export const FlagDe = /*#__PURE__*/ createIcon(i_flagDe, "FlagDe");
+export const FlagIt = /*#__PURE__*/ createIcon(i_flagIt, "FlagIt");
+export const FlagIe = /*#__PURE__*/ createIcon(i_flagIe, "FlagIe");
+export const FlagBe = /*#__PURE__*/ createIcon(i_flagBe, "FlagBe");
+export const FlagNl = /*#__PURE__*/ createIcon(i_flagNl, "FlagNl");
+export const FlagLu = /*#__PURE__*/ createIcon(i_flagLu, "FlagLu");
+export const FlagEs = /*#__PURE__*/ createIcon(i_flagEs, "FlagEs");
+export const FlagPt = /*#__PURE__*/ createIcon(i_flagPt, "FlagPt");
+export const FlagCh = /*#__PURE__*/ createIcon(i_flagCh, "FlagCh");
+export const FlagAt = /*#__PURE__*/ createIcon(i_flagAt, "FlagAt");
+export const FlagDk = /*#__PURE__*/ createIcon(i_flagDk, "FlagDk");
+export const FlagSe = /*#__PURE__*/ createIcon(i_flagSe, "FlagSe");
+export const FlagFi = /*#__PURE__*/ createIcon(i_flagFi, "FlagFi");
+export const FlagNo = /*#__PURE__*/ createIcon(i_flagNo, "FlagNo");
+export const FlagIs = /*#__PURE__*/ createIcon(i_flagIs, "FlagIs");
+export const FlagPl = /*#__PURE__*/ createIcon(i_flagPl, "FlagPl");
+export const FlagUa = /*#__PURE__*/ createIcon(i_flagUa, "FlagUa");
+export const FlagCz = /*#__PURE__*/ createIcon(i_flagCz, "FlagCz");
+export const FlagHu = /*#__PURE__*/ createIcon(i_flagHu, "FlagHu");
+export const FlagBg = /*#__PURE__*/ createIcon(i_flagBg, "FlagBg");
+export const FlagRo = /*#__PURE__*/ createIcon(i_flagRo, "FlagRo");
+export const FlagRu = /*#__PURE__*/ createIcon(i_flagRu, "FlagRu");
+export const FlagEe = /*#__PURE__*/ createIcon(i_flagEe, "FlagEe");
+export const FlagLv = /*#__PURE__*/ createIcon(i_flagLv, "FlagLv");
+export const FlagLt = /*#__PURE__*/ createIcon(i_flagLt, "FlagLt");
+export const FlagGr = /*#__PURE__*/ createIcon(i_flagGr, "FlagGr");
+export const FlagTr = /*#__PURE__*/ createIcon(i_flagTr, "FlagTr");
+export const FlagJp = /*#__PURE__*/ createIcon(i_flagJp, "FlagJp");
+export const FlagCn = /*#__PURE__*/ createIcon(i_flagCn, "FlagCn");
+export const FlagIn = /*#__PURE__*/ createIcon(i_flagIn, "FlagIn");
+export const FlagKr = /*#__PURE__*/ createIcon(i_flagKr, "FlagKr");
+export const FlagTw = /*#__PURE__*/ createIcon(i_flagTw, "FlagTw");
+export const FlagId = /*#__PURE__*/ createIcon(i_flagId, "FlagId");
+export const FlagSg = /*#__PURE__*/ createIcon(i_flagSg, "FlagSg");
+export const FlagMy = /*#__PURE__*/ createIcon(i_flagMy, "FlagMy");
+export const FlagTh = /*#__PURE__*/ createIcon(i_flagTh, "FlagTh");
+export const FlagVn = /*#__PURE__*/ createIcon(i_flagVn, "FlagVn");
+export const FlagPh = /*#__PURE__*/ createIcon(i_flagPh, "FlagPh");
+export const FlagPk = /*#__PURE__*/ createIcon(i_flagPk, "FlagPk");
+export const FlagBd = /*#__PURE__*/ createIcon(i_flagBd, "FlagBd");
+export const FlagAe = /*#__PURE__*/ createIcon(i_flagAe, "FlagAe");
+export const FlagIl = /*#__PURE__*/ createIcon(i_flagIl, "FlagIl");
+export const FlagQa = /*#__PURE__*/ createIcon(i_flagQa, "FlagQa");
+export const FlagKw = /*#__PURE__*/ createIcon(i_flagKw, "FlagKw");
+export const FlagAu = /*#__PURE__*/ createIcon(i_flagAu, "FlagAu");
+export const FlagNz = /*#__PURE__*/ createIcon(i_flagNz, "FlagNz");
+export const FlagNg = /*#__PURE__*/ createIcon(i_flagNg, "FlagNg");
+export const FlagGh = /*#__PURE__*/ createIcon(i_flagGh, "FlagGh");
+export const FlagCi = /*#__PURE__*/ createIcon(i_flagCi, "FlagCi");
+export const FlagSn = /*#__PURE__*/ createIcon(i_flagSn, "FlagSn");
+export const FlagCm = /*#__PURE__*/ createIcon(i_flagCm, "FlagCm");
+export const FlagZa = /*#__PURE__*/ createIcon(i_flagZa, "FlagZa");
 export const Sun = /*#__PURE__*/ createIcon(i_sun, "Sun");
 export const Moon = /*#__PURE__*/ createIcon(i_moon, "Moon");
 export const CloudRain = /*#__PURE__*/ createIcon(i_cloudRain, "CloudRain");
@@ -1035,12 +1302,21 @@ export const Shift = /*#__PURE__*/ createIcon(i_shift, "Shift");
 export const Control = /*#__PURE__*/ createIcon(i_control, "Control");
 export const Escape = /*#__PURE__*/ createIcon(i_escape, "Escape");
 export const Tab = /*#__PURE__*/ createIcon(i_tab, "Tab");
+export const Backspace = /*#__PURE__*/ createIcon(i_backspace, "Backspace");
+export const TabBack = /*#__PURE__*/ createIcon(i_tabBack, "TabBack");
 export const DeleteForward = /*#__PURE__*/ createIcon(i_deleteForward, "DeleteForward");
 export const CapsLock = /*#__PURE__*/ createIcon(i_capsLock, "CapsLock");
 export const Eject = /*#__PURE__*/ createIcon(i_eject, "Eject");
 export const Fn = /*#__PURE__*/ createIcon(i_fn, "Fn");
 export const Windows = /*#__PURE__*/ createIcon(i_windows, "Windows");
 export const Keycap = /*#__PURE__*/ createIcon(i_keycap, "Keycap");
+export const KeyBack = /*#__PURE__*/ createIcon(i_keyBack, "KeyBack");
+export const KeyEnter = /*#__PURE__*/ createIcon(i_keyEnter, "KeyEnter");
+export const KeycapPlus = /*#__PURE__*/ createIcon(i_keycapPlus, "KeycapPlus");
+export const KeycapMinus = /*#__PURE__*/ createIcon(i_keycapMinus, "KeycapMinus");
+export const KeySlash = /*#__PURE__*/ createIcon(i_keySlash, "KeySlash");
+export const KeySearch = /*#__PURE__*/ createIcon(i_keySearch, "KeySearch");
+export const KeyGlobe = /*#__PURE__*/ createIcon(i_keyGlobe, "KeyGlobe");
 export const KeyCommand = /*#__PURE__*/ createIcon(i_keyCommand, "KeyCommand");
 export const KeyOption = /*#__PURE__*/ createIcon(i_keyOption, "KeyOption");
 export const KeyShift = /*#__PURE__*/ createIcon(i_keyShift, "KeyShift");
@@ -1305,6 +1581,8 @@ export {
   ChevronsUpDown as ChevronsUpDownIcon,
   ChevronDoubleRight as ChevronDoubleRightIcon,
   ChevronDoubleLeft as ChevronDoubleLeftIcon,
+  ArrowCircleLeft as ArrowCircleLeftIcon,
+  ArrowCircleDown as ArrowCircleDownIcon,
   ArrowCircleRight as ArrowCircleRightIcon,
   ArrowCircleUp as ArrowCircleUpIcon,
   Refresh as RefreshIcon,
@@ -1432,6 +1710,35 @@ export {
   Chrome as ChromeIcon,
   Safari as SafariIcon,
   Firefox as FirefoxIcon,
+  Vercel as VercelIcon,
+  Linear as LinearIcon,
+  Supabase as SupabaseIcon,
+  Framer as FramerIcon,
+  Asana as AsanaIcon,
+  Trello as TrelloIcon,
+  Bitbucket as BitbucketIcon,
+  Git as GitIcon,
+  Vscode as VscodeIcon,
+  Soundcloud as SoundcloudIcon,
+  Vimeo as VimeoIcon,
+  Adobe as AdobeIcon,
+  PremierePro as PremiereProIcon,
+  AfterEffects as AfterEffectsIcon,
+  Behance as BehanceIcon,
+  Kick as KickIcon,
+  Cent as CentIcon,
+  CoinBitcoin as CoinBitcoinIcon,
+  CoinEuro as CoinEuroIcon,
+  CoinPound as CoinPoundIcon,
+  CoinYen as CoinYenIcon,
+  CoinRupee as CoinRupeeIcon,
+  CoinCent as CoinCentIcon,
+  CoinPlus as CoinPlusIcon,
+  CoinMinus as CoinMinusIcon,
+  CoinCheck as CoinCheckIcon,
+  Contactless as ContactlessIcon,
+  Payout as PayoutIcon,
+  BanknoteStack as BanknoteStackIcon,
   Dollar as DollarIcon,
   Euro as EuroIcon,
   PoundSterling as PoundSterlingIcon,
@@ -1516,6 +1823,38 @@ export {
   Antenna as AntennaIcon,
   Signal as SignalIcon,
   Vibrate as VibrateIcon,
+  Timeline as TimelineIcon,
+  TrackPlus as TrackPlusIcon,
+  TimelineMarker as TimelineMarkerIcon,
+  Playhead as PlayheadIcon,
+  TrimStart as TrimStartIcon,
+  TrimEnd as TrimEndIcon,
+  SplitClip as SplitClipIcon,
+  RippleDelete as RippleDeleteIcon,
+  Keyframe as KeyframeIcon,
+  KeyframePlus as KeyframePlusIcon,
+  KeyframeMinus as KeyframeMinusIcon,
+  FrameBack as FrameBackIcon,
+  FrameForward as FrameForwardIcon,
+  LoopPlayback as LoopPlaybackIcon,
+  InPoint as InPointIcon,
+  OutPoint as OutPointIcon,
+  Clapperboard as ClapperboardIcon,
+  AspectRatio as AspectRatioIcon,
+  FlipHorizontal as FlipHorizontalIcon,
+  FlipVertical as FlipVerticalIcon,
+  SafeArea as SafeAreaIcon,
+  Transition as TransitionIcon,
+  FadeIn as FadeInIcon,
+  FadeOut as FadeOutIcon,
+  Crossfade as CrossfadeIcon,
+  AudioMixer as AudioMixerIcon,
+  StereoLevels as StereoLevelsIcon,
+  RecordCircle as RecordCircleIcon,
+  PlaybackSpeed as PlaybackSpeedIcon,
+  SpeedRamp as SpeedRampIcon,
+  MotionPath as MotionPathIcon,
+  ColorGrading as ColorGradingIcon,
   Bold as BoldIcon,
   Italic as ItalicIcon,
   Underline as UnderlineIcon,
@@ -1574,6 +1913,72 @@ export {
   Hash as HashIcon,
   Command as CommandIcon,
   QrCode as QrCodeIcon,
+  FlagUs as FlagUsIcon,
+  FlagCa as FlagCaIcon,
+  FlagMx as FlagMxIcon,
+  FlagBr as FlagBrIcon,
+  FlagAr as FlagArIcon,
+  FlagCl as FlagClIcon,
+  FlagCo as FlagCoIcon,
+  FlagPe as FlagPeIcon,
+  FlagCr as FlagCrIcon,
+  FlagCu as FlagCuIcon,
+  FlagJm as FlagJmIcon,
+  FlagGb as FlagGbIcon,
+  FlagEu as FlagEuIcon,
+  FlagFr as FlagFrIcon,
+  FlagDe as FlagDeIcon,
+  FlagIt as FlagItIcon,
+  FlagIe as FlagIeIcon,
+  FlagBe as FlagBeIcon,
+  FlagNl as FlagNlIcon,
+  FlagLu as FlagLuIcon,
+  FlagEs as FlagEsIcon,
+  FlagPt as FlagPtIcon,
+  FlagCh as FlagChIcon,
+  FlagAt as FlagAtIcon,
+  FlagDk as FlagDkIcon,
+  FlagSe as FlagSeIcon,
+  FlagFi as FlagFiIcon,
+  FlagNo as FlagNoIcon,
+  FlagIs as FlagIsIcon,
+  FlagPl as FlagPlIcon,
+  FlagUa as FlagUaIcon,
+  FlagCz as FlagCzIcon,
+  FlagHu as FlagHuIcon,
+  FlagBg as FlagBgIcon,
+  FlagRo as FlagRoIcon,
+  FlagRu as FlagRuIcon,
+  FlagEe as FlagEeIcon,
+  FlagLv as FlagLvIcon,
+  FlagLt as FlagLtIcon,
+  FlagGr as FlagGrIcon,
+  FlagTr as FlagTrIcon,
+  FlagJp as FlagJpIcon,
+  FlagCn as FlagCnIcon,
+  FlagIn as FlagInIcon,
+  FlagKr as FlagKrIcon,
+  FlagTw as FlagTwIcon,
+  FlagId as FlagIdIcon,
+  FlagSg as FlagSgIcon,
+  FlagMy as FlagMyIcon,
+  FlagTh as FlagThIcon,
+  FlagVn as FlagVnIcon,
+  FlagPh as FlagPhIcon,
+  FlagPk as FlagPkIcon,
+  FlagBd as FlagBdIcon,
+  FlagAe as FlagAeIcon,
+  FlagIl as FlagIlIcon,
+  FlagQa as FlagQaIcon,
+  FlagKw as FlagKwIcon,
+  FlagAu as FlagAuIcon,
+  FlagNz as FlagNzIcon,
+  FlagNg as FlagNgIcon,
+  FlagGh as FlagGhIcon,
+  FlagCi as FlagCiIcon,
+  FlagSn as FlagSnIcon,
+  FlagCm as FlagCmIcon,
+  FlagZa as FlagZaIcon,
   Sun as SunIcon,
   Moon as MoonIcon,
   CloudRain as CloudRainIcon,
@@ -1668,12 +2073,21 @@ export {
   Control as ControlIcon,
   Escape as EscapeIcon,
   Tab as TabIcon,
+  Backspace as BackspaceIcon,
+  TabBack as TabBackIcon,
   DeleteForward as DeleteForwardIcon,
   CapsLock as CapsLockIcon,
   Eject as EjectIcon,
   Fn as FnIcon,
   Windows as WindowsIcon,
   Keycap as KeycapIcon,
+  KeyBack as KeyBackIcon,
+  KeyEnter as KeyEnterIcon,
+  KeycapPlus as KeycapPlusIcon,
+  KeycapMinus as KeycapMinusIcon,
+  KeySlash as KeySlashIcon,
+  KeySearch as KeySearchIcon,
+  KeyGlobe as KeyGlobeIcon,
   KeyCommand as KeyCommandIcon,
   KeyOption as KeyOptionIcon,
   KeyShift as KeyShiftIcon,

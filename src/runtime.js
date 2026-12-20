@@ -5,6 +5,7 @@ import { css } from "./css.js";
 
 export { css };
 
+// HOVER
 const STYLE_ID = "relative-icons-css";
 let injected = false;
 
@@ -12,6 +13,7 @@ let injected = false;
 export function injectCss() {
   if (injected || typeof document === "undefined") return;
   injected = true;
+  document.addEventListener("animationstart", finishHover, true);
   if (document.getElementById(STYLE_ID)) return;
   const el = document.createElement("style");
   el.id = STYLE_ID;

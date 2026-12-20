@@ -18,7 +18,7 @@
   // Points along a 45° axis (lower-left → upper-right) from o: a = along, b = across.
   const K = Math.SQRT1_2;
   const ax45 = (o, list) => list.map(([a, b, r]) => [o[0] + (a + b) * K, o[1] + (b - a) * K, r]);
-  const rr = (x, y, w, h, r) => `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1-${r} ${r}h-${w - 2 * r}a${r} ${r} 0 0 1-${r}-${r}v-${h - 2 * r}a${r} ${r} 0 0 1 ${r}-${r}Z`;
+  const rr = Icons.roundRect;
 
   // Digits. "1": short flag filleted into the stem (no needle at the top).
   const one = (x, y, h) => poly([[x - 2.5, y + 1.4], [x, y, 1.5], [x, y + h]]);
@@ -46,12 +46,9 @@
 
   Icons.define("editor", {
     bold: {
-      anim: "pop",
-      s: 1.16,
-      origin: "12 12",
       els: [
-        ["l", "path", { d: B, transform: "translate(-.5 0)" }],
-        ["l", "path", { d: B, transform: "translate(.5 0)" }],
+        ["l", "path", { d: B, transform: "translate(-.5 0)", anim: "nudge", x: -.38 }],
+        ["l", "path", { d: B, transform: "translate(.5 0)", anim: "nudge", x: .38 }],
       ],
     },
     italic: {
@@ -63,7 +60,7 @@
     },
     underline: {
       els: [
-        ["l", "path", { d: "M7 3.75v6.5a5 5 0 0 0 10 0v-6.5", anim: "bounce", y: -2, origin: "12 15.25", delay: 0.12 }],
+        ["l", "path", { d: "M7 3.75v6.5a5 5 0 0 0 10 0v-6.5" }],
         ["l", "path", { d: "M5 20.25h14", anim: "draw" }],
       ],
     },
@@ -74,27 +71,22 @@
       ],
     },
     heading: {
-      anim: "bounce",
-      y: -2.5,
-      origin: "12 20",
-      els: [["l", "path", { d: H(6, 18, 4, 20) }]],
+      els: [["l", "path", { d: H(6, 18, 4, 20), anim: "draw" }]],
     },
     "heading-1": {
       els: [
-        ["l", "path", { d: H(4, 12, 4.5, 19.5) }],
-        ["l", "path", { d: one(19.5, 9.5, 10), anim: "bounce", y: -3, origin: "19.5 19.5" }],
+        ["l", "path", { d: H(4, 12, 4.5, 19.5), anim: "draw" }],
+        ["l", "path", { d: one(19.5, 9.5, 10), anim: "draw", delay: 0.13 }],
       ],
     },
     "heading-2": {
       els: [
-        ["l", "path", { d: H(3.5, 11.5, 4.5, 19.5) }],
-        ["l", "path", { d: two(15.75, 9.5, 4.75, 10), anim: "bounce", y: -3, origin: "18.1 19.5" }],
+        ["l", "path", { d: H(3.5, 11.5, 4.5, 19.5), anim: "draw" }],
+        ["l", "path", { d: two(15.75, 9.5, 4.75, 10), anim: "draw", delay: 0.13 }],
       ],
     },
     type: {
-      // stamped like a type block: squash on its foot
-      anim: "squash",
-      origin: "12 20",
+      anim: "typeset", origin: "12 20",
       els: [
         ["l", "path", { d: tBar(5, 19, 4) }],
         ["l", "path", { d: "M12 4v16M9.5 20h5" }],
@@ -102,17 +94,17 @@
     },
     quote: {
       els: [
-        ["s", "circle", { cx: 7, cy: 15, r: 2.75, anim: "bounce", y: -2.5, origin: "7 17.75" }],
-        ["l", "path", { d: "M4.25 15c0-4 1.75-7 5.25-8.5", anim: "bounce", y: -2.5, origin: "7 17.75" }],
-        ["s", "circle", { cx: 17, cy: 15, r: 2.75, anim: "bounce", y: -2.5, origin: "17 17.75", delay: 0.12 }],
-        ["l", "path", { d: "M14.25 15c0-4 1.75-7 5.25-8.5", anim: "bounce", y: -2.5, origin: "17 17.75", delay: 0.12 }],
+        ["s", "circle", { cx: 7, cy: 15, r: 2.75, anim: "typeset", origin: "7 17.75" }],
+        ["l", "path", { d: "M4.25 15c0-4 1.75-7 5.25-8.5", anim: "typeset", origin: "7 17.75" }],
+        ["s", "circle", { cx: 17, cy: 15, r: 2.75, anim: "typeset", origin: "17 17.75", delay: 0.12 }],
+        ["l", "path", { d: "M14.25 15c0-4 1.75-7 5.25-8.5", anim: "typeset", origin: "17 17.75", delay: 0.12 }],
       ],
     },
 
     "align-left": { els: lines([[3.5, 20.5], [3.5, 14], [3.5, 18], [3.5, 11.5]], (i) => ({ anim: "nudge", x: -2.5, delay: i * 0.07 })) },
     "align-center": { els: lines([[3.5, 20.5], [7, 17], [5, 19], [8, 16]], (i) => ({ anim: "nudge", x: i % 2 ? -2 : 2, delay: i * 0.06 })) },
     "align-right": { els: lines([[3.5, 20.5], [10, 20.5], [6, 20.5], [12.5, 20.5]], (i) => ({ anim: "nudge", x: 2.5, delay: i * 0.07 })) },
-    "align-justify": { els: lines([[3.5, 20.5], [3.5, 20.5], [3.5, 20.5], [3.5, 20.5]], (i) => ({ anim: "squash", delay: i * 0.09 })) },
+    "align-justify": { els: lines([[3.5, 20.5], [3.5, 20.5], [3.5, 20.5], [3.5, 20.5]], (i) => ({ anim: "draw", delay: i * 0.09 })) },
 
     "list-ordered": {
       els: [
@@ -183,9 +175,9 @@
     },
     "case-sensitive": {
       els: [
-        ["l", "path", { d: poly([[3, 19], [7.5, 5.5, 2], [12, 19]]) + "M4.6 15h5.8", anim: "bounce", y: -2.5, origin: "7.5 19" }],
-        ["l", "circle", { cx: 17.5, cy: 16.5, r: 2.5, anim: "bounce", y: -2.5, origin: "17.75 19", delay: 0.12 }],
-        ["l", "path", { d: "M20 14v5", anim: "bounce", y: -2.5, origin: "17.75 19", delay: 0.12 }],
+        ["l", "path", { d: poly([[3, 19], [7.5, 5.5, 2], [12, 19]]) + "M4.6 15h5.8", anim: "draw" }],
+        ["l", "circle", { cx: 17.5, cy: 16.5, r: 2.5, anim: "draw", delay: 0.13 }],
+        ["l", "path", { d: "M20 14v5", anim: "draw", delay: 0.26 }],
       ],
     },
     "wrap-text": {
@@ -210,16 +202,16 @@
     },
     "spell-check": {
       els: [
-        ["l", "path", { d: "M9.5 5.5V11", anim: "bounce", y: -1.5, origin: "7 11" }],
-        ["l", "circle", { cx: 6.75, cy: 8.25, r: 2.75, anim: "bounce", y: -1.5, origin: "7 11" }],
-        ["l", "path", { d: "M14 3v8", anim: "bounce", y: -1.5, origin: "16.5 11", delay: 0.08 }],
-        ["l", "circle", { cx: 16.75, cy: 8.25, r: 2.75, anim: "bounce", y: -1.5, origin: "16.5 11", delay: 0.08 }],
+        ["l", "path", { d: "M9.5 5.5V11", anim: "typeset", origin: "7 11" }],
+        ["l", "circle", { cx: 6.75, cy: 8.25, r: 2.75, anim: "typeset", origin: "7 11" }],
+        ["l", "path", { d: "M14 3v8", anim: "typeset", origin: "16.5 11", delay: 0.08 }],
+        ["l", "circle", { cx: 16.75, cy: 8.25, r: 2.75, anim: "typeset", origin: "16.5 11", delay: 0.08 }],
         ["l", "path", { d: "M10.5 17l3 3 6.5-6.5", anim: "draw", delay: 0.2 }],
       ],
     },
     table: {
       els: [
-        ["s", "path", { d: rr(3.5, 3.5, 17, 17, 4) }],
+        ["s", "path", { d: rr(3.5, 3.5, 17, 17, 5) }],
         ["c", "path", { d: "M5.5 9h13", anim: "draw" }],
         ["c", "path", { d: "M12 9v9.5", anim: "draw", delay: 0.1 }],
         ["c", "path", { d: "M5.5 14.75h13", anim: "draw", delay: 0.2 }],

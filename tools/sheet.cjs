@@ -1,5 +1,5 @@
 // node tools/sheet.cjs <out.png> <src/icons/file.js ...>
-// Renders a contact sheet: each cell = line + fill at stroke 2 (large), plus a 24px row at strokes 1.5/2/2.5.
+// Renders a contact sheet: each cell = line + fill at the default weight, plus a 24px row at light, regular and heavy weights.
 // macOS only (qlmanage + python3 Pillow).
 const fs = require("fs");
 const os = require("os");
@@ -17,7 +17,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "icsheet-"));
 const names = Icons.names;
 const jobs = [];
 names.forEach((n, i) => {
-  for (const [tag, variant, stroke] of [["L", "line", 2], ["F", "fill", 2], ["l15", "line", 1.5], ["f25", "fill", 2.5]]) {
+  for (const [tag, variant, stroke] of [["L", "line"], ["F", "fill"], ["l15", "line", 1.5], ["f30", "fill", 3]]) {
     const file = path.join(tmp, `${String(i).padStart(4, "0")}-${tag}.svg`);
     fs.writeFileSync(file, Icons.svg(n, { variant, stroke, size: 240, trigger: "none" }).replace("currentColor", "#1c1917"));
     jobs.push(file);
@@ -38,7 +38,7 @@ def load(i, tag, s):
 for i, n in enumerate(names):
     x, y = (i % cols)*W, (i//cols)*H
     sheet.paste(load(i, 'L', C), (x+4, y+4)); sheet.paste(load(i, 'F', C), (x+C+12, y+4))
-    for j, tag in enumerate(['l15', 'L', 'F', 'f25']):
+    for j, tag in enumerate(['l15', 'L', 'F', 'f30']):
         sheet.paste(load(i, tag, 24), (x+8+j*32, y+C+8))
     d.text((x+8, y+C+38), n, fill='#666')
     d.rectangle([x, y, x+W-1, y+H-1], outline='#eee')

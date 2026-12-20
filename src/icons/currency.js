@@ -32,8 +32,7 @@
     }).join("") + (closed ? "Z" : "");
   }
   const cont = (d) => "L" + d.slice(1); // continue a path from its current point
-  const rr = (x, y, w, h, r) =>
-    `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1-${r} ${r}h-${w - 2 * r}a${r} ${r} 0 0 1-${r}-${r}v-${h - 2 * r}a${r} ${r} 0 0 1 ${r}-${r}Z`;
+  const rr = Icons.roundRect;
 
   // The pack's soft S (same curve as editor's strikethrough), fitted into any box.
   const S_PTS = [[16.5, 7.25], [16, 5.25], [14.25, 4], [12, 4], [9.5, 4], [7.5, 5.5], [7.5, 7.75], [7.5, 12.75], [16.5, 11.25], [16.5, 16.25], [16.5, 18.5], [14.5, 20], [12, 20], [9.75, 20], [8, 18.75], [7.5, 16.75]];
@@ -77,35 +76,79 @@
   const RM_R = R(3, 4.5, 19.5, 11.75, 10, 10);
   const BTC = "rotate(12 12 12)";
 
+  // Keep the face and rim together. The smaller engraving needs more breathing room
+  // than a bare sign, especially at heavy stroke weights.
+  const fine = { weight: .69 };
+  const minted = (d) => ({
+    anim: "toss", origin: "12 12",
+    els: [
+      ["s", "circle", { cx: 12, cy: 12, r: 9 }],
+      ["c", "path", { d, ...fine }],
+    ],
+  });
+
   Icons.define("currency", {
+    cent: {
+      els: [
+        ["l", "path", { d: "M17.5 7.75a6.25 6.25 0 1 0 0 8.5" }],
+        ["l", "path", { d: "M13.75 3l-3.5 18", anim: "draw" }],
+      ],
+    },
+    "coin-bitcoin": minted(Bp(9.5, 8, 12, 16, 14.75, 15.25) + "M11 6.5V8M13.5 6.5V8M11 16v1.5M13.5 16v1.5"),
+    "coin-euro": minted("M15.75 8.25a4.5 4.5 0 1 0 0 7.5M7.25 10.5H13M7.25 13.5H13"),
+    "coin-pound": minted("M14.75 10a2.25 2.25 0 0 0-4.5 0v6.25M8.25 12.5h5M8.25 16.25h7.5"),
+    "coin-yen": minted("M8.5 8l3.5 4 3.5-4M12 12v4.75M8.75 12.5h6.5M8.75 15.5h6.5"),
+    "coin-rupee": minted("M8.75 7.75h6.5M8.75 10.5h6.5M11 7.75a2.75 2.75 0 0 1 0 5.5H9.5l3.75 3.5"),
+    "coin-cent": minted("M15.25 9.5a3.5 3.5 0 1 0 0 5M12 6.75V8.5M12 15.5v1.75"),
+    "coin-plus": minted("M8 12h8M12 8v8"),
+    "coin-minus": minted("M8 12h8"),
+    "coin-check": minted("M8 12.25l2.75 2.75L16 9.75"),
+    contactless: {
+      els: [0,1,2,3].map(i => {
+        const x = 4 + i * 4, y = 2.25 + i * 2;
+        return ["l", "path", { d: `M${x} ${12-y}q${y*.7} ${y} 0 ${2*y}`, anim: "pulse", delay: i * .105 }];
+      }),
+    },
+    payout: {
+      els: [
+        ["s", "path", { d: rr(3, 10, 18, 10.5, 4) }],
+        ["c", "path", { d: "M8 15.25h3.75" }],
+        ["k", "path", { d: "M16 13V3.5M12.75 6.75 16 3.5l3.25 3.25", anim: "nudge", y: -2 }],
+      ],
+    },
+    "banknote-stack": {
+      els: [
+        ["s", "path", { d: rr(3, 4.5, 18, 11.5, 4), anim: "lift", y: -1.75, origin: "12 16" }],
+        ["c", "circle", { cx: 12, cy: 10.25, r: 2.5, anim: "lift", y: -1.75, origin: "12 16" }],
+        ["l", "path", { d: "M5.25 19.5h13.5" }],
+      ],
+    },
     dollar: {
-      anim: "bounce",
-      y: -3,
-      origin: "12 21",
+
+
+
       // tall, open S with short bar stubs above and below (no bar through the middle)
       els: [
-        ["l", "path", { d: "M16.25 7.75C15.5 6.25 13.9 5.5 12 5.5 9.5 5.5 7.75 6.9 7.75 8.9 7.75 11 9.6 11.5 12 12s4.25 1 4.25 3.1c0 2-1.75 3.4-4.25 3.4-1.9 0-3.5-.75-4.25-2.25" }],
-        ["l", "path", { d: "M12 3v2.5M12 18.5V21" }],
+        ["l", "path", { d: "M16.25 7.75C15.5 6.25 13.9 5.5 12 5.5 9.5 5.5 7.75 6.9 7.75 8.9 7.75 11 9.6 11.5 12 12s4.25 1 4.25 3.1c0 2-1.75 3.4-4.25 3.4-1.9 0-3.5-.75-4.25-2.25", anim: "draw" }],
+        ["l", "path", { d: "M12 3v2.5M12 18.5V21", anim: "draw", delay: 0.13 }],
       ],
     },
     euro: {
       els: [
-        ["l", "path", { d: `M19.35 6.05A8 8 0 1 0 19.35 17.95`, anim: "draw" }],
-        ["l", "path", { d: "M3.5 9.75H13", anim: "nudge", x: -2, delay: 0.22 }],
-        ["l", "path", { d: "M3.5 14.25H13", anim: "nudge", x: -2, delay: 0.3 }],
+        ["l", "path", { d: `M19.35 6.05A8 8 0 1 0 19.35 17.95` }],
+        ["l", "path", { d: "M3.5 9.75H13", anim: "nudge", x: -1.5 }],
+        ["l", "path", { d: "M3.5 14.25H13", anim: "nudge", x: -1.5, delay: 0.09 }],
       ],
     },
     "pound-sterling": {
-      // stamped down onto its base
-      anim: "squash",
-      origin: "12 20.25",
-      els: [["l", "path", { d: "M16.42 8.5A3.75 3.75 0 1 0 9 7.75V20.25M5.5 20.25H18M5.5 13H13.5" }]],
+      // Trace the stem and crossbar.
+      els: [["l", "path", { d: "M16.42 8.5A3.75 3.75 0 1 0 9 7.75V20.25M5.5 20.25H18M5.5 13H13.5", anim: "draw" }]],
     },
     "japanese-yen": {
       els: [
         ["l", "path", { d: "M5.5 3.5 12 11.25 18.5 3.5M12 11.25V20.5" }],
         ["l", "path", { d: "M7 12.75H17", anim: "nudge", x: 2 }],
-        ["l", "path", { d: "M7 17.25H17", anim: "nudge", x: 2, delay: 0.09 }],
+        ["l", "path", { d: "M7 17.25H17", anim: "nudge", x: 1.5, delay: 0.09 }],
       ],
     },
     "chinese-yuan": {
@@ -118,25 +161,19 @@
       ],
     },
     "indian-rupee": {
-      anim: "wiggle",
-      deg: 10,
-      origin: "12 12",
-      els: [["l", "path", { d: "M6 4H18M6 8.5H18M10.75 4a4.25 4.25 0 0 1 0 8.5" + cont(fil([[10.75, 12.5], [5.5, 12.5, 2], [14.25, 20.5]])) }]],
+      els: [["l", "path", { d: "M6 4H18M6 8.5H18M10.75 4a4.25 4.25 0 0 1 0 8.5" + cont(fil([[10.75, 12.5], [5.5, 12.5, 2], [14.25, 20.5]])), anim: "draw" }]],
     },
     "russian-ruble": {
-      anim: "pop",
-      s: 1.15,
-      origin: "12 12",
       els: [
         ["l", "path", { d: P(9.25, 3.5, 20.5, 12, 17.5, 3).d }],
-        ["l", "path", { d: "M6.25 16.5H14.25" }],
+        ["l", "path", { d: "M6.25 16.5H14.25", anim: "draw" }],
       ],
     },
     "korean-won": {
       els: [
-        ["l", "path", { d: fil([[3.75, 4], [7.75, 20, 2, "y"], [12, 8.5, 1.75, "y"], [16.25, 20, 2, "y"], [20.25, 4]]) }],
-        ["l", "path", { d: "M3 10.5H21", anim: "draw", delay: 0.05 }],
-        ["l", "path", { d: "M3 15H21", anim: "draw", delay: 0.15 }],
+        ["l", "path", { weight: .83, d: fil([[3.75, 4], [7.75, 20, 2, "y"], [12, 8.5, 1.75, "y"], [16.25, 20, 2, "y"], [20.25, 4]]) }],
+        ["l", "path", { weight: .83, d: "M3 10.5H21", anim: "draw", delay: 0.05 }],
+        ["l", "path", { weight: .83, d: "M3 15H21", anim: "draw", delay: 0.15 }],
       ],
     },
     "turkish-lira": {
@@ -149,24 +186,22 @@
     "swiss-franc": {
       els: [
         ["l", "path", { d: "M8.75 20.5V5a1.5 1.5 0 0 1 1.5-1.5H18.25" }],
-        ["l", "path", { d: "M8.75 11H16.25", anim: "nudge", x: 2 }],
-        ["l", "path", { d: "M5.75 16H12.75", anim: "nudge", x: 2, delay: 0.09 }],
+        ["l", "path", { d: "M8.75 11H16.25", anim: "nudge", x: .75 }],
+        ["l", "path", { d: "M5.75 16H12.75", anim: "nudge", x: 1.5, delay: 0.09 }],
       ],
     },
     "philippine-peso": {
-      // flips like a tossed coin
-      anim: "squash",
-      origin: "12 12",
+      // Engrave the paired crossbars.
       els: [
-        ["l", "path", { d: P(7.5, 3.5, 20.5, 15.5, 17.5).d }],
-        ["l", "path", { d: "M4.5 7.5H20M4.5 11.5H20" }],
+        ["l", "path", { weight: .83, d: P(7.5, 3.5, 20.5, 15.5, 17.5).d }],
+        ["l", "path", { weight: .83, d: "M4.5 7.5H20M4.5 11.5H20", anim: "draw" }],
       ],
     },
     "nigerian-naira": {
       els: [
-        ["l", "path", { d: fil([[6, 20.5], [6, 3.5, 2, "y"], [18, 20.5, 2, "y"], [18, 3.5]]) }],
-        ["l", "path", { d: "M3.5 9.75H20.5", anim: "nudge", x: -2 }],
-        ["l", "path", { d: "M3.5 14.25H20.5", anim: "nudge", x: 2 }],
+        ["l", "path", { weight: .83, d: fil([[6, 20.5], [6, 3.5, 2, "y"], [18, 20.5, 2, "y"], [18, 3.5]]) }],
+        ["l", "path", { weight: .83, d: "M3.5 9.75H20.5", anim: "nudge", x: -2 }],
+        ["l", "path", { weight: .83, d: "M3.5 14.25H20.5", anim: "nudge", x: 2 }],
       ],
     },
     "israeli-shekel": {
@@ -176,22 +211,19 @@
       ],
     },
     "thai-baht": {
-      anim: "bounce",
-      y: -2.5,
-      origin: "12 21",
-      els: [["l", "path", { d: Bp(7.25, 5, 12, 19, 15.5, 16.75) + "M11.25 3V5M11.25 19V21" }]],
+      els: [["l", "path", { d: Bp(7.25, 5, 12, 19, 15.5, 16.75) + "M11.25 3V5M11.25 19V21", anim: "draw" }]],
     },
     "vietnamese-dong": {
       els: [
-        ["l", "circle", { cx: 10.75, cy: 13, r: 3.75, anim: "bounce", y: -2, origin: "12 16.75" }],
-        ["l", "path", { d: "M14.5 3.5V16.75M12 6.25H17.25", anim: "bounce", y: -2, origin: "12 16.75" }],
+        ["l", "circle", { cx: 10.75, cy: 13, r: 3.75, anim: "trace" }],
+        ["l", "path", { d: "M14.5 3.5V16.75M12 6.25H17.25" }],
         ["l", "path", { d: "M6.5 20.5H17.5", anim: "draw", delay: 0.15 }],
       ],
     },
     "brazilian-real": {
       els: [
-        ["l", "path", { d: REAL_R.body + REAL_R.leg, anim: "bounce", y: -2.5, origin: "7 19" }],
-        ["l", "path", { d: dollar(14, 6.5, 20.5, 17.5, 4.25, 19.75), anim: "bounce", y: -2.5, origin: "17.25 19.75", delay: 0.12 }],
+        ["l", "path", { d: REAL_R.body + REAL_R.leg, anim: "draw" }],
+        ["l", "path", { d: dollar(14, 6.5, 20.5, 17.5, 4.25, 19.75), anim: "draw", delay: 0.13 }],
       ],
     },
     "south-african-rand": {
@@ -203,43 +235,37 @@
     },
     "swedish-krona": {
       els: [
-        ["l", "path", { d: "M4.75 3.5V20.5M10.75 10.5 4.75 15.25M7.75 12.88 11 20.5", anim: "squash", origin: "8 20.5" }],
-        ["l", "path", { d: "M14.75 20.5V10.5M14.75 15a4.5 4.5 0 0 1 4.5-4.5", anim: "squash", origin: "17 20.5", delay: 0.1 }],
+        ["l", "path", { d: "M4.75 3.5V20.5M10.75 10.5 4.75 15.25M7.75 12.88 11 20.5", anim: "draw" }],
+        ["l", "path", { d: "M14.75 20.5V10.5M14.75 15a4.5 4.5 0 0 1 4.5-4.5", anim: "draw", delay: 0.13 }],
       ],
     },
     "polish-zloty": {
       els: [
-        ["l", "path", { d: fil([[4.75, 10], [11.25, 10, 2], [4.75, 20.5, 2], [11.25, 20.5]]), anim: "wiggle", deg: 10, origin: "8 15.25" }],
+        ["l", "path", { d: fil([[4.75, 10], [11.25, 10, 2], [4.75, 20.5, 2], [11.25, 20.5]]), anim: "draw" }],
         ["l", "path", { d: "M16.25 3.5V20.5" }],
         ["l", "path", { d: "M13.75 14.5 18.75 11", anim: "draw", delay: 0.2 }],
       ],
     },
     "indonesian-rupiah": {
       els: [
-        // R stamps down, then the p hops beside it
-        ["l", "path", { d: RP_R.body + RP_R.leg, anim: "squash", origin: "6.75 17.5" }],
-        ["l", "path", { d: "M13.5 10V21", anim: "bounce", y: -2, origin: "17 17.5", delay: 0.12 }],
-        ["l", "circle", { cx: 17.25, cy: 13.75, r: 3.75, anim: "bounce", y: -2, origin: "17 17.5", delay: 0.12 }],
+        // Draw the R, then the p.
+        ["l", "path", { d: RP_R.body + RP_R.leg, anim: "draw" }],
+        ["l", "path", { d: "M13.5 10V21", anim: "draw", delay: 0.13 }],
+        ["l", "circle", { cx: 17.25, cy: 13.75, r: 3.75, anim: "draw", delay: 0.26 }],
       ],
     },
     "malaysian-ringgit": {
-      anim: "pop",
-      s: 1.14,
-      origin: "12 12",
       els: [
-        ["l", "path", { d: RM_R.body + RM_R.leg }],
-        ["l", "path", { d: fil([[12.75, 19.5], [12.75, 4.5, 1.75], [16.875, 11.5, 1.25], [21, 4.5, 1.75], [21, 19.5]]) }],
+        ["l", "path", { d: RM_R.body + RM_R.leg, anim: "draw" }],
+        ["l", "path", { d: fil([[12.75, 19.5], [12.75, 4.5, 1.75], [16.875, 11.5, 1.25], [21, 4.5, 1.75], [21, 19.5]]), anim: "draw", delay: 0.13 }],
       ],
     },
     bitcoin: {
-      anim: "wiggle",
-      deg: 12,
-      origin: "12 12",
-      els: [["l", "path", { d: Bp(6.75, 5, 12, 19, 15.25, 16.75) + "M9.25 3V5M13.25 3V5M9.25 19V21M13.25 19V21", transform: BTC }]],
+      els: [["l", "path", { d: Bp(6.75, 5, 12, 19, 15.25, 16.75) + "M9.25 3V5M13.25 3V5M9.25 19V21M13.25 19V21", transform: BTC, anim: "draw" }]],
     },
     ethereum: {
       els: [
-        ["s", "path", { d: fil([[12, 3, 2, "y"], [17, 12.25, 1.25], [12, 15.25, 1.25], [7, 12.25, 1.25]], true), anim: "bounce", y: -2.5, origin: "12 15.25" }],
+        ["s", "path", { d: fil([[12, 3, 2, "y"], [17, 12.25, 1.25], [12, 15.25, 1.25], [7, 12.25, 1.25]], true), anim: "lift", y: -2.5, origin: "12 15.25" }],
         ["l", "path", { d: fil([[7, 17.5], [12, 20.5, 1.5], [17, 17.5]]), anim: "squash", origin: "12 20.5", delay: 0.3 }],
       ],
     },
@@ -255,22 +281,20 @@
     },
     banknote: {
       // waved by its corner
-      anim: "wiggle",
-      deg: 8,
-      origin: "3 18",
+      anim: "flutter", origin: "3 12",
       els: [
-        ["s", "path", { d: rr(3, 6, 18, 12, 3) }],
+        ["s", "path", { d: rr(3, 6, 18, 12, 3.75) }],
         ["c", "circle", { cx: 12, cy: 12, r: 2.75 }],
         ["d", "circle", { cx: 6.75, cy: 9.75, r: 1 }],
         ["d", "circle", { cx: 17.25, cy: 14.25, r: 1 }],
       ],
     },
     coins: {
-      // the stack springs: each coin rises in proportion to its height, so they never collide
+      // The stack opens: each coin rises in proportion to its height, so they never collide
       els: [
         ["s", "path", { d: rr(4, 15.5, 14, 5, 2.5) }],
-        ["k", "path", { d: rr(6, 10.5, 14, 5, 2.5), anim: "bounce", y: -1.75, origin: "13 15.5" }],
-        ["k", "path", { d: rr(4.5, 5.5, 14, 5, 2.5), anim: "bounce", y: -3.5, origin: "11.5 10.5" }],
+        ["k", "path", { d: rr(6, 10.5, 14, 5, 2.5), anim: "lift", y: -1.75, origin: "13 15.5" }],
+        ["k", "path", { d: rr(4.5, 5.5, 14, 5, 2.5), anim: "lift", y: -3, origin: "11.5 10.5" }],
       ],
     },
     "currency-exchange": {
@@ -287,10 +311,10 @@
     },
     "wallet-cards": {
       els: [
-        ["s", "path", { d: rr(9, 3, 10.5, 8, 2), anim: "nudge", y: -2 }],
-        ["k", "path", { d: rr(5, 5.5, 10.5, 8, 2), anim: "nudge", y: -2, delay: 0.09 }],
-        ["k", "path", { d: rr(3, 9.5, 17.5, 11, 3.5) }],
-        ["k", "path", { d: rr(14, 12.5, 7, 5.5, 2) }],
+        ["s", "path", { d: rr(9, 3, 10.5, 8, 2.25), anim: "nudge", y: -2 }],
+        ["k", "path", { d: rr(5, 5.5, 10.5, 8, 2.25), anim: "nudge", y: -2, delay: 0.09 }],
+        ["k", "path", { d: rr(3, 9.5, 17.5, 11, 4.25) }],
+        ["k", "path", { d: rr(14, 12.5, 7, 5.5, 2.25) }],
         ["d", "circle", { cx: 17.25, cy: 15.25, r: 1.1 }],
       ],
     },

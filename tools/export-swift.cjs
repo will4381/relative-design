@@ -1,5 +1,5 @@
 // node tools/export-swift.cjs <path/to/relative-design-swift>
-// Exports every icon as native-ready geometry for the Swift package:
+// Exports the vector catalog and bundled fonts for the Swift package:
 //   Sources/RelativeDesign/Resources/icons.json         geometry + paint ops + motion per icon
 //   Sources/RelativeDesign/Icons/RelativeIconName.swift  the typed list of names
 //
@@ -24,6 +24,12 @@ const r3 = (n) => +n.toFixed(3);
 
 function shapeD(tag, a) {
   if (tag === "path") return a.d;
+  if (tag === "rect") {
+    const x = +a.x || 0, y = +a.y || 0, w = +a.width, h = +a.height, r = +a.rx || 0;
+    if (!r) return `M${x} ${y}h${w}v${h}h-${w}Z`;
+    const arc = `a${r} ${r} 0 0 1`;
+    return `M${x+r} ${y}h${w-2*r}${arc} ${r} ${r}v${h-2*r}${arc} -${r} ${r}h-${w-2*r}${arc} -${r} -${r}v-${h-2*r}${arc} ${r} -${r}Z`;
+  }
   const rx = tag === "circle" ? +a.r : +a.rx, ry = tag === "circle" ? +a.r : +a.ry;
   const cx = +a.cx, cy = +a.cy;
   if (tag === "circle" || tag === "ellipse")
@@ -71,6 +77,24 @@ const center = (b) => [r3((b[0] + b[2]) / 2), r3((b[1] + b[3]) / 2)];
 const union = (bs) => [Math.min(...bs.map((b) => b[0])), Math.min(...bs.map((b) => b[1])), Math.max(...bs.map((b) => b[2])), Math.max(...bs.map((b) => b[3]))];
 const PAINT = { none: 0, white: 1, black: 2 };
 
+// The flag authoring helpers emit a small vocabulary of filled primitives
+// and nested transforms. Flatten it here so Swift only needs the M/L/C/Z reader.
+function flagLayers(art) {
+  const layers = [], transforms = [];
+  for (const token of art.match(/<[^>]+>/g)) {
+    if (token === "</g>") { transforms.pop(); continue; }
+    const tag = token.match(/^<(\w+)/)[1];
+    const attrs = Object.fromEntries([...token.matchAll(/([\w-]+)="([^"]+)"/g)].map(m => [m[1], m[2]]));
+    if (tag === "g") { transforms.push(attrs.transform); continue; }
+    const hex = attrs.stroke || attrs.fill;
+    if (!/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex)) throw new Error(`Unsupported flag color ${hex}`);
+    const rgb = parseInt(hex.length === 4 ? hex.slice(1).replace(/./g, "$&$&") : hex.slice(1), 16);
+    const { d } = normalize(shapeD(tag, attrs), transforms.join(" "));
+    layers.push([d, rgb, +(attrs["stroke-width"] || 0), +(attrs["stroke-opacity"] || 1)]);
+  }
+  return layers;
+}
+
 function motion(m, bbox) {
   if (!m.anim) return null;
   const o = m.origin ? m.origin.split(" ").map(Number) : center(bbox);
@@ -79,20 +103,22 @@ function motion(m, bbox) {
   return a;
 }
 
+const names = Icons.names;
 const icons = {};
-for (const name of Icons.names) {
+for (const name of names) {
   const icon = Icons.ICONS[name];
+  const scale = icon.strokeScale;
   const g = [];
   const els = [];
   const boxes = [];
   for (const [kind, tag, attrs] of icon.els) {
     const { anim, origin, delay, deg, s, dx, dy, x, y, transform, ...a } = attrs; // no <rect>s, so x/y are motion
-    const geo = normalize(shapeD(tag, a), transform);
+    const geo = normalize(shapeD(tag, attrs), transform);
     boxes.push(geo.bbox);
     const gi = g.push(geo.d) - 1;
     const attrFill = a.fill === "#000" ? PAINT.black : a.fill === "#fff" ? PAINT.white : PAINT.none;
     const noStroke = a["stroke-width"] === 0;
-    const mul = +(/\*\s*([\d.]+)\)/.exec(a.style || "")?.[1] ?? 1);
+    const mul = a.weight ?? 1;
     const cap = a["stroke-linecap"] === "square" ? 1 : 0;
     const eo = a["fill-rule"] === "evenodd" ? 1 : 0;
     let dash = null;
@@ -102,7 +128,7 @@ for (const name of Icons.names) {
     }
     // op: [geometry, fill, stroke, strokeMul, strokeAdd, cap, evenodd, dash?]
     const op = (fill, stroke, m = mul, add = 0, gIndex = gi, c = cap) => {
-      const o = [gIndex, fill, noStroke ? 0 : stroke, m, add, c, eo];
+      const o = [gIndex, fill, noStroke ? 0 : stroke, +(m * scale).toFixed(6), add, c, eo];
       if (dash && stroke) o.push(dash);
       return o;
     };
@@ -110,12 +136,12 @@ for (const name of Icons.names) {
     for (const variant of ["line", "fill"]) {
       const filled = variant === "fill";
       let ops;
-      if (kind === "k") ops = [op(PAINT.black, PAINT.black, 1, 2 * GAP), op(filled ? PAINT.white : attrFill, PAINT.white)];
+      if (kind === "k") ops = [op(PAINT.black, PAINT.black, mul, 2 * GAP), op(filled ? PAINT.white : attrFill, PAINT.white)];
       else if (kind === "s" && tag === "circle" && +a.r <= 1.25) {
         // tiny circles are drawn as round-capped dots (see core.js)
         const di = g.indexOf(`M${r3(+a.cx)} ${r3(+a.cy)}L${r3(+a.cx)} ${r3(+a.cy)}`);
         const dot = di > -1 ? di : g.push(`M${r3(+a.cx)} ${r3(+a.cy)}L${r3(+a.cx)} ${r3(+a.cy)}`) - 1;
-        ops = [op(PAINT.none, PAINT.white, 1, 2 * +a.r, dot, 0)];
+        ops = [op(PAINT.none, PAINT.white, mul, 2 * +a.r, dot, 0)];
       } else if (kind === "s") ops = [op(filled ? PAINT.white : attrFill, PAINT.white)];
       else if (kind === "c") ops = [op(attrFill, filled ? PAINT.black : PAINT.white)];
       else if (kind === "d") ops = [[gi, filled ? PAINT.black : PAINT.white, 0, 1, 0, 0, eo]];
@@ -128,7 +154,8 @@ for (const name of Icons.names) {
     if (m) el.a = m;
     els.push(el);
   }
-  const entry = { c: icon.category, g, e: els };
+  const entry = { c: icon.category, g, e: els, duration: icon.duration / 1000 };
+  if (icon.art) entry.art = flagLayers(icon.art);
   const m = motion({ anim: icon.anim, origin: icon.origin, delay: icon.delay, deg: icon.deg, s: icon.s, x: icon.x, y: icon.y }, union(boxes));
   if (m) entry.a = m;
   icons[name] = entry;
@@ -136,7 +163,19 @@ for (const name of Icons.names) {
 
 const res = path.join(out, "Sources/RelativeDesign/Resources");
 fs.mkdirSync(res, { recursive: true });
-fs.writeFileSync(path.join(res, "icons.json"), JSON.stringify({ version: 1, gap: GAP, icons }));
+fs.writeFileSync(path.join(res, "icons.json"), JSON.stringify({ version: 2, gap: GAP, icons }));
+
+const fonts = path.join(res, "Fonts");
+fs.mkdirSync(fonts, { recursive: true });
+for (const [dir, family] of Object.entries({
+  "relative-grotesque": "RelativeGrotesque", "relative-serif": "RelativeSerif", "relative-mono": "RelativeMono",
+  allo: "Allo", inter: "Inter", newsreader: "Newsreader", ibmplexmono: "IBMPlexMono",
+})) {
+  const src = path.join(ROOT, "fonts", dir);
+  for (const file of fs.readdirSync(src).filter(name => name.endsWith(".ttf") || name === "OFL.txt")) {
+    fs.copyFileSync(path.join(src, file), path.join(fonts, file === "OFL.txt" ? `OFL-${family}.txt` : file));
+  }
+}
 
 const KEYWORDS = new Set(("associatedtype class deinit enum extension fileprivate func import init inout internal let open operator private " +
   "precedencegroup protocol public rethrows static struct subscript typealias var break case catch continue default defer do else " +
@@ -146,14 +185,16 @@ const camel = (n) => n.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
 const ident = (n) => (KEYWORDS.has(camel(n)) ? `\`${camel(n)}\`` : camel(n));
 const swift = `// Generated by relative-design/tools/export-swift.cjs. Do not edit.
 
-/// Every icon in the Relative set (${Icons.names.length}).
+/// Every icon in the Relative set (${names.length}).
 public enum RelativeIconName: String, CaseIterable, Sendable, Hashable {
-${Icons.names.map((n) => `    case ${ident(n)}${camel(n) !== n ? ` = "${n}"` : ""}`).join("\n")}
+${names.map((n) => `    case ${ident(n)}${camel(n) !== n ? ` = "${n}"` : ""}`).join("\n")}
+
+    public static let defaultStroke: Double = ${Icons.defaultStroke}
 
     /// The category the icon belongs to (e.g. "arrows", "status", "social").
     public var category: String {
         switch self {
-${Object.entries(Icons.names.reduce((acc, n) => ((acc[Icons.ICONS[n].category] ||= []).push(n), acc), {}))
+${Object.entries(names.reduce((acc, n) => ((acc[Icons.ICONS[n].category] ||= []).push(n), acc), {}))
   .map(([cat, ns]) => `        case ${ns.map((n) => `.${ident(n)}`).join(", ")}: return "${cat}"`).join("\n")}
         }
     }
@@ -164,4 +205,4 @@ fs.mkdirSync(iconsDir, { recursive: true });
 fs.writeFileSync(path.join(iconsDir, "RelativeIconName.swift"), swift);
 
 const kb = (f) => (fs.statSync(f).size / 1024).toFixed(0);
-console.log(`${Icons.names.length} icons → icons.json (${kb(path.join(res, "icons.json"))} KB) + RelativeIconName.swift`);
+console.log(`${names.length} icons → icons.json (${kb(path.join(res, "icons.json"))} KB) + RelativeIconName.swift + fonts`);

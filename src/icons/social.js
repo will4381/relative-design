@@ -33,11 +33,6 @@
   };
   // Left half drawn top → bottom, mirrored across x = 12 back up: one symmetric closed silhouette.
   const mirrored = (half) => smooth([...half, ...half.slice(1, -1).reverse().map(([x, y]) => [24 - x, y])], true);
-  const twin = (half) => {
-    const right = half.map(([x, y]) => [24 - x, y]).reverse();
-    return smooth(half) + smooth(right).replace(/^M[^C]+/, "L" + right[0].join(" ")) + "Z";
-  };
-
   // Symmetric silhouette: cubic segments [c1x, c1y, c2x, c2y, x, y] down the left half from top centre
   // (12, top) to bottom centre, mirrored back up the right half.
   const sym = (top, segs) => {
@@ -62,40 +57,7 @@
     [7.6, 18.2, 8.1, 19.2, 9.4, 19.6],
     [10.4, 19.9, 11.2, 19.6, 12, 20],
   ]);
-  // tiktok: thick stem, ringed note head, flag curling off the top (even-odd → the ring's hole)
-  const TIKTOK = "M12.65 3H14.25C14.5 5.5 16.75 7.25 19 7.25A.75.75 0 0 1 19.75 8V9.5A.75.75 0 0 1 19 10.25C17.25 10.25 15.5 9.6 14.25 8.5V15.75" +
-    `A5 5 0 1 1 11.65 ${f(15.75 - Math.sqrt(25 - 2.4 ** 2))}V4A1 1 0 0 1 12.65 3Z` + "M11.65 15.75A2.4 2.4 0 1 0 6.85 15.75A2.4 2.4 0 1 0 11.65 15.75Z";
-
-  // reddit: round bubble with a soft tail at the lower left; the Snoo's head (oval + two ears, one outline)
-  // sits in the lower middle. Cut parts carry a black fill so fill mode cuts them solid, like the real mark.
-  const SNOO = (() => {
-    const B = [12, 12], R = 9, a = pt(...B, R, 100), b = pt(...B, R, 158);
-    const bubble = `M${a.join(" ")}A${R} ${R} 0 1 0 ${b.join(" ")}` + soft([b, [3.25, 20.75, 1.25], a], false).replace(/^M[^L]+/, "") + "Z";
-    const cx = 12.25, cy = 14.25, rx = 5.5, ry = 3.75, er = 1.25, ex = 4.6, ey = 2.9; // ear offset from centre
-    // where the left ear's circle crosses the oval (sampled; mirrored for the right ear)
-    const hits = [];
-    let prev;
-    for (let i = 0; i <= 3600; i++) {
-      const t = (Math.PI * 2 * i) / 3600, x = cx + rx * Math.cos(t), y = cy + ry * Math.sin(t);
-      const out = Math.hypot(x - (cx - ex), y - (cy - ey)) > er;
-      if (prev !== undefined && out !== prev) hits.push([f(x), f(y)]);
-      prev = out;
-    }
-    const [lo, up] = hits[0][1] > hits[1][1] ? hits : [hits[1], hits[0]]; // lower, upper crossing on the left
-    const m = ([x, y]) => [f(2 * cx - x), y];
-    const head = `M${up.join(" ")}A${er} ${er} 0 1 0 ${lo.join(" ")}A${rx} ${ry} 0 1 0 ${m(lo).join(" ")}` +
-      `A${er} ${er} 0 1 0 ${m(up).join(" ")}A${rx} ${ry} 0 0 0 ${up.join(" ")}Z`;
-    const top = cy - ry, ball = { cx: 14.5, cy: 7, r: 1.05 };
-    return {
-      bubble, head, cx, eyeY: cy - 0.75, ball,
-      pivot: `${cx} ${top}`,
-      stalk: `M${cx} ${top}V9Q${cx} ${ball.cy} ${ball.cx - ball.r} ${ball.cy}`,
-      smile: `M${cx - 1.25} ${cy + 1.4}q1.25 .7 2.5 0`,
-    };
-  })();
-
   const BADGE = rr(3.5, 3.5, 17, 17, 4);
-  const hop = (d, ox, base, delay = 0, y = -1.75) => ["c", "path", { d, anim: "bounce", y, origin: `${ox} ${base}`, delay }];
 
   // whatsapp: round bubble whose tail is a soft nub at the lower left
   const WA = (() => {
@@ -105,13 +67,9 @@
 
   Icons.define("social", {
     facebook: {
-      // a friendly "like" pulse; the f's stem runs out through the bottom of the circle, as in the real mark
-      anim: "pop",
-      s: 1.12,
-      origin: "12 12",
       els: [
-        ["s", "circle", { cx: 12, cy: 12, r: 9 }],
-        ["c", "path", { d: "M12 21V10.5A3.5 3.5 0 0 1 15.5 7H16.25M8.75 13.25h6.75" }],
+        ["s", "circle", { cx: 12, cy: 12, r: 9.15, weight: .82 }],
+        ["d", "path", { d: "M10.25 21.9v-7.4H8.1q-.65 0-.65-.65v-1.8q0-.65.65-.65h2.15V10q0-4.5 4.5-4.5 2 0 2 .75V8q0 .6-.6.6h-1q-1.65 0-1.65 1.65v1.15h2.55q.8 0 .65.75l-.4 1.8q-.1.55-.75.55H13.5v7.4Z", anim: "typeset", origin: "12 22" }],
       ],
     },
     instagram: {
@@ -129,30 +87,27 @@
     },
     threads: {
       els: [
-        ["l", "path", { d: "M18.5 7.25A7.5 9 0 1 0 19.25 13.75C19.25 10.75 16 9.75 12.75 10.25 10.25 10.6 8.75 11.75 8.75 13.25 8.75 15 10.5 15.75 12.25 15.5 14.75 15.1 15.75 13 15.5 10.5", anim: "draw" }],
+        ["l", "path", { d: "M19.5 8.25C18.6 4.65 15.9 3 12 3 6.75 3 4 6.25 4 12s2.75 9 8 9c4.25 0 7.5-2 7.5-5.5 0-3.25-3.5-4.75-7-4.5C7 11.4 7.25 16.5 11.5 16.5c3 0 4-2.5 3.75-6Q15 7 12 7q-2 0-3 1.5", weight: 0.99, anim: "draw" }],
       ],
     },
     tiktok: {
-      // a little dance from its foot
-      anim: "wiggle",
-      deg: 10,
-      origin: "11 20.75",
+      anim: "wiggle", deg: 12, origin: "10 16",
       els: [
-        ["s", "path", { "fill-rule": "evenodd", d: TIKTOK }],
+        ["s", "path", { d: "M12 3h3a5 5 0 0 0 5 5v3q-3 0-5-1.75v6.25A5.5 5.5 0 1 1 10 10v3a2.5 2.5 0 1 0 2 2.5Z", weight: 0.55 }],
       ],
     },
     youtube: {
       els: [
-        ["s", "path", { d: rr(3, 5.75, 18, 12.5, 4) }],
-        ["d", "path", { d: soft([[9.5, 8.25, 1.25], [16.25, 12, 1.5], [9.5, 15.75, 1.25]]), anim: "nudge", x: 2 }],
+        ["s", "path", { d: "M3 8.75Q3.25 6 6 5.75q6-.75 12 0 2.75.25 3 3 .5 3.25 0 6.5-.25 2.75-3 3-6 .75-12 0-2.75-.25-3-3-.5-3.25 0-6.5Z", weight: 0.85 }],
+        ["d", "path", { d: "M9.75 9.25q0-.75.75-.35l5 2.7q.75.4 0 .8l-5 2.7q-.75.4-.75-.35Z", anim: "glide", x: 1.6 }],
       ],
     },
     linkedin: {
       els: [
         ["s", "path", { d: BADGE }],
-        ["d", "circle", { cx: 7.75, cy: 7.5, r: 1.25, anim: "bounce", y: -2.5, origin: "7.75 8.75" }],
-        ["c", "path", { d: "M7.75 11V16.75", anim: "squash", origin: "7.75 16.75", delay: 0.22 }],
-        ["c", "path", { d: "M11.75 16.75V11M11.75 13.5a2.5 2.5 0 0 1 5 0V16.75" }],
+        ["d", "circle", { cx: 7.75, cy: 7.5, r: 1.25, anim: "typing", delay: .12 }],
+        ["c", "path", { d: "M7.75 11V16.75", anim: "draw" }],
+        ["c", "path", { d: "M11.75 16.75V11M11.75 13.5a2.5 2.5 0 0 1 5 0V16.75", anim: "draw", delay: .18 }],
       ],
     },
     snapchat: {
@@ -161,15 +116,15 @@
       els: [["s", "path", { d: GHOST }]],
     },
     reddit: {
-      // the Snoo in its bubble: antenna boings, then the eyes blink
+      anim: "sheen",
       els: [
-        ["s", "path", { d: SNOO.bubble }],
-        ["c", "path", { fill: "#000", d: SNOO.head }],
-        ["c", "path", { d: SNOO.stalk, anim: "swing", deg: -10, origin: SNOO.pivot }],
-        ["c", "circle", { fill: "#000", ...SNOO.ball, anim: "swing", deg: -10, origin: SNOO.pivot }],
-        ["s", "circle", { fill: "#fff", "stroke-width": 0, cx: SNOO.cx - 2.25, cy: SNOO.eyeY, r: 1.3, anim: "blink", delay: 0.35 }],
-        ["s", "circle", { fill: "#fff", "stroke-width": 0, cx: SNOO.cx + 2.25, cy: SNOO.eyeY, r: 1.3, anim: "blink", delay: 0.35 }],
-        ["l", "path", { d: SNOO.smile }],
+        ["s", "path", { d: "M3 12a9 9 0 1 1 9 9H4q-1.5 0-.75-1.25l1.5-2.5Q3 15 3 12Z", weight: 0.82 }],
+        ["c", "path", { d: "M12 10Q12 6.85 14.75 6.85", weight: 0.72 }],
+        ["d", "circle", { cx: 15, cy: 6.85, r: 1.35 }],
+        ["d", "path", { d: "M7.75 10.5C5 9.5 4.5 13.25 6.25 14q.75 4 5.75 4t5.75-4c1.75-.75 1.25-4.5-1.5-3.5Q12 8 7.75 10.5Z" }],
+        ["s", "ellipse", { cx: 9.65, cy: 13, rx: 1.05, ry: 1.15, fill: "#000", "stroke-width": 0 }],
+        ["s", "ellipse", { cx: 14.35, cy: 13, rx: 1.05, ry: 1.15, fill: "#000", "stroke-width": 0 }],
+        ["s", "path", { d: "M10.25 15q1.75-.45 3.5 0-.25 1.5-1.75 1.5T10.25 15Z", fill: "#000", "stroke-width": 0 }],
       ],
     },
     pinterest: {
@@ -190,9 +145,8 @@
     },
     telegram: {
       els: [
-        ["s", "circle", { cx: 12, cy: 12, r: 9 }],
-        // outline in line, solid cut in fill (black fill only ever lands on the circle's empty middle in line)
-        ["c", "path", { fill: "#000", d: soft([[5.5, 11.75, 1.25], [17, 6.75, 1.5], [13.25, 17.25, 1.25], [11.75, 13.25, 0.4]]), anim: "nudge", x: 1, y: -1 }],
+        ["s", "circle", { cx: 12, cy: 12, r: 9.25, weight: 0.83 }],
+        ["d", "path", { d: "M5.75 12.5 17 7.75q1.25-.5 1 .9l-1.75 8q-.25 1.25-1.25.5l-4.25-3.1 4.5-4-6.1 3.85-3.4-.75q-.95-.25 0-.65Z", anim: "glide", x: 1.25, y: -.85 }],
       ],
     },
     discord: {
@@ -218,40 +172,37 @@
       ],
     },
     netflix: {
+      anim: "sheen",
       els: [
-        ["l", "path", { d: "M6.75 3.75V20.25", anim: "enter", y: 3 }],
-        ["l", "path", { d: "M17.25 3.75V20.25", anim: "enter", y: -3, delay: 0.1 }],
-        ["k", "path", { d: soft([[4.5, 3.75, 2], [9, 3.75, 1], [19.5, 20.25, 2], [15, 20.25, 1]]) }],
+        // The diagonal ribbon meets two slightly flared feet on a curved baseline.
+        ["s", "path", { d: "M6.75 20.75V3.25h3.05l4.55 12V3.25h2.9v17.5l-3.05-.4L9.65 8.5v11.85Z", weight: 0.64 }],
+        ["g", "path", { d: "M6.25 2.5l5.5 14.32M12.35 7.3l5.4 14.25", weight: .38 }],
       ],
     },
     bluesky: {
-      anim: "float",
-      y: -1.5,
+      anim: "lift", y: -1.6,
       els: [
-        ["s", "path", { d: twin([[12, 10.5], [8.5, 6], [4.5, 3.75], [3, 5.5], [3.5, 9.5], [6, 12.25], [5, 15.25], [6.75, 18], [9.5, 17.25], [12, 13.5]]), anim: "squash", origin: "12 12" }],
+        ["s", "path", { d: "M12 11C9.5 6.5 3 1 3 5.75 3 11 3 12.5 7.5 13 4 13.75 4 16.25 7.25 19 10 21.25 11.25 17 12 14.5 12.75 17 14 21.25 16.75 19 20 16.25 20 13.75 16.5 13 21 12.5 21 11 21 5.75 21 1 14.5 6.5 12 11Z", weight: 0.74, anim: "fold", origin: "12 12" }],
       ],
     },
     mastodon: {
       els: [
-        ["s", "path", { d: "M10 16.5H15.5A4.5 4.5 0 0 0 20 12V8A4.5 4.5 0 0 0 15.5 3.5H8.5A4.5 4.5 0 0 0 4 8V15C4 19 7.25 20.75 12.75 20" }],
-        ["c", "path", { d: "M7.75 13V10.5a2.125 2.125 0 0 1 4.25 0V12.5M12 10.5a2.125 2.125 0 0 1 4.25 0V13", anim: "squash", origin: "12 13" }],
+        ["s", "path", { d: "M3.75 9C3.75 4.25 6.75 3 12 3s8.25 1.25 8.25 6v3c0 4-4.25 5.25-12 4.5q.5 3.5 7.25 2.25v2c-8.5 2.25-11.75-1.5-11.75-8Z", weight: 0.73 }],
+        ["c", "path", { d: "M7.25 13V9.5a2.375 2.375 0 0 1 4.75 0v2.25-2.25a2.375 2.375 0 0 1 4.75 0V13", anim: "trace" }],
       ],
     },
     medium: {
       els: [
-        ["s", "circle", { cx: 6.75, cy: 12, r: 3.75, anim: "bounce", y: -2, origin: "6.75 15.75" }],
-        ["s", "ellipse", { cx: 15.5, cy: 12, rx: 1.75, ry: 3.5, anim: "bounce", y: -2, origin: "15.5 15.5", delay: 0.08 }],
-        ["l", "path", { d: "M20.5 8.75V15.25", anim: "bounce", y: -2, origin: "20.5 15.25", delay: 0.16 }],
+        ["s", "path", { d: BADGE, weight: 0.91 }],
+        ["c", "path", { d: "M7.25 16.5v-9l4.75 9 4.75-9v9", weight: 0.91, anim: "draw" }],
+        ["c", "path", { d: "M6.25 7.5h2M15.75 7.5h2M6.25 16.5h2M15.75 16.5h2", weight: 0.57 }],
       ],
     },
     dribbble: {
-      anim: "bounce",
-      y: -3,
-      origin: "12 21",
       els: [
         ["s", "circle", { cx: 12, cy: 12, r: 9 }],
-        ["c", "path", { d: "M3.75 10.25C8.5 11 14 9 17.25 5M8.25 3.75C12 8 15.5 14 15.5 20.25M5.25 17.25C9 13.5 15 12.25 20.75 13.25" }],
+        ["c", "path", { d: "M3.75 10.25C8.5 11 14 9 17.25 5M8.25 3.75C12 8 15.5 14 15.5 20.25M5.25 17.25C9 13.5 15 12.25 20.75 13.25", anim: "turn", deg: 360, origin: "12 12" }],
       ],
     },
-  });
+  }, { strokeScale: .82 }); // Preserve narrow spaces in the original marks.
 })();

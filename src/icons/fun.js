@@ -49,7 +49,6 @@
       d += `Q${pt([p, -p], i)} ${pt([R - p, -p], i)}A${f(p)} ${f(p)} 0 0 1 ${pt([p, p - R], (i + 1) % 4)}`;
     return d + "Z";
   };
-  const R45 = "rotate(45 12 12)";
 
   Icons.define("fun", {
     sun: {
@@ -102,11 +101,9 @@
       ],
     },
     droplet: {
-      anim: "bounce",
-      origin: "12 21",
       els: [
         ["s", "path", { d: hull([[12, 4.5, 1.5], [12, 14.25, 6.75]]) }],
-        ["c", "path", { d: "M9 14.5a3 3 0 0 0 3 3" }],
+        ["c", "path", { d: "M9 14.5a3 3 0 0 0 3 3", anim: "draw" }],
       ],
     },
     leaf: {
@@ -162,19 +159,16 @@
       ],
     },
     rocket: {
-      anim: "nudge",
-      x: 2.5,
-      y: -2.5,
+      anim: "launch", x: 2.75, y: -2.75,
       els: [
-        ["s", "path", { d: soft([[12, 2, 2.25], [16.5, 7.5, 5], [16.5, 12.5, 0.75], [19, 15, 1.25], [19, 17.75, 1.25], [5, 17.75, 1.25], [5, 15, 1.25], [7.5, 12.5, 0.75], [7.5, 7.5, 5]]), transform: R45 }],
-        ["c", "circle", { cx: 12, cy: 10, r: 1.5, transform: R45 }],
-        ["l", "path", { d: "M12 20.5v1.25", transform: R45, anim: "pulse" }],
+        ["s", "path", { d: "M7.5 10Q11.25 3.5 19 3c1.35-.1 2.1.65 2 2q-.5 7.75-7 11.5l-1.25 3.25c-.5 1.25-2 1.45-2.9.55l-6.15-6.15c-.9-.9-.7-2.4.55-2.9Z" }],
+        ["d", "circle", { cx: 15.25, cy: 8.75, r: 2 }],
+        ["l", "path", { d: "M6 18l-2.5 2.5", anim: "enter", x: -2.5, y: 2.5, delay: 0.08 }],
+        ["l", "path", { d: "M3.5 16.5l-.75.75M7.5 20.5l-.75.75", weight: 0.75, anim: "draw", delay: 0.19 }],
       ],
     },
     trophy: {
-      anim: "pop",
-      s: 1.15,
-      origin: "12 21",
+      anim: "sheen",
       els: [
         ["s", "path", { d: "M8 4h8a1.5 1.5 0 0 1 1.5 1.5v3a5.5 5.5 0 0 1-11 0v-3A1.5 1.5 0 0 1 8 4Z" }],
         ["l", "path", { d: "M6.5 6H5.25a2 2 0 0 0-2 2c0 2 1.5 3.25 3.75 3.25M17.5 6h1.25a2 2 0 0 1 2 2c0 2-1.5 3.25-3.75 3.25M12 14v3.5" }],
@@ -193,9 +187,7 @@
     },
     crown: {
       // one soft silhouette: three rounded peaks, gem cut in the middle, base bar below
-      anim: "bounce",
-      y: -1.5,
-      origin: "12 20.5",
+      anim: "sheen",
       els: [
         ["s", "path", { d: "M7.25 17.5Q5.25 17.5 4.88 15.53L3.92 10.46Q3.5 8.25 5.21 9.71L7.17 11.37Q8.5 12.5 9.28 10.93L10.99 7.51Q12 5.5 13.01 7.51L14.72 10.93Q15.5 12.5 16.83 11.37L18.79 9.71Q20.5 8.25 20.08 10.46L19.12 15.53Q18.75 17.5 16.75 17.5Z" }],
         ["d", "circle", { cx: 12, cy: 13.75, r: 1.25, anim: "twinkle", delay: 0.18 }],
@@ -235,40 +227,38 @@
       ],
     },
     dice: {
-      anim: "bounce",
-      y: -2.5,
-      origin: "12 20.5",
+      anim: "turn", deg: 180, origin: "12 12",
       els: [
-        ["s", "path", { d: "M7.5 3.5h9a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-9a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4Z", anim: "wiggle", deg: 12, origin: "12 12" }],
-        ["d", "circle", { cx: 8, cy: 8, r: 1.5, anim: "wiggle", deg: 12, origin: "12 12" }],
-        ["d", "circle", { cx: 12, cy: 12, r: 1.5, anim: "wiggle", deg: 12, origin: "12 12" }],
-        ["d", "circle", { cx: 16, cy: 16, r: 1.5, anim: "wiggle", deg: 12, origin: "12 12" }],
+        ["s", "path", { d: "M7.5 3.5h9a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-9a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4Z" }],
+        ["d", "circle", { cx: 8, cy: 8, r: 1.5 }],
+        ["d", "circle", { cx: 12, cy: 12, r: 1.5 }],
+        ["d", "circle", { cx: 16, cy: 16, r: 1.5 }],
       ],
     },
     palette: {
       els: [
         ["s", "path", { d: "M12 3a9 9 0 0 0 0 18c1.4 0 2-.9 2-2 0-.6-.3-1-.6-1.4-.3-.4-.4-.8-.4-1.3 0-1.2 1-2.3 2.3-2.3h2.2a3.5 3.5 0 0 0 3.5-3.5C21 6.6 17 3 12 3Z" }],
-        ["d", "circle", { cx: 7.5, cy: 12, r: 1.25, anim: "bounce", y: -1 }],
-        ["d", "circle", { cx: 9, cy: 8, r: 1.25, anim: "bounce", y: -1, delay: 0.07 }],
-        ["d", "circle", { cx: 13, cy: 7, r: 1.25, anim: "bounce", y: -1, delay: 0.14 }],
-        ["d", "circle", { cx: 16.5, cy: 9, r: 1.25, anim: "bounce", y: -1, delay: 0.21 }],
+        ["d", "circle", { cx: 7.5, cy: 12, r: 1.25, anim: "typing" }],
+        ["d", "circle", { cx: 9, cy: 8, r: 1.25, anim: "typing", delay: 0.07 }],
+        ["d", "circle", { cx: 13, cy: 7, r: 1.25, anim: "typing", delay: 0.14 }],
+        ["d", "circle", { cx: 16.5, cy: 9, r: 1.25, anim: "typing", delay: 0.21 }],
       ],
     },
     brush: {
-      // held at the handle end, the bristles sweep a stroke
-      anim: "wiggle",
-      deg: 12,
-      origin: "19.4 4.6",
+      anim: "write", origin: "7 18",
       els: [
-        ["l", "path", { d: "M12 1.5V9.5", transform: R45 }],
-        ["s", "path", { d: hull([[12, 15, 3], [12, 21.25, 1.25]]), transform: R45 }],
+        ["s", "path", { d: "M9 11.5 17.75 3.75a2 2 0 0 1 2.75 2.8l-7.75 8.7Z" }],
+        ["s", "path", { d: "M8.85 11.35c-4.6-.1-2.6 5.3-5.35 7.35-.95.7-.45 1.85.65 2.05 4.3.8 9.05-1 8.6-5.5Z" }],
+        ["c", "path", { d: "M9 11.5l3.75 3.75", weight: 0.85 }],
       ],
     },
     "magic-wand": {
       els: [
-        ["l", "path", { d: "M3.5 20.5 13.5 10.5", anim: "tilt", deg: -12, origin: "3.5 20.5" }],
-        ["s", "path", { d: star(17.5, 6.5, 3), anim: "twinkle", delay: 0.12 }],
-        ["l", "path", { d: "M8 4v3M6.5 5.5h3", anim: "twinkle", delay: 0.22 }],
+        ["s", "path", { d: "M3.75 17.25 14.25 6.75a2.12 2.12 0 0 1 3 3L6.75 20.25a2.12 2.12 0 0 1-3-3Z", anim: "tilt", deg: -13, origin: "5 19" }],
+        ["c", "path", { d: "M11 10l3 3", weight: 0.8, anim: "tilt", deg: -13, origin: "5 19" }],
+        ["l", "path", { d: "M6 3v5M3.5 5.5h5", weight: 0.86, anim: "twinkle", delay: 0.1 }],
+        ["l", "path", { d: "M19 14v4M17 16h4", weight: 0.86, anim: "twinkle", delay: 0.19 }],
+        ["s", "circle", { cx: 20.5, cy: 3.5, r: 0.25, anim: "typing", delay: 0.13 }],
       ],
     },
     coffee: {
@@ -302,10 +292,10 @@
           d: "M12 12.5c-2.5 0-5.5 3-5.5 5.5 0 1.5 1 2.5 2.5 2.5 1 0 2-.5 3-.5s2 .5 3 .5c1.5 0 2.5-1 2.5-2.5 0-2.5-3-5.5-5.5-5.5Z",
           anim: "squash", origin: "12 20.5", delay: 0.2,
         }],
-        ["s", "circle", { cx: 4.75, cy: 11, r: 1.75, anim: "bounce", y: -1.5 }],
-        ["s", "circle", { cx: 9, cy: 6, r: 1.75, anim: "bounce", y: -1.5, delay: 0.06 }],
-        ["s", "circle", { cx: 15, cy: 6, r: 1.75, anim: "bounce", y: -1.5, delay: 0.12 }],
-        ["s", "circle", { cx: 19.25, cy: 11, r: 1.75, anim: "bounce", y: -1.5, delay: 0.18 }],
+        ["s", "circle", { cx: 4.75, cy: 11, r: 1.75, anim: "typing" }],
+        ["s", "circle", { cx: 9, cy: 6, r: 1.75, anim: "typing", delay: 0.06 }],
+        ["s", "circle", { cx: 15, cy: 6, r: 1.75, anim: "typing", delay: 0.12 }],
+        ["s", "circle", { cx: 19.25, cy: 11, r: 1.75, anim: "typing", delay: 0.18 }],
       ],
     },
   });
