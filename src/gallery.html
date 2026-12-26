@@ -129,8 +129,6 @@
   .type-row [data-sample="relative-grotesque"] { font-size: clamp(20px,2.1vw,32px); font-weight: 440 }
   .type-row [data-sample="relative-mono"] { font-size: clamp(17px,1.8vw,28px); font-weight: 450 }
   .type-row [data-sample="inter"] { font-size: 16px; line-height: 1.5; letter-spacing: -.015em }
-  .type-row [data-sample="plex-mono"] { font-size: 15px }
-  .type-row [data-sample="newsreader"] { letter-spacing: -.025em; font-weight: 430 }
   @media (max-width: 1200px) { .featured .grid { grid-template-columns: repeat(4,minmax(0,1fr)) } }
   @media (max-width: 860px) {
     #tools { width: 100%; margin: 0 }
@@ -480,18 +478,14 @@
     ["Relative Grotesque", "relative-grotesque", "Sans · 100–900"],
     ["Relative Serif", "relative-serif", "Serif · 300–700"],
     ["Relative Mono", "relative-mono", "Mono · 100–800"],
-    ["Newsreader", "newsreader", "Serif · 200–800"],
     ["Inter", "inter", "Text · 100–900"],
-    ["IBM Plex Mono", "plex-mono", "Mono · 400, 500"],
   ];
   const samples = {
     "relative-round": "Little things add up.",
     "relative-grotesque": "The light is good until seven.",
     "relative-serif": "Somewhere along the coast.",
     "relative-mono": "clip_014 → 00:03:28",
-    newsreader: "Serious work, human scale.",
     inter: "Your changes are saved and ready to share.",
-    "plex-mono": "invoice_042 · $1,249.50",
   };
   $("families").innerHTML = families.map(([name, token, description]) =>
     `<div class="type-row"><strong>${name}<small>${description}</small></strong>

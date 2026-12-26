@@ -26,11 +26,7 @@ const F = {
   grotesqueItalic: ["relative-grotesque/RelativeGrotesque-Italic-Variable.ttf"],
   serif: ["relative-serif/RelativeSerif-Regular.ttf"],
   mono: ["relative-mono/RelativeMono-Variable.ttf"],
-  newsreader: ["newsreader/Newsreader-Variable.ttf"],
-  newsreaderItalic: ["newsreader/Newsreader-Italic-Variable.ttf"],
   inter: ["inter/Inter-Variable.ttf"],
-  plex: ["ibmplexmono/IBMPlexMono-Regular.ttf"],
-  plexMedium: ["ibmplexmono/IBMPlexMono-Medium.ttf"],
 };
 const runs = [], seen = new Map();
 let shaped = null;
@@ -169,9 +165,7 @@ const families = [
   ["Relative Grotesque", "Variable 100–900 · italic", text("grotesque", 44, "Quiet interfaces & honest labels", { wght: 470, track: -0.6 })],
   ["Relative Serif", "300 · 400 · 500 · 600 · 700", text("serif", 46, "Considered words for long reads.", { track: -0.3 })],
   ["Relative Mono", "Variable 100–800 · italic", text("mono", 34, "<Bell variant=\"fill\" /> // 0O1lI", { wght: 460, track: -0.3 })],
-  ["Newsreader", "200–800 · italic", text("newsreaderItalic", 48, "An editorial voice, in italic.", { wght: 420, opsz: 48, track: -0.4 })],
   ["Inter", "Variable 100–900 · italic", text("inter", 42, "Interfaces at every size 0123", { wght: 560, opsz: 32, track: -0.9 })],
-  ["IBM Plex Mono", "400 · 500 · italic", text("plex", 32, "npm install @relative/design", { track: -0.2 })],
 ];
 cards.type = () => card(24 + families.length * 116 + 16,
   families.map(([name, meta, sample], i) => {

@@ -169,7 +169,7 @@ const fonts = path.join(res, "Fonts");
 fs.mkdirSync(fonts, { recursive: true });
 for (const [dir, family] of Object.entries({
   "relative-grotesque": "RelativeGrotesque", "relative-serif": "RelativeSerif", "relative-mono": "RelativeMono",
-  allo: "Allo", inter: "Inter", newsreader: "Newsreader", ibmplexmono: "IBMPlexMono",
+  allo: "Allo", inter: "Inter",
 })) {
   const src = path.join(ROOT, "fonts", dir);
   for (const file of fs.readdirSync(src).filter(name => name.endsWith(".ttf") || name === "OFL.txt")) {

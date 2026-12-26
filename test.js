@@ -82,7 +82,7 @@ for (const css of readdirSync("./fonts").filter(f => f.endsWith(".css"))) {
   for (const [, f] of src.matchAll(/(?:url\(|@import )"\.\/([^"]+)"/g)) assert.ok(existsSync(`./fonts/${f}`), `${css} → missing ${f}`);
 }
 
-for (const folder of ["allo", "inter", "newsreader", "ibmplexmono", "relative-grotesque", "relative-serif", "relative-mono"]) {
+for (const folder of ["allo", "inter", "relative-grotesque", "relative-serif", "relative-mono"]) {
   assert.match(readFileSync(`./fonts/${folder}/OFL.txt`, "utf8"), /SIL Open Font License/i);
   for (const file of readdirSync(`./fonts/${folder}`).filter(f => f.endsWith(".woff2"))) {
     const path = `./fonts/${folder}/${file}`;

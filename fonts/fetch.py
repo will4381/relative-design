@@ -34,8 +34,5 @@ def companion(family, filename, output):
     font.save(file.with_suffix(".woff2"))
 
 
-for family in ("Inter", "Newsreader"):
-    for style in ("", "-Italic"):
-        companion(family, f"{family}{style}[opsz,wght]", f"{family}{style}-Variable")
-for style in ("Regular", "Medium", "Italic", "MediumItalic"):
-    companion("IBMPlexMono", f"IBMPlexMono-{style}", f"IBMPlexMono-{style}")
+for style in ("", "-Italic"):
+    companion("Inter", f"Inter{style}[opsz,wght]", f"Inter{style}-Variable")

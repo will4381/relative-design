@@ -4,7 +4,7 @@
 
 <h1>Relative Design</h1>
 
-<p><b>770 animated icons</b> &nbsp;·&nbsp; <b>seven type families</b> &nbsp;·&nbsp; <b>zero runtime dependencies</b></p>
+<p><b>770 animated icons</b> &nbsp;·&nbsp; <b>five type families</b> &nbsp;·&nbsp; <b>zero runtime dependencies</b></p>
 
 <p>The Relative Companies design system: rounded line and fill icons with motion built in,<br>and the typefaces made to sit beside them.</p>
 
@@ -83,9 +83,9 @@ ramps and audio crossfades. Choose **Editing** in the gallery.
 
 ## Type
 
-Four Relative families and three companions, all shipped locally with their OFL licenses.
+Four Relative families and Inter, all shipped locally with their OFL licenses.
 
-<img src=".github/readme/type.svg" width="100%" alt="Specimens of Relative Round, Grotesque, Serif, Mono, Newsreader, Inter and IBM Plex Mono">
+<img src=".github/readme/type.svg" width="100%" alt="Specimens of Relative Round, Grotesque, Serif, Mono and Inter">
 
 <br>
 
@@ -158,7 +158,7 @@ Plain files: `@relative/design/svg/line/bell.svg`, `@relative/design/svg/fill/be
 ## Fonts
 
 ```css
-@import "@relative/design/fonts.css";            /* all seven families */
+@import "@relative/design/fonts.css";            /* all five families */
 @import "@relative/design/fonts/round.css";      /* or just one */
 @import "@relative/design/fonts/grotesque.css";
 @import "@relative/design/fonts/serif.css";
@@ -178,9 +178,7 @@ From JS: `import "@relative/design/fonts.css";`
 | **Relative Grotesque** | `--font-relative-grotesque` | 100–900 + italic | single-storey a, curved lowercase l, softened stroke ends |
 | **Relative Serif** | `--font-relative-serif` | 300, 400, 500, 600, 700 | open spacing, gently rounded joins |
 | **Relative Mono** | `--font-relative-mono` | 100–800 + italic | fixed advance across weights and italics, shorter slash in the zero |
-| Newsreader | `--font-newsreader` | 200–800 + italic | editorial companion |
 | Inter | `--font-inter` | 100–900 + italic | interface companion |
-| IBM Plex Mono | `--font-plex-mono` | 400, 500 + italic | code companion |
 
 `Relative Round` is a CSS preset for Josh Puckett’s [Allo](https://github.com/joshpuckett/allo), using the original
 variable font. Set `font-variation-settings: "ROND" 0` through `100` to tune it. Optical sizing stays automatic.
