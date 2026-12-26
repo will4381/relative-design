@@ -51,7 +51,8 @@
     "sheet": "node tools/sheet.cjs",
     "film": "node tools/film.cjs",
     "compare": "node tools/compare.cjs",
-    "export:swift": "node tools/export-swift.cjs"
+    "export:swift": "node tools/export-swift.cjs",
+    "readme": "node tools/readme.cjs"
   },
   "peerDependencies": {
     "react": ">=18"
