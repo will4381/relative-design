@@ -4,7 +4,7 @@
 
 <h1>Relative Design</h1>
 
-<p><b>770 animated icons</b> &nbsp;·&nbsp; <b>five type families</b> &nbsp;·&nbsp; <b>zero runtime dependencies</b></p>
+<p><b>818 animated icons</b> &nbsp;·&nbsp; <b>five type families</b> &nbsp;·&nbsp; <b>zero runtime dependencies</b></p>
 
 <p>The Relative Companies design system: rounded line and fill icons with motion built in,<br>and the typefaces made to sit beside them.</p>
 
@@ -65,10 +65,10 @@ interior spaces open. Search **brand** in the gallery to browse them all.
 
 ## Flags
 
-66 flags keep their colors in both variants. They are compact UI drawings with simplified emblems, named by
+114 flags keep their colors in both variants. They are compact UI drawings with simplified emblems, named by
 lowercase region code: `flag-us`, `flag-gb`, `flag-jp`, `flag-eu`. Color and stroke overrides leave their artwork intact.
 
-<img src=".github/readme/flags.svg" width="100%" alt="66 full-color country flags">
+<img src=".github/readme/flags.svg" width="100%" alt="114 full-color flags">
 
 <br>
 
@@ -240,9 +240,9 @@ npm run readme                                 # redraw the showcase cards in th
 
 ## Swift
 
-The native package lives in [relative-design-swift](https://github.com/will4381/relative-design-swift) and uses
-the same 770 drawings, including color flags. The v2 exporter writes the Swift names, geometry, motion presets,
-timings, TTFs and licenses. Run these commands to refresh the native resources and test the package locally.
+The native package lives in [relative-design-swift](https://github.com/will4381/relative-design-swift).
+The v2 exporter writes Swift names, geometry and motion settings for all 818 drawings, including full-color flags.
+It also copies the TTFs and licenses. Run these commands to refresh the native resources and test the package locally.
 
 ```bash
 npm run export:swift -- ../relative-design-swift

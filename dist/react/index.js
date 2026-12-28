@@ -383,6 +383,16 @@ import i_flagPe from "../icons/flag-pe.js";
 import i_flagCr from "../icons/flag-cr.js";
 import i_flagCu from "../icons/flag-cu.js";
 import i_flagJm from "../icons/flag-jm.js";
+import i_flagAg from "../icons/flag-ag.js";
+import i_flagBs from "../icons/flag-bs.js";
+import i_flagDo from "../icons/flag-do.js";
+import i_flagEc from "../icons/flag-ec.js";
+import i_flagSv from "../icons/flag-sv.js";
+import i_flagGt from "../icons/flag-gt.js";
+import i_flagGy from "../icons/flag-gy.js";
+import i_flagPa from "../icons/flag-pa.js";
+import i_flagLc from "../icons/flag-lc.js";
+import i_flagTt from "../icons/flag-tt.js";
 import i_flagGb from "../icons/flag-gb.js";
 import i_flagEu from "../icons/flag-eu.js";
 import i_flagFr from "../icons/flag-fr.js";
@@ -413,6 +423,20 @@ import i_flagLv from "../icons/flag-lv.js";
 import i_flagLt from "../icons/flag-lt.js";
 import i_flagGr from "../icons/flag-gr.js";
 import i_flagTr from "../icons/flag-tr.js";
+import i_flagHr from "../icons/flag-hr.js";
+import i_flagCy from "../icons/flag-cy.js";
+import i_flagLi from "../icons/flag-li.js";
+import i_flagMt from "../icons/flag-mt.js";
+import i_flagSk from "../icons/flag-sk.js";
+import i_flagSi from "../icons/flag-si.js";
+import i_flagAl from "../icons/flag-al.js";
+import i_flagBa from "../icons/flag-ba.js";
+import i_flagMd from "../icons/flag-md.js";
+import i_flagMc from "../icons/flag-mc.js";
+import i_flagMk from "../icons/flag-mk.js";
+import i_flagSm from "../icons/flag-sm.js";
+import i_flagRs from "../icons/flag-rs.js";
+import i_flagAm from "../icons/flag-am.js";
 import i_flagJp from "../icons/flag-jp.js";
 import i_flagCn from "../icons/flag-cn.js";
 import i_flagIn from "../icons/flag-in.js";
@@ -426,10 +450,19 @@ import i_flagVn from "../icons/flag-vn.js";
 import i_flagPh from "../icons/flag-ph.js";
 import i_flagPk from "../icons/flag-pk.js";
 import i_flagBd from "../icons/flag-bd.js";
+import i_flagHk from "../icons/flag-hk.js";
+import i_flagBt from "../icons/flag-bt.js";
+import i_flagBn from "../icons/flag-bn.js";
+import i_flagLk from "../icons/flag-lk.js";
+import i_flagMn from "../icons/flag-mn.js";
+import i_flagUz from "../icons/flag-uz.js";
 import i_flagAe from "../icons/flag-ae.js";
 import i_flagIl from "../icons/flag-il.js";
 import i_flagQa from "../icons/flag-qa.js";
 import i_flagKw from "../icons/flag-kw.js";
+import i_flagBh from "../icons/flag-bh.js";
+import i_flagJo from "../icons/flag-jo.js";
+import i_flagOm from "../icons/flag-om.js";
 import i_flagAu from "../icons/flag-au.js";
 import i_flagNz from "../icons/flag-nz.js";
 import i_flagNg from "../icons/flag-ng.js";
@@ -438,6 +471,21 @@ import i_flagCi from "../icons/flag-ci.js";
 import i_flagSn from "../icons/flag-sn.js";
 import i_flagCm from "../icons/flag-cm.js";
 import i_flagZa from "../icons/flag-za.js";
+import i_flagDz from "../icons/flag-dz.js";
+import i_flagBj from "../icons/flag-bj.js";
+import i_flagBw from "../icons/flag-bw.js";
+import i_flagEg from "../icons/flag-eg.js";
+import i_flagEt from "../icons/flag-et.js";
+import i_flagGm from "../icons/flag-gm.js";
+import i_flagKe from "../icons/flag-ke.js";
+import i_flagMg from "../icons/flag-mg.js";
+import i_flagMu from "../icons/flag-mu.js";
+import i_flagMa from "../icons/flag-ma.js";
+import i_flagMz from "../icons/flag-mz.js";
+import i_flagNa from "../icons/flag-na.js";
+import i_flagRw from "../icons/flag-rw.js";
+import i_flagTz from "../icons/flag-tz.js";
+import i_flagTn from "../icons/flag-tn.js";
 import i_sun from "../icons/sun.js";
 import i_moon from "../icons/moon.js";
 import i_cloudRain from "../icons/cloud-rain.js";
@@ -1153,6 +1201,16 @@ export const FlagPe = /*#__PURE__*/ createIcon(i_flagPe, "FlagPe");
 export const FlagCr = /*#__PURE__*/ createIcon(i_flagCr, "FlagCr");
 export const FlagCu = /*#__PURE__*/ createIcon(i_flagCu, "FlagCu");
 export const FlagJm = /*#__PURE__*/ createIcon(i_flagJm, "FlagJm");
+export const FlagAg = /*#__PURE__*/ createIcon(i_flagAg, "FlagAg");
+export const FlagBs = /*#__PURE__*/ createIcon(i_flagBs, "FlagBs");
+export const FlagDo = /*#__PURE__*/ createIcon(i_flagDo, "FlagDo");
+export const FlagEc = /*#__PURE__*/ createIcon(i_flagEc, "FlagEc");
+export const FlagSv = /*#__PURE__*/ createIcon(i_flagSv, "FlagSv");
+export const FlagGt = /*#__PURE__*/ createIcon(i_flagGt, "FlagGt");
+export const FlagGy = /*#__PURE__*/ createIcon(i_flagGy, "FlagGy");
+export const FlagPa = /*#__PURE__*/ createIcon(i_flagPa, "FlagPa");
+export const FlagLc = /*#__PURE__*/ createIcon(i_flagLc, "FlagLc");
+export const FlagTt = /*#__PURE__*/ createIcon(i_flagTt, "FlagTt");
 export const FlagGb = /*#__PURE__*/ createIcon(i_flagGb, "FlagGb");
 export const FlagEu = /*#__PURE__*/ createIcon(i_flagEu, "FlagEu");
 export const FlagFr = /*#__PURE__*/ createIcon(i_flagFr, "FlagFr");
@@ -1183,6 +1241,20 @@ export const FlagLv = /*#__PURE__*/ createIcon(i_flagLv, "FlagLv");
 export const FlagLt = /*#__PURE__*/ createIcon(i_flagLt, "FlagLt");
 export const FlagGr = /*#__PURE__*/ createIcon(i_flagGr, "FlagGr");
 export const FlagTr = /*#__PURE__*/ createIcon(i_flagTr, "FlagTr");
+export const FlagHr = /*#__PURE__*/ createIcon(i_flagHr, "FlagHr");
+export const FlagCy = /*#__PURE__*/ createIcon(i_flagCy, "FlagCy");
+export const FlagLi = /*#__PURE__*/ createIcon(i_flagLi, "FlagLi");
+export const FlagMt = /*#__PURE__*/ createIcon(i_flagMt, "FlagMt");
+export const FlagSk = /*#__PURE__*/ createIcon(i_flagSk, "FlagSk");
+export const FlagSi = /*#__PURE__*/ createIcon(i_flagSi, "FlagSi");
+export const FlagAl = /*#__PURE__*/ createIcon(i_flagAl, "FlagAl");
+export const FlagBa = /*#__PURE__*/ createIcon(i_flagBa, "FlagBa");
+export const FlagMd = /*#__PURE__*/ createIcon(i_flagMd, "FlagMd");
+export const FlagMc = /*#__PURE__*/ createIcon(i_flagMc, "FlagMc");
+export const FlagMk = /*#__PURE__*/ createIcon(i_flagMk, "FlagMk");
+export const FlagSm = /*#__PURE__*/ createIcon(i_flagSm, "FlagSm");
+export const FlagRs = /*#__PURE__*/ createIcon(i_flagRs, "FlagRs");
+export const FlagAm = /*#__PURE__*/ createIcon(i_flagAm, "FlagAm");
 export const FlagJp = /*#__PURE__*/ createIcon(i_flagJp, "FlagJp");
 export const FlagCn = /*#__PURE__*/ createIcon(i_flagCn, "FlagCn");
 export const FlagIn = /*#__PURE__*/ createIcon(i_flagIn, "FlagIn");
@@ -1196,10 +1268,19 @@ export const FlagVn = /*#__PURE__*/ createIcon(i_flagVn, "FlagVn");
 export const FlagPh = /*#__PURE__*/ createIcon(i_flagPh, "FlagPh");
 export const FlagPk = /*#__PURE__*/ createIcon(i_flagPk, "FlagPk");
 export const FlagBd = /*#__PURE__*/ createIcon(i_flagBd, "FlagBd");
+export const FlagHk = /*#__PURE__*/ createIcon(i_flagHk, "FlagHk");
+export const FlagBt = /*#__PURE__*/ createIcon(i_flagBt, "FlagBt");
+export const FlagBn = /*#__PURE__*/ createIcon(i_flagBn, "FlagBn");
+export const FlagLk = /*#__PURE__*/ createIcon(i_flagLk, "FlagLk");
+export const FlagMn = /*#__PURE__*/ createIcon(i_flagMn, "FlagMn");
+export const FlagUz = /*#__PURE__*/ createIcon(i_flagUz, "FlagUz");
 export const FlagAe = /*#__PURE__*/ createIcon(i_flagAe, "FlagAe");
 export const FlagIl = /*#__PURE__*/ createIcon(i_flagIl, "FlagIl");
 export const FlagQa = /*#__PURE__*/ createIcon(i_flagQa, "FlagQa");
 export const FlagKw = /*#__PURE__*/ createIcon(i_flagKw, "FlagKw");
+export const FlagBh = /*#__PURE__*/ createIcon(i_flagBh, "FlagBh");
+export const FlagJo = /*#__PURE__*/ createIcon(i_flagJo, "FlagJo");
+export const FlagOm = /*#__PURE__*/ createIcon(i_flagOm, "FlagOm");
 export const FlagAu = /*#__PURE__*/ createIcon(i_flagAu, "FlagAu");
 export const FlagNz = /*#__PURE__*/ createIcon(i_flagNz, "FlagNz");
 export const FlagNg = /*#__PURE__*/ createIcon(i_flagNg, "FlagNg");
@@ -1208,6 +1289,21 @@ export const FlagCi = /*#__PURE__*/ createIcon(i_flagCi, "FlagCi");
 export const FlagSn = /*#__PURE__*/ createIcon(i_flagSn, "FlagSn");
 export const FlagCm = /*#__PURE__*/ createIcon(i_flagCm, "FlagCm");
 export const FlagZa = /*#__PURE__*/ createIcon(i_flagZa, "FlagZa");
+export const FlagDz = /*#__PURE__*/ createIcon(i_flagDz, "FlagDz");
+export const FlagBj = /*#__PURE__*/ createIcon(i_flagBj, "FlagBj");
+export const FlagBw = /*#__PURE__*/ createIcon(i_flagBw, "FlagBw");
+export const FlagEg = /*#__PURE__*/ createIcon(i_flagEg, "FlagEg");
+export const FlagEt = /*#__PURE__*/ createIcon(i_flagEt, "FlagEt");
+export const FlagGm = /*#__PURE__*/ createIcon(i_flagGm, "FlagGm");
+export const FlagKe = /*#__PURE__*/ createIcon(i_flagKe, "FlagKe");
+export const FlagMg = /*#__PURE__*/ createIcon(i_flagMg, "FlagMg");
+export const FlagMu = /*#__PURE__*/ createIcon(i_flagMu, "FlagMu");
+export const FlagMa = /*#__PURE__*/ createIcon(i_flagMa, "FlagMa");
+export const FlagMz = /*#__PURE__*/ createIcon(i_flagMz, "FlagMz");
+export const FlagNa = /*#__PURE__*/ createIcon(i_flagNa, "FlagNa");
+export const FlagRw = /*#__PURE__*/ createIcon(i_flagRw, "FlagRw");
+export const FlagTz = /*#__PURE__*/ createIcon(i_flagTz, "FlagTz");
+export const FlagTn = /*#__PURE__*/ createIcon(i_flagTn, "FlagTn");
 export const Sun = /*#__PURE__*/ createIcon(i_sun, "Sun");
 export const Moon = /*#__PURE__*/ createIcon(i_moon, "Moon");
 export const CloudRain = /*#__PURE__*/ createIcon(i_cloudRain, "CloudRain");
@@ -1924,6 +2020,16 @@ export {
   FlagCr as FlagCrIcon,
   FlagCu as FlagCuIcon,
   FlagJm as FlagJmIcon,
+  FlagAg as FlagAgIcon,
+  FlagBs as FlagBsIcon,
+  FlagDo as FlagDoIcon,
+  FlagEc as FlagEcIcon,
+  FlagSv as FlagSvIcon,
+  FlagGt as FlagGtIcon,
+  FlagGy as FlagGyIcon,
+  FlagPa as FlagPaIcon,
+  FlagLc as FlagLcIcon,
+  FlagTt as FlagTtIcon,
   FlagGb as FlagGbIcon,
   FlagEu as FlagEuIcon,
   FlagFr as FlagFrIcon,
@@ -1954,6 +2060,20 @@ export {
   FlagLt as FlagLtIcon,
   FlagGr as FlagGrIcon,
   FlagTr as FlagTrIcon,
+  FlagHr as FlagHrIcon,
+  FlagCy as FlagCyIcon,
+  FlagLi as FlagLiIcon,
+  FlagMt as FlagMtIcon,
+  FlagSk as FlagSkIcon,
+  FlagSi as FlagSiIcon,
+  FlagAl as FlagAlIcon,
+  FlagBa as FlagBaIcon,
+  FlagMd as FlagMdIcon,
+  FlagMc as FlagMcIcon,
+  FlagMk as FlagMkIcon,
+  FlagSm as FlagSmIcon,
+  FlagRs as FlagRsIcon,
+  FlagAm as FlagAmIcon,
   FlagJp as FlagJpIcon,
   FlagCn as FlagCnIcon,
   FlagIn as FlagInIcon,
@@ -1967,10 +2087,19 @@ export {
   FlagPh as FlagPhIcon,
   FlagPk as FlagPkIcon,
   FlagBd as FlagBdIcon,
+  FlagHk as FlagHkIcon,
+  FlagBt as FlagBtIcon,
+  FlagBn as FlagBnIcon,
+  FlagLk as FlagLkIcon,
+  FlagMn as FlagMnIcon,
+  FlagUz as FlagUzIcon,
   FlagAe as FlagAeIcon,
   FlagIl as FlagIlIcon,
   FlagQa as FlagQaIcon,
   FlagKw as FlagKwIcon,
+  FlagBh as FlagBhIcon,
+  FlagJo as FlagJoIcon,
+  FlagOm as FlagOmIcon,
   FlagAu as FlagAuIcon,
   FlagNz as FlagNzIcon,
   FlagNg as FlagNgIcon,
@@ -1979,6 +2108,21 @@ export {
   FlagSn as FlagSnIcon,
   FlagCm as FlagCmIcon,
   FlagZa as FlagZaIcon,
+  FlagDz as FlagDzIcon,
+  FlagBj as FlagBjIcon,
+  FlagBw as FlagBwIcon,
+  FlagEg as FlagEgIcon,
+  FlagEt as FlagEtIcon,
+  FlagGm as FlagGmIcon,
+  FlagKe as FlagKeIcon,
+  FlagMg as FlagMgIcon,
+  FlagMu as FlagMuIcon,
+  FlagMa as FlagMaIcon,
+  FlagMz as FlagMzIcon,
+  FlagNa as FlagNaIcon,
+  FlagRw as FlagRwIcon,
+  FlagTz as FlagTzIcon,
+  FlagTn as FlagTnIcon,
   Sun as SunIcon,
   Moon as MoonIcon,
   CloudRain as CloudRainIcon,

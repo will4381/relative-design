@@ -151,7 +151,11 @@ cards.variants = () => card(40 + rows.length * 64,
 const logos = [...byCat.companies, ...byCat.social, ...byCat.brands];
 cards.logos = () => card(40 + 6 * 58 + 18, grid(logos, { cols: 14, cell: 57, size: 28, x0: 41, y0: 36, rowH: 58 }));
 
-cards.flags = () => card(40 + 6 * 64 + 16, grid(byCat.flags, { cols: 11, cell: 72, size: 34, x0: 44, y0: 36, rowH: 64 }));
+cards.flags = () => {
+  const cols = 19, cell = 42, rowH = 48;
+  const rows = Math.ceil(byCat.flags.length / cols);
+  return card(64 + rows * rowH, grid(byCat.flags, { cols, cell, size: 34, x0: (W - cols * cell) / 2, y0: 35, rowH }));
+};
 
 cards.editing = () => card(40 + 4 * 104 + 8,
   byCat.editing.map((n, i) => {

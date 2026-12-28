@@ -382,6 +382,16 @@ import i_flagPe from "./icons/flag-pe.js";
 import i_flagCr from "./icons/flag-cr.js";
 import i_flagCu from "./icons/flag-cu.js";
 import i_flagJm from "./icons/flag-jm.js";
+import i_flagAg from "./icons/flag-ag.js";
+import i_flagBs from "./icons/flag-bs.js";
+import i_flagDo from "./icons/flag-do.js";
+import i_flagEc from "./icons/flag-ec.js";
+import i_flagSv from "./icons/flag-sv.js";
+import i_flagGt from "./icons/flag-gt.js";
+import i_flagGy from "./icons/flag-gy.js";
+import i_flagPa from "./icons/flag-pa.js";
+import i_flagLc from "./icons/flag-lc.js";
+import i_flagTt from "./icons/flag-tt.js";
 import i_flagGb from "./icons/flag-gb.js";
 import i_flagEu from "./icons/flag-eu.js";
 import i_flagFr from "./icons/flag-fr.js";
@@ -412,6 +422,20 @@ import i_flagLv from "./icons/flag-lv.js";
 import i_flagLt from "./icons/flag-lt.js";
 import i_flagGr from "./icons/flag-gr.js";
 import i_flagTr from "./icons/flag-tr.js";
+import i_flagHr from "./icons/flag-hr.js";
+import i_flagCy from "./icons/flag-cy.js";
+import i_flagLi from "./icons/flag-li.js";
+import i_flagMt from "./icons/flag-mt.js";
+import i_flagSk from "./icons/flag-sk.js";
+import i_flagSi from "./icons/flag-si.js";
+import i_flagAl from "./icons/flag-al.js";
+import i_flagBa from "./icons/flag-ba.js";
+import i_flagMd from "./icons/flag-md.js";
+import i_flagMc from "./icons/flag-mc.js";
+import i_flagMk from "./icons/flag-mk.js";
+import i_flagSm from "./icons/flag-sm.js";
+import i_flagRs from "./icons/flag-rs.js";
+import i_flagAm from "./icons/flag-am.js";
 import i_flagJp from "./icons/flag-jp.js";
 import i_flagCn from "./icons/flag-cn.js";
 import i_flagIn from "./icons/flag-in.js";
@@ -425,10 +449,19 @@ import i_flagVn from "./icons/flag-vn.js";
 import i_flagPh from "./icons/flag-ph.js";
 import i_flagPk from "./icons/flag-pk.js";
 import i_flagBd from "./icons/flag-bd.js";
+import i_flagHk from "./icons/flag-hk.js";
+import i_flagBt from "./icons/flag-bt.js";
+import i_flagBn from "./icons/flag-bn.js";
+import i_flagLk from "./icons/flag-lk.js";
+import i_flagMn from "./icons/flag-mn.js";
+import i_flagUz from "./icons/flag-uz.js";
 import i_flagAe from "./icons/flag-ae.js";
 import i_flagIl from "./icons/flag-il.js";
 import i_flagQa from "./icons/flag-qa.js";
 import i_flagKw from "./icons/flag-kw.js";
+import i_flagBh from "./icons/flag-bh.js";
+import i_flagJo from "./icons/flag-jo.js";
+import i_flagOm from "./icons/flag-om.js";
 import i_flagAu from "./icons/flag-au.js";
 import i_flagNz from "./icons/flag-nz.js";
 import i_flagNg from "./icons/flag-ng.js";
@@ -437,6 +470,21 @@ import i_flagCi from "./icons/flag-ci.js";
 import i_flagSn from "./icons/flag-sn.js";
 import i_flagCm from "./icons/flag-cm.js";
 import i_flagZa from "./icons/flag-za.js";
+import i_flagDz from "./icons/flag-dz.js";
+import i_flagBj from "./icons/flag-bj.js";
+import i_flagBw from "./icons/flag-bw.js";
+import i_flagEg from "./icons/flag-eg.js";
+import i_flagEt from "./icons/flag-et.js";
+import i_flagGm from "./icons/flag-gm.js";
+import i_flagKe from "./icons/flag-ke.js";
+import i_flagMg from "./icons/flag-mg.js";
+import i_flagMu from "./icons/flag-mu.js";
+import i_flagMa from "./icons/flag-ma.js";
+import i_flagMz from "./icons/flag-mz.js";
+import i_flagNa from "./icons/flag-na.js";
+import i_flagRw from "./icons/flag-rw.js";
+import i_flagTz from "./icons/flag-tz.js";
+import i_flagTn from "./icons/flag-tn.js";
 import i_sun from "./icons/sun.js";
 import i_moon from "./icons/moon.js";
 import i_cloudRain from "./icons/cloud-rain.js";
@@ -1153,6 +1201,16 @@ export const icons = {
   "flag-cr": i_flagCr,
   "flag-cu": i_flagCu,
   "flag-jm": i_flagJm,
+  "flag-ag": i_flagAg,
+  "flag-bs": i_flagBs,
+  "flag-do": i_flagDo,
+  "flag-ec": i_flagEc,
+  "flag-sv": i_flagSv,
+  "flag-gt": i_flagGt,
+  "flag-gy": i_flagGy,
+  "flag-pa": i_flagPa,
+  "flag-lc": i_flagLc,
+  "flag-tt": i_flagTt,
   "flag-gb": i_flagGb,
   "flag-eu": i_flagEu,
   "flag-fr": i_flagFr,
@@ -1183,6 +1241,20 @@ export const icons = {
   "flag-lt": i_flagLt,
   "flag-gr": i_flagGr,
   "flag-tr": i_flagTr,
+  "flag-hr": i_flagHr,
+  "flag-cy": i_flagCy,
+  "flag-li": i_flagLi,
+  "flag-mt": i_flagMt,
+  "flag-sk": i_flagSk,
+  "flag-si": i_flagSi,
+  "flag-al": i_flagAl,
+  "flag-ba": i_flagBa,
+  "flag-md": i_flagMd,
+  "flag-mc": i_flagMc,
+  "flag-mk": i_flagMk,
+  "flag-sm": i_flagSm,
+  "flag-rs": i_flagRs,
+  "flag-am": i_flagAm,
   "flag-jp": i_flagJp,
   "flag-cn": i_flagCn,
   "flag-in": i_flagIn,
@@ -1196,10 +1268,19 @@ export const icons = {
   "flag-ph": i_flagPh,
   "flag-pk": i_flagPk,
   "flag-bd": i_flagBd,
+  "flag-hk": i_flagHk,
+  "flag-bt": i_flagBt,
+  "flag-bn": i_flagBn,
+  "flag-lk": i_flagLk,
+  "flag-mn": i_flagMn,
+  "flag-uz": i_flagUz,
   "flag-ae": i_flagAe,
   "flag-il": i_flagIl,
   "flag-qa": i_flagQa,
   "flag-kw": i_flagKw,
+  "flag-bh": i_flagBh,
+  "flag-jo": i_flagJo,
+  "flag-om": i_flagOm,
   "flag-au": i_flagAu,
   "flag-nz": i_flagNz,
   "flag-ng": i_flagNg,
@@ -1208,6 +1289,21 @@ export const icons = {
   "flag-sn": i_flagSn,
   "flag-cm": i_flagCm,
   "flag-za": i_flagZa,
+  "flag-dz": i_flagDz,
+  "flag-bj": i_flagBj,
+  "flag-bw": i_flagBw,
+  "flag-eg": i_flagEg,
+  "flag-et": i_flagEt,
+  "flag-gm": i_flagGm,
+  "flag-ke": i_flagKe,
+  "flag-mg": i_flagMg,
+  "flag-mu": i_flagMu,
+  "flag-ma": i_flagMa,
+  "flag-mz": i_flagMz,
+  "flag-na": i_flagNa,
+  "flag-rw": i_flagRw,
+  "flag-tz": i_flagTz,
+  "flag-tn": i_flagTn,
   "sun": i_sun,
   "moon": i_moon,
   "cloud-rain": i_cloudRain,
